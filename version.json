@@ -1,8 +1,9 @@
 {
-  "version": "2.51.1",
-  "date": "2026-10-31",
+  "version": "2.52.0",
+  "date": "2026-12-05",
   "notes": [
-    "Gợi ý tội danh khớp theo động từ hành vi + đối tượng: “chỉnh sửa / điều chỉnh / tẩy xóa dữ liệu, số liệu, hồ sơ” được hiểu cùng nhóm với “làm giả, làm sai lệch tài liệu” (15 nhóm động từ, 9 nhóm đối tượng); động từ có thể hợp pháp chỉ tính khi cùng câu có dấu hiệu trái pháp luật; khớp tương đương ghi rõ “≈ cụm gốc” để kiểm tra",
-    "Phân tích lời khai, hành vi nhanh hơn 15 lần (lần đầu 0,4 giây thay vì 5–7 giây)"
+    "Bộ luật Hình sự các thời kỳ: nguyên văn BLHS 1985, 1999, 2015 (bản 2017, bản 2025) và Bộ luật Hình sự 2026 số 36/2026/QH16 có sẵn trong phần mềm; nhập ngày thực hiện hành vi để mở đúng bộ luật có hiệu lực và điều tương ứng, bảng đối chiếu điều giữa các bộ luật",
+    "Áp dụng theo thời điểm: sửa đổi phát sinh sau hành vi, chương bị bãi bỏ, so sánh khung hình phạt với văn bản sau để thấy quy định có lợi (Điều 7) và quy định chuyển tiếp của Nghị quyết 54/2026/QH16 (BLHS 2026 áp dụng từ 01/3/2027, bỏ tử hình kể từ ngày công bố)",
+    "Phân tích vụ việc có ô ngày thực hiện hành vi: mỗi điều đề xuất ghi điều áp dụng theo bộ luật có hiệu lực; Tòa án bổ sung BLHS 1985, BLHS 2026, Luật 59/2024 vào danh mục văn bản theo thời điểm"
   ]
 }
