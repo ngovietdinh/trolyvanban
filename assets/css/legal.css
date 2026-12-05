@@ -5434,3 +5434,57 @@ body.dg-lock { overflow: hidden; }
 
 /* Cụm từ đã khớp (mô hình cụm có nghĩa, v2.50) */
 .ct-khop, .lr-el small { color: var(--text-3); font-size: 12px; font-weight: 400; }
+
+/* ---------- Bộ luật Hình sự các thời kỳ (views/bo-luat.js) ---------- */
+.bluat-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; padding: 12px 16px; margin-bottom: 12px; }
+.bluat-bar .field { display: grid; gap: 4px; margin: 0; }
+.bluat-bar .input { min-height: 40px; }
+.bluat-applied { margin: 0 0 8px; flex: 1 1 260px; color: var(--text-2); }
+.bluat-applied strong { color: var(--text); }
+.bluat-vers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.bluat-ver { display: grid; gap: 2px; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; background: var(--surface); transition: border-color 0.12s ease, background-color 0.12s ease; }
+.bluat-ver small { color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+.bluat-ver .badge { justify-self: start; }
+.bluat-ver[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft, var(--surface-2)); }
+.bluat-ver:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .bluat-ver:hover { border-color: var(--text-3); } }
+.bluat-badges { margin: -4px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-sans); }
+.bluat-notes { margin-top: 12px; font-family: var(--font-sans); font-size: 13px; color: var(--text-2); }
+.bluat-notes summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
+.bluat-notes ol { padding-left: 1.4em; margin: 6px 0 0; }
+.bluat-notes li { margin-bottom: 6px; }
+.bluat-time, .bluat-map, .bluat-info { max-width: 76ch; margin: 22px auto 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.bluat-time h3, .bluat-map h3 { font-size: 16px; margin: 0 0 10px; }
+.bluat-time h4 { font-size: 14px; margin: 14px 0 6px; color: var(--text-2); }
+.bluat-info h2 { font-size: 18px; margin: 0 0 6px; }
+.bluat-info p { margin: 0 0 6px; }
+.bluat-notes-list, .bluat-cmp { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bluat-notes-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; line-height: 1.55; }
+.bluat-notes-list li > .ic { margin-top: 3px; color: var(--text-3); }
+.bluat-notes-list li.lv-canh > .ic { color: var(--warning, var(--accent)); }
+.bluat-notes-list li.lv-dung > .ic { color: var(--success, var(--text-2)); }
+.bluat-cmp li { line-height: 1.55; padding-left: 12px; border-left: 2px solid var(--line); }
+.bluat-map .cf-table tr.cur td { font-weight: 600; }
+.bluat-map .cf-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bluat-map .tt-table-wrap { overflow-x: auto; }
+.bluat-map .badge, .bluat-ver .badge { white-space: nowrap; }
+@media (max-width: 640px) {
+  .bluat-map thead { display: none; }
+  .bluat-map .cf-table, .bluat-map tbody { display: block; }
+  .bluat-map .cf-table tr { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .bluat-map .cf-table td { border: 0; padding: 0; }
+  .bluat-map .cf-table td:first-child { font-weight: 600; }
+  .bluat-map .cf-table td.num { font-size: 12px; color: var(--text-3); }
+  .bluat-bar { padding: 10px 12px; }
+  .bluat-bar .field { flex: 1 1 100%; }
+  .bluat-ver { flex: 1 1 calc(50% - 6px); }
+}
+
+/* Phân tích vụ việc: ngày thực hiện hành vi và điều áp dụng theo thời điểm */
+.wz-when { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; margin: 14px 0 4px; }
+.wz-when .field { display: grid; gap: 4px; margin: 0; }
+.wz-when .input { min-height: 40px; }
+.wz-when .hint { flex: 1 1 280px; margin: 0 0 8px; }
+.wz-law-time { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+.wz-law-time > p { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; line-height: 1.5; }
+.wz-law-time > p > .ic { flex: none; margin-top: 3px; color: var(--text-3); }

@@ -23,6 +23,7 @@ export const AGENCIES = {
       ['toa-an/kho-ban-an', 'book', 'Kho bản án, án lệ', 'Bản án tương tự, thống kê mức án'],
       ['toa-an/bieu-mau', 'file', 'Biểu mẫu Tòa án', 'Mẫu soạn sẵn, mẫu Word của đơn vị'],
       ['binh-luan', 'book', 'Bình luận BLHS', 'Đọc từng điều, tra cứu nhanh'],
+      ['bo-luat', 'scales', 'BLHS các thời kỳ', '1985, 1999, 2015, 2026 — theo ngày thực hiện hành vi'],
       ['legal', 'layers', 'Cây hỏi đáp pháp luật', 'Tội danh, cấu thành, vấn đề cần làm rõ'],
     ],
     bottom: [
@@ -47,6 +48,7 @@ export const AGENCIES = {
       ['loi-khai', 'quote', 'Phân tích lời khai', 'Đối chiếu nhiều lời khai'],
       ['so-do', 'chart', 'Sơ đồ vụ việc', 'Quan hệ người, sự kiện, vật chứng'],
       ['forms', 'clipboard', 'Biểu mẫu tố tụng', 'Mẫu theo giai đoạn điều tra'],
+      ['bo-luat', 'scales', 'BLHS các thời kỳ', '1985, 1999, 2015, 2026 — theo ngày thực hiện hành vi'],
       ['legal', 'layers', 'Cây hỏi đáp pháp luật', 'Tội danh, cấu thành, vấn đề cần làm rõ'],
     ],
     bottom: [

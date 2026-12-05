@@ -34,6 +34,7 @@ import * as caseMap from './views/case-map.js';
 import * as statements from './views/statements.js';
 import * as security from './views/security.js';
 import * as binhLuan from './views/binh-luan.js';
+import * as boLuat from './views/bo-luat.js';
 import * as traCuu from './views/tra-cuu.js';
 import * as toaAn from './views/toa-an.js';
 import * as coQuan from './views/co-quan.js';
@@ -60,6 +61,7 @@ const ROUTES = {
   'so-do': { mod: caseMap, title: 'Sơ đồ vụ việc', perm: 'legal' },
   forms: { mod: forms, title: 'Biểu mẫu tố tụng', perm: 'legal' },
   'binh-luan': { mod: binhLuan, title: 'Bình luận Bộ luật Hình sự', perm: 'legal' },
+  'bo-luat': { mod: boLuat, title: 'Bộ luật Hình sự các thời kỳ', perm: 'legal' },
   'toa-an': { mod: toaAn, title: 'Tòa án — hồ sơ xét xử', perm: 'legal' },
   kho: { mod: kho, title: 'Kho hồ sơ & Trợ lý AI', perm: 'legal' },
   chat: { mod: chat, title: 'Trợ lý AI', perm: 'docs' },

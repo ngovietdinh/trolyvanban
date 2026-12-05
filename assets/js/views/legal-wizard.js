@@ -7,6 +7,7 @@ import { findCrime, crimeWithCustomActs, searchCrimes } from '../legal/engine.js
 import { analyzeActs, analyzeOffline, mergeResults } from '../legal/analyze.js';
 import { store } from '../lib/store.js';
 import { aiModeHtml, bindMethod, readMethod, runMethod, METHOD_LABEL } from './legal-analyze.js';
+import { lawAt, versionAt, fmtIso, isoDate } from '../legal/law-versions.js';
 import { dropzoneHtml, bindDropzone, readAll, toRows, newRow, rowHtml, bindRows, commitRows, mountRowsRefine } from './acts-review.js';
 
 export const WIZARD_STEPS = ['Hành vi', 'Điều luật đề xuất', 'Hành vi theo điều', 'Câu hỏi & sơ đồ cây'];
@@ -77,6 +78,12 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     $('[data-wz-foot]', host).innerHTML = html;
   };
 
+  /** "Hành vi ngày …: áp dụng BLHS 1999" */
+  function whenSay(d) {
+    const v = versionAt(d);
+    return v ? `Hành vi ngày ${fmtIso(d)}: áp dụng <strong>${escapeHtml(v.ten)}</strong> — điều luật đề xuất được đối chiếu sang bộ luật này.` : `Ngày ${fmtIso(d)} trước 01/01/1986 — phần mềm chưa có văn bản cho thời điểm này.`;
+  }
+
   /* ---------- ① Hành vi ---------- */
   function step1() {
     const body = $('[data-wz-body]', host);
@@ -93,9 +100,18 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
           <details class="wz-paste" ${s.docText ? 'open' : ''}><summary>Hoặc dán nội dung tài liệu</summary><textarea class="textarea" rows="5" data-doc placeholder="Dán nội dung tài liệu…">${escapeHtml(s.docText)}</textarea></details>
         </div>
       </div>
+      <div class="wz-when">
+        <label class="field"><span class="label">Ngày thực hiện hành vi</span><input class="input" type="date" data-wz-date value="${escapeHtml(s.ngayHanhVi || '')}" min="1986-01-01" /></label>
+        <p class="hint" data-wz-date-say>${s.ngayHanhVi ? whenSay(s.ngayHanhVi) : 'Để áp dụng đúng bộ luật theo thời điểm (BLHS 1985, 1999, 2015 hoặc BLHS 2026) và điều tương ứng. Để trống: đề xuất theo BLHS 2015 hiện hành.'}</p>
+      </div>
       <div class="la-mode">${aiModeHtml(ai, s.method)}</div>
       <p class="hint" data-progress hidden></p>`;
     dz = bindDropzone(body);
+    $('[data-wz-date]', body).addEventListener('change', (e) => {
+      s.ngayHanhVi = isoDate(e.target.value);
+      $('[data-wz-date-say]', body).innerHTML = s.ngayHanhVi ? whenSay(s.ngayHanhVi) : 'Để trống: đề xuất theo BLHS 2015 hiện hành.';
+      persist();
+    });
     bindMethod(body, (m) => {
       s.method = m;
       persist();
@@ -185,6 +201,7 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
                 <div class="wz-meter" title="Mức độ phù hợp"><span style="width:${Math.round(((c.score || 0) / max) * 100)}%"></span></div>
                 <ul class="wz-reasons">${(c.reasons || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('')}${nActs(c.dieu) && !(c.reasons || []).some((r) => /hành vi/.test(r)) ? `<li><strong>${nActs(c.dieu)}</strong> hành vi đề xuất</li>` : ''}</ul>
                 ${signsHtml(c, crime)}
+                ${s.ngayHanhVi ? `<div class="wz-law-time" data-wz-lt="${c.dieu}"><p class="hint">Đang đối chiếu bộ luật theo ngày ${fmtIso(s.ngayHanhVi)}…</p></div>` : ''}
               </div>
               <label class="wz-primary" title="Điều chính của kế hoạch hỏi"><input type="radio" name="wz-primary" data-primary="${c.dieu}" ${s.primary === c.dieu ? 'checked' : ''} ${on ? '' : 'disabled'} />Điều chính</label>
             </article>`;
@@ -211,6 +228,7 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     };
     $$('[data-pick]', body).forEach((cb) => cb.addEventListener('change', sync));
     $('[data-redo]', body).addEventListener('click', () => go(1));
+    fillLawTime(body);
     $$('[data-primary]', body).forEach((r) =>
       r.addEventListener('change', () => {
         s.primary = r.dataset.primary;
@@ -234,6 +252,24 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     });
     foot2();
   }
+  /** Điều áp dụng theo ngày thực hiện hành vi cho từng điều đề xuất (đánh số theo BLHS 2015). */
+  async function fillLawTime(body) {
+    const d = s.ngayHanhVi;
+    for (const el of $$('[data-wz-lt]', body)) {
+      const so = el.dataset.wzLt;
+      try {
+        const r = await lawAt(so, d);
+        if (!el.isConnected) return;
+        const warn = r.notes.filter((n) => n.level === 'canh' || n.level === 'thieu');
+        el.innerHTML = r.article
+          ? `<p>${icon('scales', 'ic-sm')}<span>Theo ngày ${fmtIso(d)}: áp dụng <strong>${escapeHtml(r.version.ngan)} — Điều ${escapeHtml(r.so)}. ${escapeHtml(r.article.ten)}</strong>${r.version.id.startsWith('blhs-2015') ? '' : ` (tương ứng Điều ${escapeHtml(so)} BLHS 2015)`}. <a href="#bo-luat/${r.version.id}/${encodeURIComponent(r.so)}">Xem nguyên văn</a></span></p>${warn.map((n) => `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(n.text)}</span></p>`).join('')}`
+          : `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(warn.map((n) => n.text).join(' ') || 'Không xác định được điều áp dụng theo ngày.')}</span></p>`;
+      } catch (e) {
+        if (el.isConnected) el.innerHTML = `<p class="note warn">${escapeHtml(e.message)}</p>`;
+      }
+    }
+  }
+
   function foot2() {
     foot(`<button class="btn btn-ghost" type="button" data-back>${icon('chevron-left', 'ic-sm')}Bước 1</button><span class="wz-sum">${s.chosen.length ? `Đã chọn <strong>${s.chosen.length}</strong> điều · điều chính <strong>Điều ${s.primary}</strong>` : 'Chưa chọn điều luật nào'}</span><span class="spacer"></span><button class="btn btn-primary" type="button" data-next ${needAttr(s.chosen.length ? '' : 'Chưa chọn điều luật nào — tích chọn ít nhất một điều trong danh sách')}>Tiếp tục: chọn hành vi ${icon('arrow-right', 'ic-sm')}</button>`);
     $('[data-back]', host).addEventListener('click', () => go(1));

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { parseBinhLuan } from '../../assets/js/legal/binh-luan.js';
 import { sentencesOf, parseVerdict } from '../../assets/js/legal/court.js';
 import { detectType, srcRange, reviewEvidence, elementMatrix, evidenceRows } from '../../assets/js/legal/court-evidence.js';
-import { lawNotes, ageChecks, ageAt, DEFAULT_LAWS } from '../../assets/js/legal/court-law-time.js';
+import { lawNotes, ageChecks, ageAt, DEFAULT_LAWS, mergeLaws } from '../../assets/js/legal/court-law-time.js';
 import { parseKhoDoc, findSimilar, relatedPrecedents } from '../../assets/js/legal/court-similar.js';
 import { thamTra, buildThamTraReport, buildReplyLetter, thamTraWorkbook } from '../../assets/js/legal/court-review.js';
 import { courtBaDb } from '../../assets/js/legal/court-ba-db.js';
@@ -142,7 +142,17 @@ test('pháp luật theo thời điểm và tuổi chịu trách nhiệm hình s�
   assert.equal(a[0].level, 'loi'); // 15 tuổi, khoản 2 Điều 174 là tội nghiêm trọng
   assert.match(a[0].text, /15 tuổi.*tội nghiêm trọng/);
   assert.equal(a[1].level, 'dung');
-  assert.equal(DEFAULT_LAWS.find((l) => l.id === 'luat-86-2025').kiemTra, true);
+  // Ngày hiệu lực Luật 86/2025/QH15 đã đối chiếu với Văn bản hợp nhất 135/VBHN-VPQH → không còn cờ "cần kiểm tra".
+  assert.ok(!DEFAULT_LAWS.find((l) => l.id === 'luat-86-2025').kiemTra);
+  // BLHS 2026 áp dụng cho hành vi từ 01/3/2027; BLHS 2015 hết hiệu lực trước đó; danh mục cũ đã lưu được bổ sung văn bản mới.
+  assert.equal(DEFAULT_LAWS.find((l) => l.id === 'blhs-2026').tu, '2027-03-01');
+  assert.match(lawNotes({ ngayHanhVi: '2027-05-01', ngayXetXu: '2027-08-01' })[0].text, /Bộ luật Hình sự năm 2026/);
+  assert.ok(lawNotes({ ngayHanhVi: '2026-05-01', ngayXetXu: '2026-12-20' }).some((x) => /Nghị quyết 54\/2026\/QH16/.test(x.text)));
+  assert.match(lawNotes({ ngayHanhVi: '1995-05-01' })[0].text, /Bộ luật Hình sự năm 1985/);
+  const old = [{ id: 'blhs-2015', loai: 'blhs', ten: 'BLHS 2015', tu: '2018-01-01', den: '' }];
+  const merged = mergeLaws(old);
+  assert.equal(merged.find((l) => l.id === 'blhs-2015').den, '2027-02-28');
+  assert.ok(merged.some((l) => l.id === 'blhs-2026') && merged.some((l) => l.id === 'blhs-1985'));
 });
 
 test('kho bản án, án lệ: đọc văn bản, bản án tương tự, thống kê mức án, án lệ liên quan', () => {

@@ -8,14 +8,30 @@ import { parseArticle, articleFrames, crimeClass } from './court.js';
 import { parseIso, fmtDate } from './court-penalty.js';
 
 export const DEFAULT_LAWS = [
+  { id: 'blhs-1985', loai: 'blhs', ten: 'Bộ luật Hình sự năm 1985', tu: '1986-01-01', den: '2000-06-30' },
   { id: 'blhs-1999', loai: 'blhs', ten: 'Bộ luật Hình sự năm 1999 (sửa đổi, bổ sung năm 2009)', tu: '2000-07-01', den: '2017-12-31' },
-  { id: 'blhs-2015', loai: 'blhs', ten: 'Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)', tu: '2018-01-01', den: '' },
-  { id: 'luat-86-2025', loai: 'blhs', ten: 'Luật số 86/2025/QH15 sửa đổi, bổ sung một số điều của Bộ luật Hình sự', tu: '2025-07-01', den: '', suaDoi: true, kiemTra: true },
-  { id: 'bltths-2015', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2015 (sửa đổi, bổ sung)', tu: '2018-01-01', den: '' },
-  { id: 'vbhn-172-2026', loai: 'bltths', ten: 'Văn bản hợp nhất số 172/2026/VBHN-LQ-VPQH ngày 01/10/2026 (tra cứu nguyên văn)', tu: '2026-10-01', den: '', hopNhat: true, kiemTra: true },
+  { id: 'blhs-2015', loai: 'blhs', ten: 'Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)', tu: '2018-01-01', den: '2027-02-28' },
+  { id: 'luat-86-2025', loai: 'blhs', ten: 'Luật số 86/2025/QH15 sửa đổi, bổ sung một số điều của Bộ luật Hình sự', tu: '2025-07-01', den: '', suaDoi: true },
+  { id: 'luat-59-2024', loai: 'blhs', ten: 'Luật Tư pháp người chưa thành niên số 59/2024/QH15 (bãi bỏ Chương XII, sửa đổi một số điều Bộ luật Hình sự)', tu: '2026-01-01', den: '', suaDoi: true },
+  { id: 'blhs-2026', loai: 'blhs', ten: 'Bộ luật Hình sự năm 2026 (số 36/2026/QH16)', tu: '2027-03-01', den: '' },
+  { id: 'bltths-2015', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2015 (sửa đổi, bổ sung)', tu: '2018-01-01', den: '2027-02-28' },
+  { id: 'vbhn-172-2026', loai: 'bltths', ten: 'Văn bản hợp nhất số 172/2026/VBHN-LQ-VPQH ngày 01/10/2026 (tra cứu nguyên văn)', tu: '2026-10-01', den: '2027-02-28', hopNhat: true, kiemTra: true },
+  { id: 'bltths-2026', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2026 (số 50/2026/QH16)', tu: '2027-03-01', den: '', kiemTra: true },
 ];
 export const LAWS_KEY = 'court-laws';
-export const mergeLaws = (saved) => (Array.isArray(saved) && saved.length ? saved : DEFAULT_LAWS).map((x) => ({ ...x }));
+/**
+ * Danh mục đã lưu + văn bản đặt sẵn mới bổ sung (theo id). Văn bản đặt sẵn mà bản lưu cũ để trống "hết hiệu lực" (vd. BLHS 2015
+ * trước khi có BLHS 2026) được điền ngày hết hiệu lực mới, để hai bộ luật không cùng áp dụng cho một ngày.
+ */
+export const mergeLaws = (saved) => {
+  if (!Array.isArray(saved) || !saved.length) return DEFAULT_LAWS.map((x) => ({ ...x }));
+  const out = saved.map((x) => {
+    const d = DEFAULT_LAWS.find((y) => y.id === x.id);
+    return d && !x.den && d.den ? { ...x, den: d.den } : { ...x };
+  });
+  for (const d of DEFAULT_LAWS) if (!out.some((x) => x.id === d.id)) out.push({ ...d });
+  return out;
+};
 
 const inRange = (d, l) => {
   const tu = parseIso(l.tu);
@@ -38,7 +54,12 @@ export function lawNotes({ ngayHanhVi = '', ngayXetXu = '', laws = DEFAULT_LAWS,
   const blhs = laws.filter((l) => l.loai === 'blhs');
   const base = blhs.filter((l) => !l.suaDoi && inRange(hv, l));
   out.push({ level: 'dung', text: `Ngày thực hiện hành vi ${fmtDate(hv)}: áp dụng ${base.map((l) => l.ten).join('; ') || 'văn bản có hiệu lực tại thời điểm đó (chưa có trong danh mục)'}.` });
-  if (base.some((l) => l.id === 'blhs-1999')) out.push({ level: 'canh', text: 'Hành vi thực hiện trước ngày 01/01/2018: đối chiếu Bộ luật Hình sự 1999 và quy định chuyển tiếp (Nghị quyết số 41/2017/QH14 về thi hành Bộ luật Hình sự 2015) — áp dụng quy định có lợi cho người phạm tội.', law: law7 });
+  if (base.some((l) => l.id === 'blhs-1999')) out.push({ level: 'canh', text: 'Hành vi thực hiện trước ngày 01/01/2018: đối chiếu Bộ luật Hình sự 1999 (Nghị quyết số 41/2017/QH14 về thi hành Bộ luật Hình sự 2015 hết hiệu lực từ 03/12/2026 — nay áp dụng Điều 7 BLHS) — áp dụng quy định có lợi cho người phạm tội.', law: law7 });
+  if (base.some((l) => l.id === 'blhs-1985')) out.push({ level: 'canh', text: 'Hành vi thực hiện trước ngày 01/7/2000: áp dụng Bộ luật Hình sự 1985 (đã sửa đổi năm 1989, 1991, 1992, 1997), đối chiếu quy định có lợi của các bộ luật sau (Điều 7 BLHS).', law: law7 });
+  // Bộ luật Hình sự 2026 và Nghị quyết số 54/2026/QH16 về thi hành (hiệu lực từ 03/12/2026).
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  if (iso(hv) >= '2027-03-01') out.push({ level: 'goi', text: 'Hành vi từ 0 giờ ngày 01/3/2027: áp dụng Bộ luật Hình sự năm 2026 (khoản 1 Điều 1 Nghị quyết số 54/2026/QH16).' });
+  else if (iso(xx) >= '2026-12-03') out.push({ level: 'canh', text: 'Hành vi trước 01/3/2027: áp dụng văn bản có hiệu lực khi thực hiện hành vi; quy định có lợi của Bộ luật Hình sự 2026 (xóa bỏ tội, hình phạt, tình tiết tăng nặng; hình phạt nhẹ hơn; nâng định lượng…) được áp dụng, quy định không có lợi thì không (khoản 2, 3, 6 Điều 1 Nghị quyết 54/2026/QH16). Kể từ ngày công bố Bộ luật: không áp dụng tử hình với tội mà BLHS 2026 đã bỏ tử hình; không xử lý hình sự hành vi BLHS 2026 không còn quy định là tội phạm (khoản 11). Đối chiếu điều tương ứng ở mục “BLHS các thời kỳ”.' });
   for (const l of blhs.filter((x) => x.suaDoi)) {
     const tu = parseIso(l.tu);
     if (!tu) continue;
