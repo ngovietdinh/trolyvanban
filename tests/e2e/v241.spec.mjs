@@ -120,11 +120,13 @@ test.describe('v2.41 — Thẩm tra: 5 câu hỏi, chứng cứ theo bút lục,
     await expect(page.locator('[data-q="q4"]')).toContainText('Đơn kháng cáo “Đơn dán 1” của Nguyễn Văn An');
     // Cài đặt: văn bản pháp luật theo thời điểm, sửa được.
     await page.goto('/app.html#toa-an/cai-dat');
-    const row = page.locator('.ct-laws tr', { hasText: 'cần kiểm tra' }).first();
+    // Danh mục đặt sẵn: BLHS 1985, 1999, 2015, Luật 86/2025 (dòng 4), Luật 59/2024, BLHS 2026, BLTTHS…
+    const row = page.locator('.ct-laws tbody tr').nth(3);
     await expect(row.locator('[data-lf="ten"]')).toHaveValue(/Luật số 86\/2025\/QH15/);
+    await expect(page.locator('.ct-laws [data-lf="ten"]').nth(5)).toHaveValue(/Bộ luật Hình sự năm 2026/);
     await row.locator('[data-lf="tu"]').fill('2025-07-01');
     await page.reload();
-    await expect(page.locator('.ct-laws tr').nth(3).locator('[data-lf="tu"]')).toHaveValue('2025-07-01');
+    await expect(page.locator('.ct-laws tbody tr').nth(3).locator('[data-lf="tu"]')).toHaveValue('2025-07-01');
     t.assertClean();
   });
 });
