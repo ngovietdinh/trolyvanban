@@ -112,7 +112,7 @@ const RE_PHAN = /^PH[ẦA]N\s+(?:TH[ỨU]\s+(NHẤT|HAI|BA)|(CHUNG|CÁC TỘI PH
 const RE_CHUONG = new RegExp(`^CH[ƯU]ƠNG\\s+(${ROMAN})\\b\\.?\\s*(.*)$`, 'iu');
 const RE_MUC = /^M[ỤU]C\s+(\d+)\b\.?\s*(.*)$/iu;
 const RE_DIEU = /^Điều\s+(\d{1,3}[a-zđ]?)((?:\s*\[\d+\])*)\s*[.:]\s*(.*)$/u; // "Điều 317.[310] Tội…" / "Điều 317 [310]. Tội…"
-const END = /^(?:Bộ luật này (?:đã )?được Quốc hội|Luật này (?:đã )?được Quốc hội|Nghị quyết này (?:đã )?được Quốc hội|CHỦ TỊCH QUỐC HỘI|XÁC THỰC VĂN BẢN HỢP NHẤT|CHỦ NHIỆM|KT\. CHỦ NHIỆM|Nơi nhận|-{5,}|_{5,})/u;
+const END = /^(?:Bộ luật này (?:đã )?được Quốc hội|Luật này (?:đã )?được Quốc hội|Nghị quyết này (?:đã )?được Quốc hội|Quy định về việc thi hành|Điều \d+ của Luật số|VĂN PHÒNG QUỐC HỘI$|Số:\s*\d+\/VBHN|CHỦ TỊCH QUỐC HỘI|XÁC THỰC VĂN BẢN HỢP NHẤT|CHỦ NHIỆM|KT\. CHỦ NHIỆM|Nơi nhận|-{5,}|_{5,})/u;
 
 /** Dòng văn bản → điều luật. Chỉ nhận dãy số điều tăng dần của chính bộ luật (bỏ điều khoản thi hành của luật sửa đổi phía sau). */
 export function linesToArticles(lines, notes = {}) {

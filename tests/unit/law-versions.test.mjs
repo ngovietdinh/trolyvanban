@@ -100,6 +100,11 @@ test('quy định có lợi: so khung hình phạt, BLHS 2026 bỏ tử hình, N
   f = await L.favorableNotes('134', '2016-05-12', { xetXu: '2026-12-05' });
   const c15 = f.compare.find((c) => c.version.id === 'blhs-2015');
   assert.ok(c15 && c15.cmp.diff > 0, c15?.text);
+  // Điều 113 (khủng bố nhằm chống chính quyền nhân dân): không ghép nhầm sang điều khác; ghi chú riêng theo khoản 7.
+  assert.equal(L.mapNumber(await L.loadMap(), 'blhs-2015', '113', 'blhs-2026'), null);
+  f = await L.favorableNotes('113', '2026-05-01', { xetXu: '2026-12-20' });
+  assert.ok(f.notes.some((n) => /khoản 7 Điều 1 Nghị quyết 54/.test(n.text)));
+  assert.ok(!f.notes.some((n) => /điểm c khoản 11/.test(n.text)));
   // Điều thuộc khoản 8 Điều 1 Nghị quyết 54 (trốn thuế — Điều 200).
   f = await L.favorableNotes('200', '2026-01-10', { xetXu: '2026-12-20' });
   assert.ok(f.notes.some((n) => /khoản 8 Điều 1 Nghị quyết 54/.test(n.text)));

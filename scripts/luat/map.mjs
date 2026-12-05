@@ -82,9 +82,18 @@ const pairs = [
   ['blhs-2015-2017', 'blhs-1999'],
   ['blhs-1999', 'blhs-1985'],
 ];
+// Ngoại lệ có căn cứ văn bản (ghi đè kết quả tự động): null = không có điều tương ứng.
+const OVERRIDES = {
+  // Khoản 7 Điều 1 Nghị quyết 54/2026/QH16: BLHS 2026 không quy định tội danh khủng bố nhằm chống chính quyền nhân dân (Điều 113 BLHS 2015).
+  'blhs-2015>blhs-2026': { 113: null },
+};
 const out = { ghiChu: 'Đối chiếu tự động theo tên điều và khoản 1 — mục có kiemTra cần đối chiếu nguyên văn trước khi dùng.', bang: {} };
 for (const [a, b] of pairs) {
   const m = match(L[a], L[b]);
+  for (const [so, v] of Object.entries(OVERRIDES[`${a}>${b}`] || {})) {
+    if (v === null) delete m[so];
+    else m[so] = v;
+  }
   out.bang[`${a}>${b}`] = m;
   const rev = {};
   for (const [sa, v] of Object.entries(m)) if (!v.gop || !rev[v.so]) rev[v.so] = { so: sa, diem: v.diem, ...(v.kiemTra ? { kiemTra: true } : {}), ...(v.gop ? { gop: true } : {}) };

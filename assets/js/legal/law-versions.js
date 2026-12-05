@@ -229,6 +229,10 @@ export async function favorableNotes(so, date, { fromId = 'blhs-2015', xetXu = '
     const art = m ? law.articles.find((a) => a.so === m.so) : null;
     if (!art) {
       out.compare.push({ version: v, article: null, so: null, cmp: null, text: `${v.ngan}: không tìm thấy điều tương ứng bằng đối chiếu tự động.` });
+      if (is2026 && fam(applied.version.id) === '2015' && applied.article.so === '113') {
+        out.notes.push({ level: 'canh', text: 'BLHS 2026 không quy định tội khủng bố nhằm chống chính quyền nhân dân: vụ án đang điều tra, truy tố, xét xử tiếp tục áp dụng Điều 113 BLHS 2015; đã có bản án thì không được căn cứ vào đó để kháng cáo, kháng nghị theo hướng không phạm tội; hành vi xảy ra trước 01/3/2027 mà sau đó mới bị phát hiện thì áp dụng tội danh tương ứng của BLHS 2026 (khoản 7 Điều 1 Nghị quyết 54/2026/QH16).' });
+        continue;
+      }
       if (is2026) out.notes.push({ level: 'canh', text: `Chưa tìm thấy điều tương ứng trong BLHS 2026 — nếu BLHS 2026 không còn quy định hành vi này là tội phạm thì không xử lý hình sự (điểm c khoản 11 Điều 1 Nghị quyết 54/2026/QH16, áp dụng từ ngày công bố Bộ luật). Tra mục lục BLHS 2026 để chắc chắn.` });
       continue;
     }
