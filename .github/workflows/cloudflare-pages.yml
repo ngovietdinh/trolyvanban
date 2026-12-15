@@ -38,19 +38,25 @@ jobs:
             exit 0
           fi
           API=https://api.cloudflare.com/client/v4
-          cf() { curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API$1"; }
-          # Không có CLOUDFLARE_ACCOUNT_ID thì tự tìm tài khoản đang chứa dự án trolyvanban.
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            for id in $(cf "/accounts?per_page=50" | jq -r '.result[].id'); do
-              if cf "/accounts/$id/pages/projects/trolyvanban" >/dev/null 2>&1; then CLOUDFLARE_ACCOUNT_ID=$id; break; fi
-            done
-          fi
-          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Không tìm thấy dự án trolyvanban bằng token này. Kiểm tra token có quyền Cloudflare Pages: Edit, hoặc thêm secret CLOUDFLARE_ACCOUNT_ID."
+          cf() { curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API$1"; }
+          echo "Kiểm tra token: $(cf /user/tokens/verify | jq -c '{success, status: .result.status, errors: [.errors[]?.message]}')"
+          if [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then IDS=$CLOUDFLARE_ACCOUNT_ID; else IDS=$(cf "/accounts?per_page=50" | jq -r '.result[]?.id'); fi
+          echo "Số tài khoản token thấy được: $(echo "$IDS" | grep -c . || true)"
+          # Tìm dự án Pages: đúng tên trolyvanban, hoặc có địa chỉ trolyvanban.pages.dev, hoặc dự án duy nhất có chữ trolyvanban.
+          PROJECT=""; ACC=""
+          for id in $IDS; do
+            LIST=$(cf "/accounts/$id/pages/projects?per_page=100")
+            echo "Tài khoản ${id:0:6}…: dự án Pages = $(echo "$LIST" | jq -c '[.result[]? | "\(.name) (\(.subdomain))"]') lỗi = $(echo "$LIST" | jq -c '[.errors[]?.message]')"
+            P=$(echo "$LIST" | jq -r '[.result[]? | select(.name == "trolyvanban" or .subdomain == "trolyvanban.pages.dev")][0].name // empty')
+            [ -z "$P" ] && P=$(echo "$LIST" | jq -r '[.result[]? | select(.name | test("trolyvanban"))] | if length == 1 then .[0].name else empty end')
+            if [ -n "$P" ]; then PROJECT=$P; ACC=$id; break; fi
+          done
+          if [ -z "$PROJECT" ]; then
+            echo "::error::Không tìm thấy dự án Pages trolyvanban bằng token này (xem danh sách in ở trên). Token cần quyền Account → Cloudflare Pages → Edit cho đúng tài khoản."
             exit 1
           fi
-          export CLOUDFLARE_ACCOUNT_ID
-          # Đăng lên đúng nhánh production của dự án để trang chính trolyvanban.pages.dev cập nhật.
-          BRANCH=$(cf "/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/trolyvanban" | jq -r '.result.production_branch // "main"')
-          echo "Nhánh production: $BRANCH"
-          npx --yes wrangler@4.173.1 pages deploy dist-web --project-name=trolyvanban --branch="$BRANCH" --commit-dirty=true
+          export CLOUDFLARE_ACCOUNT_ID=$ACC
+          # Đăng lên đúng nhánh production của dự án để trang chính cập nhật.
+          BRANCH=$(cf "/accounts/$ACC/pages/projects/$PROJECT" | jq -r '.result.production_branch // "main"')
+          echo "Dự án: $PROJECT — nhánh production: $BRANCH"
+          npx --yes wrangler@4.173.1 pages deploy dist-web --project-name="$PROJECT" --branch="$BRANCH" --commit-dirty=true
