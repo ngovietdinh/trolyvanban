@@ -144,3 +144,49 @@ test('bộ tách văn bản: chương cùng dòng với điều, chú thích h�
   assert.deepEqual(arts[2].suaDoi, [{ luat: 'Luật số 12/2017/QH14', tu: '2018-01-01' }]);
   assert.ok(!arts.some((a) => /Hiệu lực thi hành của luật sửa đổi/.test(a.ten)));
 });
+
+// v2.53: Công văn 732/TANDTC-PC, Nghị quyết 37/2026/QH16.
+test('dữ liệu Công văn 732 và Nghị quyết 37: đủ phụ lục, mục, điều', () => {
+  const cv = load('cv-732-2026');
+  assert.equal(cv.phuLuc.length, 2);
+  assert.equal(cv.phuLuc[0].items.length, 3);
+  assert.equal(cv.phuLuc[1].items.length, 85);
+  assert.deepEqual(cv.phuLuc[1].items.map((x) => x.stt), Array.from({ length: 85 }, (_, i) => i + 1));
+  assert.ok(cv.phuLuc.every((p) => p.items.every((x) => x.ten && x.dan && x.dieu.length && x.trich.length)));
+  assert.deepEqual(cv.phuLuc[0].items.map((x) => x.dieu[0]), ['23', '26', '28']);
+  assert.match(cv.ky.join(' '), /Nguyễn Văn Tiến/);
+  const nq = load('nq-37-2026');
+  assert.equal(nq.articles.length, 13);
+  assert.equal(nq.tu, '2026-09-01');
+  assert.equal(nq.den, '2029-08-31');
+});
+
+test('Công văn 732: tội bỏ tử hình, tội bị bãi bỏ, thay đổi cấu thành (Phụ lục II), Nghị quyết 37', async () => {
+  const opt = { xetXu: '2026-12-15' };
+  const t = (f) => [...f.applied.notes, ...f.notes].map((n) => n.text).join('\n');
+  // Mua bán trái phép chất ma túy: 2015 Điều 251 → 2026 Điều 237, bỏ tử hình.
+  const ma = await L.favorableNotes('251', '2026-06-01', opt);
+  assert.match(t(ma), /bỏ hình phạt tử hình đối với tội này \(Điều 237 BLHS 2026\)/);
+  assert.match(t(ma), /mục I\.1, I\.2 Công văn 732/);
+  // Trộm cắp: 2015 Điều 173 → Phụ lục II, mục 3 (khoản 1 Điều 156 BLHS 2026).
+  const tc = await L.favorableNotes('173', '2026-06-01', opt);
+  assert.match(t(tc), /Phụ lục II Công văn 732\/TANDTC-PC \(mục 3\)/);
+  // Tổ chức tảo hôn bị bãi bỏ.
+  const th = await L.favorableNotes('183', '2026-05-01', opt);
+  assert.match(t(th), /bãi bỏ tội danh này \(Điều 183 BLHS 2015\)/);
+  assert.doesNotMatch(t(th), /Chưa tìm thấy điều tương ứng trong BLHS 2026/);
+  // Trước ngày công bố: chưa áp dụng.
+  const truoc = await L.favorableNotes('183', '2026-05-01', { xetXu: '2026-11-01' });
+  assert.doesNotMatch(t(truoc), /bãi bỏ tội danh này/);
+  // 361, 362 không còn ghép với điều BLHS 2026.
+  const map = await L.loadMap();
+  assert.equal(L.mapNumber(map, 'blhs-2015', '361', 'blhs-2026'), null);
+  assert.equal(L.mapNumber(map, 'blhs-2015', '362', 'blhs-2026'), null);
+  const sau = await L.lawAt('361', '2027-05-01', { fromId: 'blhs-2015' });
+  assert.match(sau.notes.map((n) => n.text).join(' '), /không phải là tội phạm/);
+  // Nghị quyết 37: tội kinh tế có, tội tham nhũng thì ghi rõ không thuộc.
+  assert.match(t(await L.favorableNotes('219', '2026-02-01', opt)), /Nghị quyết 37\/2026\/QH16 — không truy cứu/);
+  assert.match(t(await L.favorableNotes('353', '2026-02-01', opt)), /không thuộc cơ chế đặc thù của Nghị quyết 37/);
+  assert.doesNotMatch(t(await L.favorableNotes('134', '2026-02-01', opt)), /Nghị quyết 37/);
+  assert.deepEqual((await L.cv732Items('156')).map((x) => [x.pl, x.stt]), [['II', 3]]);
+});

@@ -4,7 +4,7 @@
 import { $, $$, icon, toast, escapeHtml, debounce } from '../ui.js';
 import { store } from '../lib/store.js';
 import { foldKeep, tokens, matchAt } from '../lib/universal-search.js';
-import { LAW_VERSIONS, versionById, versionAt, loadVersion, loadMap, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
+import { LAW_VERSIONS, GUIDE_DOCS, DEATH_REMOVED_2026, versionById, versionAt, loadVersion, loadMap, loadGuide, cv732Items, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
 
 export const DATE_KEY = 'bo-luat-ngay-hanh-vi';
 const XX_KEY = 'bo-luat-ngay-giai-quyet';
@@ -64,6 +64,7 @@ export function render(ctx, params = []) {
   };
 
   async function draw() {
+    if (params[0] === 'vb') return drawGuide(GUIDE_DOCS.find((d) => d.id === params[1]) || GUIDE_DOCS[0]);
     const my = ++token;
     const { id, so } = want();
     const v = versionById(id);
@@ -86,6 +87,7 @@ export function render(ctx, params = []) {
       <div class="bluat-vers seg" role="group" aria-label="Chọn bộ luật">${LAW_VERSIONS.map(
         (x) => `<a class="bluat-ver" href="${verHref(x.id, '')}" data-bluat-ver="${x.id}" aria-pressed="${x.id === id}"><strong>${escapeHtml(x.ngan)}</strong><small>${fmtIso(x.tu)} – ${x.den ? fmtIso(x.den) : 'nay'}</small>${applied?.id === x.id ? '<span class="badge badge-accent">Theo ngày</span>' : ''}</a>`,
       ).join('')}</div>
+      ${guideLinksHtml('')}
       <div class="bl-layout">
         <details class="bl-toc-wrap" ${matchMedia('(max-width: 900px)').matches && so ? '' : 'open'}><summary class="bl-toc-head">${icon('layers', 'ic-sm')}Mục lục ${escapeHtml(v.ngan)}</summary>
           <label class="bl-search">${icon('search', 'ic-sm')}<input class="input input-sm" type="search" placeholder="Số điều hoặc từ khóa (không dấu được)…" data-bluat-q aria-label="Tìm trong ${escapeHtml(v.ngan)}" /></label>
@@ -112,10 +114,65 @@ export function render(ctx, params = []) {
       return;
     }
     store.set(LAST_KEY, { id, so: art.so });
-    main.innerHTML = `${navHtml(law, art)}${articleHtml(law, art)}<div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
+    main.innerHTML = `${navHtml(law, art)}${articleHtml(law, art)}<div data-bluat-cv></div><div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
     $('[data-bluat-toc] [aria-current="true"]', root)?.scrollIntoView({ block: 'center' });
+    if (law.id === 'blhs-2026') fillCv(art, my);
     fillTime(law, art, my);
     fillMap(law, art, my);
+  }
+
+  function guideLinksHtml(cur) {
+    return `<nav class="bluat-guides" aria-label="Văn bản thi hành, hướng dẫn"><span class="muted">Văn bản thi hành, hướng dẫn:</span>${GUIDE_DOCS.map(
+      (d) => `<a href="#bo-luat/vb/${d.id}" data-bluat-guide="${d.id}"${d.id === cur ? ' aria-current="page"' : ''}>${escapeHtml(d.ngan)}</a>`,
+    ).join('')}</nav>`;
+  }
+
+  /** Điều BLHS 2026 nằm trong danh sách của Công văn 732/TANDTC-PC (áp dụng từ 03/12/2026). */
+  async function fillCv(art, my) {
+    const items = await cv732Items(art.so).catch(() => []);
+    const death = DEATH_REMOVED_2026.includes(art.so);
+    const box = $('[data-bluat-cv]', root);
+    if (my !== token || !box || (!items.length && !death)) return;
+    const li = [];
+    if (death) li.push(`Tội có hình phạt tử hình bị bỏ (mục I.1, I.2): kể từ 03/12/2026 không áp dụng hình phạt tử hình; án tử hình đã tuyên chưa thi hành được chuyển thành tù chung thân.`);
+    for (const it of items) li.push(it.pl === 'I' ? `Phụ lục I, mục ${it.stt} — ${it.ten}: ${it.dan} bổ sung trường hợp loại trừ trách nhiệm hình sự, áp dụng từ 03/12/2026.` : `Phụ lục II, mục ${it.stt} — ${it.ten}: ${it.dan} thay đổi yếu tố cấu thành tội phạm; hành vi trước 01/3/2027 không còn cấu thành tội phạm theo quy định này thì không xử lý hình sự từ 03/12/2026.`);
+    box.innerHTML = `<section class="bluat-time bluat-cv"><h3>Công văn 732/TANDTC-PC</h3><ul class="bluat-notes-list">${li.map((t) => `<li class="lv-canh">${icon('alert', 'ic-sm')}<span>${escapeHtml(t)}</span></li>`).join('')}</ul><p class="hint"><a href="#bo-luat/vb/cv-732-2026">Đọc nguyên văn công văn và phụ lục</a></p></section>`;
+  }
+
+  /** #bo-luat/vb/<id>: nghị quyết thi hành, công văn hướng dẫn. */
+  async function drawGuide(doc) {
+    const my = ++token;
+    root.innerHTML = `<div class="page bl-page bluat-page">
+      <div class="page-head"><div><h1 class="page-title">${escapeHtml(doc.ngan)}</h1><p class="page-sub">${escapeHtml(doc.moTa)}.</p></div>
+        <a class="btn" href="#bo-luat">${icon('chevron-left', 'ic-sm')}BLHS các thời kỳ</a></div>
+      ${guideLinksHtml(doc.id)}
+      <div class="bluat-doc" data-bluat-doc><p class="hint">Đang tải ${escapeHtml(doc.ngan)}…</p></div>
+    </div>`;
+    let d;
+    try {
+      d = await loadGuide(doc.id);
+    } catch (e) {
+      if (my === token) $('[data-bluat-doc]', root).innerHTML = `<div class="empty"><div class="empty-icon">${icon('alert', 'ic-lg')}</div><h3>Không tải được ${escapeHtml(doc.ngan)}</h3><p>${escapeHtml(e.message)} — kiểm tra kết nối hoặc cập nhật ứng dụng, rồi tải lại trang.</p></div>`;
+      return;
+    }
+    if (my !== token) return;
+    const head = `<section class="bluat-info"><h2>${escapeHtml(d.ten)}</h2><p>${escapeHtml(d.so)}</p><p>Hiệu lực: ${fmtIso(d.tu)}${d.den ? ` – ${fmtIso(d.den)}` : ''}.</p>${d.ghiChu ? `<p class="hint">${escapeHtml(d.ghiChu)}</p>` : ''}<p class="hint">Nguồn: ${escapeHtml(d.nguon)}.</p></section>`;
+    const art2026 = (so) => `<a href="${verHref('blhs-2026', so)}">${escapeHtml(so)}</a>`;
+    const linkCite = (t) => escapeHtml(t).replace(/(Điều\s+)(\d{1,3})/gu, (m, a, n) => `${a}<a href="${verHref('blhs-2026', n)}">${n}</a>`);
+    let body;
+    if (d.loai === 'cong-van') {
+      body = `<article class="bl-article bluat-article"><section class="bl-vb">${d.vb.map((l) => `<p${lineClass(l) ? ` class="${lineClass(l)}"` : ''}>${escapeHtml(l)}</p>`).join('')}</section>
+        <p class="bluat-sign">${d.ky.map(escapeHtml).join('<br>')}</p></article>
+        ${d.phuLuc
+          .map(
+            (p, i) => `<section class="bluat-map bluat-pl"><h3>Phụ lục ${i ? 'II' : 'I'}. ${escapeHtml((p.ten.charAt(0) + p.ten.slice(1).toLowerCase()).replace(/bộ luật hình sự/g, 'Bộ luật Hình sự'))}</h3><p class="hint">${escapeHtml(p.moTa.replace(/TỐI CAO/g, 'tối cao'))} — ${p.items.length} mục.</p>
+            <div class="tt-table-wrap"><table class="cf-table"><thead><tr><th class="num">Số</th><th>Tội danh, quy định</th><th>Điều BLHS 2026</th><th>Nội dung</th></tr></thead><tbody>${p.items
+              .map((it) => `<tr><td class="num">${it.stt}</td><td>${escapeHtml(it.ten)}</td><td>${linkCite(it.dan)}${it.dieu.length > 1 ? ` <span class="muted">(${it.dieu.map(art2026).join(', ')})</span>` : ''}</td><td><details><summary>Xem trích dẫn</summary>${it.trich.map((t) => `<p>${escapeHtml(t)}</p>`).join('')}</details></td></tr>`)
+              .join('')}</tbody></table></div></section>`,
+          )
+          .join('')}`;
+    } else body = d.articles.map((a) => articleHtml(d, a)).join('');
+    $('[data-bluat-doc]', root).innerHTML = head + body;
   }
 
   function lawInfoHtml(law) {

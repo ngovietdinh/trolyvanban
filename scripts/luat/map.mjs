@@ -85,7 +85,8 @@ const pairs = [
 // Ngoại lệ có căn cứ văn bản (ghi đè kết quả tự động): null = không có điều tương ứng.
 const OVERRIDES = {
   // Khoản 7 Điều 1 Nghị quyết 54/2026/QH16: BLHS 2026 không quy định tội danh khủng bố nhằm chống chính quyền nhân dân (Điều 113 BLHS 2015).
-  'blhs-2015>blhs-2026': { 113: null },
+  // Mục I.3.a Công văn 732/TANDTC-PC: BLHS 2026 bãi bỏ tội tổ chức tảo hôn (183), các tội làm lộ / làm mất bí mật công tác (361, 362).
+  'blhs-2015>blhs-2026': { 113: null, 183: null, 361: null, 362: null },
 };
 const out = { ghiChu: 'Đối chiếu tự động theo tên điều và khoản 1 — mục có kiemTra cần đối chiếu nguyên văn trước khi dùng.', bang: {} };
 for (const [a, b] of pairs) {

@@ -50,6 +50,24 @@ export const LAWS = {
     nguon: 'luatvietnam.vn — Nghị quyết số 54/2026/QH16',
     loai: 'nghi-quyet',
   },
+  'nq-37-2026': {
+    ten: 'Nghị quyết số 37/2026/QH16 về cơ chế, chính sách đặc thù để xử lý vi phạm pháp luật liên quan đến kinh tế nhà nước, kinh tế tư nhân và ứng dụng khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số',
+    so: 'Nghị quyết số 37/2026/QH16, Quốc hội thông qua ngày 24/8/2026',
+    tu: '2026-09-01',
+    den: '2029-08-31',
+    ghiChu: 'Thực hiện trong 03 năm kể từ 01/9/2026 (khoản 2 Điều 12). Không truy cứu, loại trừ, tạm hoãn truy cứu trách nhiệm hình sự đối với vi phạm vì lợi ích chung, không tham nhũng; không áp dụng để xem xét lại bản án đã có hiệu lực (khoản 5 Điều 3). Vi phạm liên quan đến đất đai áp dụng Nghị quyết số 29/2026/QH16.',
+    nguon: 'luatvietnam.vn — Nghị quyết số 37/2026/QH16',
+    loai: 'nghi-quyet',
+  },
+  'cv-732-2026': {
+    ten: 'Công văn số 732/TANDTC-PC ngày 03/12/2026 của Tòa án nhân dân tối cao về việc áp dụng một số quy định của Bộ luật Hình sự năm 2026 và Bộ luật Tố tụng hình sự năm 2026 từ ngày 03/12/2026',
+    so: 'Công văn số 732/TANDTC-PC ngày 03/12/2026 (Phó Chánh án Nguyễn Văn Tiến ký thay Chánh án)',
+    tu: '2026-12-03',
+    den: '',
+    ghiChu: 'Hướng dẫn áp dụng khoản 11 Điều 1 Nghị quyết số 54/2026/QH16 kể từ ngày công bố Bộ luật Hình sự 2026 (03/12/2026): bỏ tử hình 05 tội, không xử lý hình sự hành vi không còn là tội phạm (Phụ lục I, II); các quy định khác của BLHS 2026 áp dụng từ 01/3/2027.',
+    nguon: 'luatvietnam.vn — Công văn số 732/TANDTC-PC',
+    loai: 'cong-van',
+  },
   'blhs-2026': {
     ten: 'Bộ luật Hình sự năm 2026',
     so: 'Bộ luật Hình sự số 36/2026/QH16, Quốc hội thông qua ngày 20/11/2026',
@@ -208,10 +226,60 @@ export function linesToArticles(lines, notes = {}) {
   return out;
 }
 
+/**
+ * Công văn (không chia điều): thân công văn từ "Kính gửi" tới trước "Nơi nhận" + các phụ lục dạng bảng
+ * (STT | nội dung quy định có lợi | điều, khoản, điểm) → { vb, phuLuc: [{ ten, moTa, items: [{ stt, ten, trich, dan, dieu }] }] }.
+ */
+export function parseCongVan(lines) {
+  const a = lines.findIndex((l) => /^Kính gửi/.test(l));
+  const b = lines.findIndex((l, i) => i > a && /^Nơi nhận/.test(l));
+  const vb = lines.slice(a, b > 0 ? b : undefined).map((l) => l.replace(/\s+([.,;:)])/g, '$1').replace(/\(\s+/g, '('));
+  const ky = b > 0 ? lines.slice(b, b + 20).filter((l) => /^(KT\.|PHÓ|CHÁNH ÁN|Nguyễn|Trần|Lê|Phạm)/u.test(l)).slice(0, 3) : [];
+  const phuLuc = [];
+  const starts = lines.map((l, i) => (/^PHỤ LỤC [IVX]+$/u.test(l) ? i : -1)).filter((i) => i >= 0);
+  const stop = lines.findIndex((l, i) => i > (starts[0] || 0) && /^(Bạn chưa Đăng nhập|Văn bản liên quan|Lược đồ)/.test(l));
+  starts.forEach((s0, k) => {
+    const end = starts[k + 1] ?? (stop > 0 ? stop : lines.length);
+    const body = lines.slice(s0 + 1, end);
+    const ten = body[0] || '';
+    const moTa = body.find((l) => /^\(Ban hành kèm theo/.test(l)) || '';
+    const items = [];
+    let cur = null;
+    const CITE = /^(?:Các\s+)?(?:Khoản|Điểm|Điều|khoản|điểm)\b/u;
+    for (let i = body.indexOf(moTa) + 1; i < body.length; i++) {
+      const l = body[i];
+      if (/^(STT|NỘI DUNG QUY ĐỊNH CÓ LỢI|ĐIỀU, KHOẢN, ĐIỂM)$/u.test(l)) continue;
+      if (/^\d{1,3}$/.test(l) && (!cur || cur.dan)) {
+        cur = { stt: +l, ten: '', trich: [], dan: '' };
+        items.push(cur);
+        continue;
+      }
+      if (!cur) continue;
+      if (CITE.test(l) && l.length < 90 && /Điều/.test(l)) {
+        cur.dan = /Điều$/.test(l) && /^\d{1,3}$/.test(body[i + 1] || '') ? `${l} ${body[++i]}` : l;
+        continue;
+      }
+      if (!cur.ten) {
+        const q = l.indexOf('“');
+        if (q > 0) {
+          cur.ten = l.slice(0, q).trim();
+          cur.trich.push(l.slice(q));
+        } else cur.ten = l;
+        continue;
+      }
+      cur.trich.push(l);
+    }
+    for (const it of items) it.dieu = [...it.dan.matchAll(/Điều\s+(\d{1,3}[a-zđ]?)/gu)].map((m) => m[1]);
+    phuLuc.push({ ten: ten.replace(/\s+/g, ' '), moTa, items: items.filter((x) => x.dan) });
+  });
+  return { vb, ky, phuLuc };
+}
+
 export function buildLaw(id, html) {
   const meta = LAWS[id];
   if (!meta) throw new Error(`Không có thông tin văn bản: ${id}`);
   const { lines, notes } = htmlToLines(html);
+  if (meta.loai === 'cong-van') return { id, ...meta, ...parseCongVan(lines) };
   const articles = linesToArticles(lines, notes);
   // Chương bị bãi bỏ cả chương (vd. Chương XII bị Luật 59/2024/QH15 bãi bỏ từ 01/01/2026): ghi luật và ngày hiệu lực.
   const baiBo = (articles.repealed || []).map((r) => {
@@ -232,6 +300,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (let i = 0; i < args.length; i += 2) {
     const law = buildLaw(args[i], readFileSync(args[i + 1], 'utf8'));
     writeFileSync(new URL(`${args[i]}.json`, dir), JSON.stringify(law));
+    if (!law.articles) {
+      console.log(`${args[i]}: ${law.vb.length} dòng, phụ lục ${law.phuLuc.map((p) => p.items.length).join(' + ')} mục`);
+      continue;
+    }
     const nums = law.articles.map((a) => a.so);
     console.log(`${args[i]}: ${law.soDieu} điều (${nums[0]} → ${nums[nums.length - 1]}), ${law.articles.filter((a) => a.suaDoi).length} điều có chú thích sửa đổi`);
   }

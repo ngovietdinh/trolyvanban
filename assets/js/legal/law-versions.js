@@ -17,6 +17,23 @@ export const NQ54_FROM = '2026-12-03';
 /** Điều của BLHS 2015 tiếp tục áp dụng cho vụ án đã khởi tố mà đến 01/3/2027 chưa kết thúc (khoản 8 Điều 1 Nghị quyết 54/2026/QH16). */
 export const NQ54_K8 = ['189', '192', '193', '194', '195', '198', '200', '206', '211', '217', '220', '225', '226', '235', '285', '286', '287', '288', '289', '290', '291', '302', '306', '313', '317', '320', '389', '390'];
 
+/** Văn bản thi hành, hướng dẫn (đọc ở #bo-luat/vb/<id>). */
+export const GUIDE_DOCS = [
+  { id: 'nq-54-2026', ngan: 'Nghị quyết 54/2026/QH16', moTa: 'Thi hành Bộ luật Hình sự 2026' },
+  { id: 'cv-732-2026', ngan: 'Công văn 732/TANDTC-PC', moTa: 'Áp dụng BLHS 2026, BLTTHS 2026 từ 03/12/2026' },
+  { id: 'nq-37-2026', ngan: 'Nghị quyết 37/2026/QH16', moTa: 'Xử lý vi phạm liên quan đến kinh tế vì lợi ích chung' },
+];
+/** Công văn 732/TANDTC-PC (03/12/2026): áp dụng từ ngày công bố BLHS 2026. */
+export const CV732_FROM = '2026-12-03';
+/** 05 tội BLHS 2026 bỏ hình phạt tử hình (số điều BLHS 2026; mục I.1 Công văn 732). */
+export const DEATH_REMOVED_2026 = ['95', '124', '237', '410', '411'];
+/** Tội danh BLHS 2015 bị BLHS 2026 bãi bỏ (mục I.3.a Công văn 732). */
+export const ABOLISHED_2015 = ['183', '361', '362'];
+/** Nghị quyết 37/2026/QH16: thực hiện từ 01/9/2026 trong 03 năm. */
+export const NQ37_FROM = '2026-09-01';
+export const NQ37_TO = '2029-08-31';
+const NQ37_SCOPE = (n) => (n >= 188 && n <= 234) || (n >= 360 && n <= 366); // Chương XVIII (kinh tế), tội chức vụ không phải tham nhũng
+const CORRUPTION_2015 = (n) => n >= 353 && n <= 359; // Mục 1 Chương XXIII — các tội phạm tham nhũng
 export const versionById = (id) => LAW_VERSIONS.find((v) => v.id === id) || null;
 const fam = (id) => (String(id).startsWith('blhs-2015') ? '2015' : String(id).slice(5));
 const ORDER = ['1985', '1999', '2015', '2026'];
@@ -76,6 +93,16 @@ const once = (key, path) => {
 export const loadVersion = (id) => once(id, `assets/data/luat/${id}.json`);
 export const loadMap = () => once('doi-chieu', 'assets/data/luat/doi-chieu.json');
 export const loadNq54 = () => once('nq-54-2026', 'assets/data/luat/nq-54-2026.json');
+export const loadGuide = (id) => once(id, `assets/data/luat/${id}.json`);
+/** Mục Phụ lục I / II Công văn 732 có điều BLHS 2026 `so` → [{ pl: 'I'|'II', ...mục }]. */
+export async function cv732Items(so2026) {
+  const cv = await loadGuide('cv-732-2026');
+  const out = [];
+  (cv.phuLuc || []).forEach((p, i) => {
+    for (const it of p.items) if (it.dieu.includes(String(so2026))) out.push({ pl: i ? 'II' : 'I', ...it });
+  });
+  return out;
+}
 
 /* ---------------- Đối chiếu số điều ---------------- */
 /**
@@ -195,6 +222,8 @@ export async function lawAt(so, date, { fromId = 'blhs-2015' } = {}) {
     }
     if (m?.kiemTra) notes.push({ level: 'canh', text: `Số điều tương ứng được đối chiếu tự động (theo tên điều và khoản 1, độ khớp ${Math.round((m.diem || 0) * 100)}%)${m.gop ? '; bộ luật cũ gộp nhiều tội vào một điều' : ''} — kiểm tra nguyên văn trước khi trích dẫn.` });
     if (id === 'blhs-1985') notes.push({ level: 'goi', text: 'Dữ liệu Bộ luật 1985 là nguyên văn bản ban hành; các lần sửa đổi năm 1989, 1991, 1992, 1997 chưa được hợp nhất — điều bị sửa đổi cần đối chiếu văn bản sửa đổi.' });
+  } else if (id === 'blhs-2026' && fam(fromId) === '2015' && ABOLISHED_2015.includes(String(so))) {
+    notes.push({ level: 'canh', text: `BLHS 2026 đã bãi bỏ tội danh tại Điều ${so} BLHS 2015 (mục I.3.a Công văn 732/TANDTC-PC) — hành vi thực hiện từ 01/3/2027 không phải là tội phạm.` });
   } else {
     notes.push({ level: 'thieu', text: `Không tìm thấy điều tương ứng với Điều ${so} (${versionById(fromId)?.ngan || fromId}) trong ${v.ngan} — hành vi có thể chưa được quy định là tội phạm tại thời điểm đó hoặc nằm ở điều khác; tra mục lục ${v.ngan}.` });
   }
@@ -213,6 +242,18 @@ export async function favorableNotes(so, date, { fromId = 'blhs-2015', xetXu = '
   const out = { applied, compare: [], notes: [] };
   if (!applied.article) return out;
   const map = await loadMap();
+  const so15 = fam(applied.version.id) === '2015' ? applied.article.so : mapNumber(map, applied.version.id, applied.article.so, 'blhs-2015')?.so || '';
+  const n15 = parseInt(so15, 10) || 0;
+  const pre2026 = fam(applied.version.id) !== '2026';
+  // Công văn 732: tội danh bị BLHS 2026 bãi bỏ — không xử lý hình sự kể từ 03/12/2026.
+  if (pre2026 && ABOLISHED_2015.includes(so15) && ref >= CV732_FROM) {
+    out.notes.push({ level: 'canh', text: `BLHS 2026 bãi bỏ tội danh này (Điều ${so15} BLHS 2015): kể từ 03/12/2026 không xử lý về hình sự; Tòa án đã thụ lý, đang xét xử thì đình chỉ vụ án hoặc đình chỉ vụ án đối với bị can, bị cáo; người đang chấp hành hình phạt được xem xét miễn chấp hành phần còn lại hoặc toàn bộ; đã chấp hành xong thì coi như không có án tích (điểm c, d khoản 11 Điều 1 Nghị quyết 54/2026/QH16; mục I.3.a, I.5, I.6 Công văn 732/TANDTC-PC).` });
+  }
+  // Nghị quyết 37/2026/QH16 — vi phạm liên quan đến kinh tế vì lợi ích chung.
+  if (pre2026 || applied.version.id === 'blhs-2026') {
+    if (ref >= NQ37_FROM && ref <= NQ37_TO && NQ37_SCOPE(n15)) out.notes.push({ level: 'goi', text: 'Vi phạm liên quan đến kinh tế nhà nước, kinh tế tư nhân, ứng dụng khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số: nếu vì lợi ích chung và không tham nhũng thì xem xét Nghị quyết 37/2026/QH16 — không truy cứu khi đủ 5 điều kiện (hoạt động đã hoàn thành, mang lại hiệu quả kinh tế - xã hội; không còn khiếu nại, tố cáo; đã khắc phục toàn bộ thiệt hại — Điều 5); tạm hoãn truy cứu tối đa 02 năm để khắc phục hậu quả (Điều 7, 9); đã có bản án thì hoãn, tạm đình chỉ, miễn, giảm chấp hành hình phạt (Điều 10). Không dùng để xem xét lại bản án đã có hiệu lực (khoản 5 Điều 3); vi phạm về đất đai áp dụng Nghị quyết 29/2026/QH16.' });
+    else if (ref >= NQ37_FROM && ref <= NQ37_TO && CORRUPTION_2015(n15)) out.notes.push({ level: 'goi', text: 'Tội phạm tham nhũng (Mục 1 Chương XXIII BLHS 2015): không thuộc cơ chế đặc thù của Nghị quyết 37/2026/QH16 — nghị quyết chỉ áp dụng khi “không tham nhũng” (khoản 1 Điều 4, Điều 5).' });
+  }
   const idx = LAW_VERSIONS.findIndex((v) => v.id === applied.version.id);
   // Mỗi bộ luật về sau lấy một bản: bản mới nhất đã có hiệu lực tại ngày giải quyết (2015: bản 2017 hoặc bản 2025).
   const later = LAW_VERSIONS.slice(idx + 1).filter((v) => {
@@ -233,6 +274,7 @@ export async function favorableNotes(so, date, { fromId = 'blhs-2015', xetXu = '
         out.notes.push({ level: 'canh', text: 'BLHS 2026 không quy định tội khủng bố nhằm chống chính quyền nhân dân: vụ án đang điều tra, truy tố, xét xử tiếp tục áp dụng Điều 113 BLHS 2015; đã có bản án thì không được căn cứ vào đó để kháng cáo, kháng nghị theo hướng không phạm tội; hành vi xảy ra trước 01/3/2027 mà sau đó mới bị phát hiện thì áp dụng tội danh tương ứng của BLHS 2026 (khoản 7 Điều 1 Nghị quyết 54/2026/QH16).' });
         continue;
       }
+      if (is2026 && ABOLISHED_2015.includes(so15)) continue; // đã ghi chú theo Công văn 732 ở trên
       if (is2026) out.notes.push({ level: 'canh', text: `Chưa tìm thấy điều tương ứng trong BLHS 2026 — nếu BLHS 2026 không còn quy định hành vi này là tội phạm thì không xử lý hình sự (điểm c khoản 11 Điều 1 Nghị quyết 54/2026/QH16, áp dụng từ ngày công bố Bộ luật). Tra mục lục BLHS 2026 để chắc chắn.` });
       continue;
     }
@@ -242,9 +284,20 @@ export async function favorableNotes(so, date, { fromId = 'blhs-2015', xetXu = '
     const verdict = !cmp.known ? '' : cmp.diff < 0 ? ' → nhẹ hơn' : cmp.diff > 0 ? ' → nặng hơn' : ' → khung hình phạt như nhau';
     out.compare.push({ version: v, article: art, so: art.so, map: m, cmp, pending, text: `${label}: ${desc}${verdict}.` });
     if (is2026) {
-      if (cmp.known && cmp.A.max.p.tuHinh && !cmp.B.frames.some((f) => f.p.tuHinh) && ref >= NQ54_FROM) out.notes.push({ level: 'canh', text: `BLHS 2026 bỏ hình phạt tử hình ở điều tương ứng (Điều ${art.so}): kể từ ngày công bố Bộ luật không áp dụng hình phạt tử hình khi xét xử; án tử hình đã tuyên chưa thi hành được chuyển thành tù chung thân (điểm a, b khoản 11 Điều 1 Nghị quyết 54/2026/QH16).` });
+      // Danh sách chính thức (mục I.1 Công văn 732) — không suy từ so sánh khung.
+      if (DEATH_REMOVED_2026.includes(art.so) && ref >= CV732_FROM && cmp.A?.frames?.some((f) => f.p.tuHinh)) out.notes.push({ level: 'canh', text: `BLHS 2026 bỏ hình phạt tử hình đối với tội này (Điều ${art.so} BLHS 2026): kể từ 03/12/2026 không áp dụng hình phạt tử hình khi xét xử; án tử hình đã tuyên trước ngày đó mà chưa thi hành thì không thi hành, Tòa án lập danh sách để Chánh án TANDTC chuyển thành tù chung thân (điểm a, b khoản 11 Điều 1 Nghị quyết 54/2026/QH16; mục I.1, I.2 Công văn 732/TANDTC-PC; Nghị quyết 03/2025/NQ-HĐTP).` });
+      if (iso < BLHS_2026_FROM && ref >= CV732_FROM) {
+        for (const it of await cv732Items(art.so).catch(() => [])) {
+          const trich = it.trich.join(' ').replace(/\s+/g, ' ');
+          out.notes.push(
+            it.pl === 'II'
+              ? { level: 'canh', text: `Phụ lục II Công văn 732/TANDTC-PC (mục ${it.stt}): BLHS 2026 thay đổi yếu tố cấu thành — ${it.dan}: ${trich.length > 420 ? `${trich.slice(0, 420)}…` : trich} Nếu theo quy định mới hành vi không còn cấu thành tội phạm thì không xử lý hình sự kể từ 03/12/2026 (mục I.3.c, I.4, I.5 Công văn 732).`, cv: it }
+              : { level: 'canh', text: `Phụ lục I Công văn 732/TANDTC-PC: BLHS 2026 bổ sung trường hợp loại trừ trách nhiệm hình sự — ${it.ten} (${it.dan}) — áp dụng ngay từ 03/12/2026 (mục I.3.b).`, cv: it },
+          );
+        }
+      }
       if (iso < BLHS_2026_FROM) {
-        if (cmp.known && cmp.diff < 0) out.notes.push({ level: 'canh', text: `BLHS 2026 (Điều ${art.so}) có khung hình phạt nhẹ hơn: quy định có lợi được áp dụng cho hành vi trước 01/3/2027 mà sau đó mới bị phát hiện hoặc đang giải quyết (khoản 2, 6 Điều 1 Nghị quyết 54/2026/QH16).${pending ? ' Áp dụng kể từ 01/3/2027.' : ''}` });
+        if (cmp.known && cmp.diff < 0) out.notes.push({ level: 'canh', text: `BLHS 2026 (Điều ${art.so}) có khung hình phạt nhẹ hơn: quy định có lợi được áp dụng cho hành vi trước 01/3/2027 mà sau đó mới bị phát hiện hoặc đang giải quyết (khoản 2, 6 Điều 1 Nghị quyết 54/2026/QH16).${pending ? ' Riêng quy định này áp dụng kể từ 01/3/2027 — trước đó chỉ áp dụng các trường hợp tại mục I.1–I.4 Công văn 732/TANDTC-PC (mục I.7).' : ''}` });
         else if (cmp.known && cmp.diff > 0) out.notes.push({ level: 'goi', text: `BLHS 2026 (Điều ${art.so}) nặng hơn — không áp dụng cho hành vi trước 01/3/2027; tiếp tục áp dụng văn bản trước đó (khoản 3, 6 Điều 1 Nghị quyết 54/2026/QH16).` });
       }
     } else if (cmp.known && cmp.diff < 0) {

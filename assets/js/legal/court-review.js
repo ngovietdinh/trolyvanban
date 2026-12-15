@@ -44,7 +44,7 @@ export function thamTra(rec = {}, { book = null, laws = DEFAULT_LAWS, docs = [],
       else if (f.id === 'chua-co-sach') q1.push({ ...fromF(f, 'xam') });
     }
   }
-  for (const n of notes) if (n.level === 'canh' || n.level === 'thieu') q1.push({ muc: n.level === 'thieu' ? 'xam' : 'vang', text: n.text, law: n.law || [] });
+  for (const n of notes) if (n.level === 'canh' || n.level === 'thieu') q1.push({ muc: n.level === 'thieu' ? 'xam' : 'vang', text: n.text, law: n.law || [], thoiDiem: true });
 
   /* Câu 2. Chứng cứ đủ chứng minh hành vi và các yếu tố cấu thành chưa. */
   const q2 = ev.map((f) => fromF(f, { thieu: 'xam', 'mau-thuan': 'vang', canh: 'vang', dat: 'xanh' }[f.muc]));
@@ -106,7 +106,7 @@ function propose(rec, { q1, q2, q3, dons, ev }) {
   }
   if (loai === 'phuc-tham') {
     out.canCu = ['Điều 355 BLTTHS (thẩm quyền của Hội đồng xét xử phúc thẩm)'];
-    if (chuaChungCu.length || q1.some((x) => /yếu tố cấu thành/.test(x.text) && x.muc !== 'xanh')) Object.assign(out, { ma: 'huy-an', ten: 'Có căn cứ xem xét hủy bản án sơ thẩm để điều tra lại hoặc xét xử lại (chứng cứ chưa chứng minh đủ yếu tố cấu thành, không bổ sung được tại phiên tòa phúc thẩm)', muc: 'vang' });
+    if (chuaChungCu.length || q1.some((x) => !x.thoiDiem && /yếu tố cấu thành/.test(x.text) && x.muc !== 'xanh')) Object.assign(out, { ma: 'huy-an', ten: 'Có căn cứ xem xét hủy bản án sơ thẩm để điều tra lại hoặc xét xử lại (chứng cứ chưa chứng minh đủ yếu tố cấu thành, không bổ sung được tại phiên tòa phúc thẩm)', muc: 'vang' });
     else if (viPham.length || coCanCu.length) Object.assign(out, { ma: 'sua-an', ten: `Có căn cứ xem xét sửa bản án sơ thẩm${coCanCu.length ? ' (tội danh, khoản, tình tiết, mức hình phạt)' : ''}`, muc: viPham.length ? 'do' : 'vang' });
     else Object.assign(out, { ma: 'giu-nguyen', ten: 'Không thấy căn cứ chấp nhận kháng cáo, kháng nghị — đề xuất giữ nguyên bản án sơ thẩm', muc: 'xanh' });
     out.lyDo = [...chuaChungCu.map((f) => fromF(f, 'xam')), ...viPham, ...coCanCu];

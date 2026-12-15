@@ -83,4 +83,23 @@ test.describe('v2.52 — Bộ luật Hình sự các thời kỳ', () => {
     expect(sw).toBeLessThanOrEqual(375);
     await expect(page.locator('.bluat-map thead')).toBeHidden();
   });
+  test('v2.53 — Công văn 732/TANDTC-PC: phụ lục, liên kết điều BLHS 2026, ghi chú trong điều luật; Nghị quyết 37', async ({ page }) => {
+    const t = trackErrors(page);
+    await freshApp(page, '#bo-luat/vb/cv-732-2026');
+    await expect(page.locator('.page-title')).toHaveText('Công văn 732/TANDTC-PC');
+    const pl = page.locator('.bluat-pl');
+    await expect(pl).toHaveCount(2);
+    await expect(pl.nth(1).locator('tbody tr')).toHaveCount(85);
+    await expect(pl.nth(1)).toContainText('Tội trộm cắp tài sản');
+    await pl.nth(1).locator('tbody tr').nth(2).getByRole('link', { name: '156' }).click();
+    await expect(page).toHaveURL(/#bo-luat\/blhs-2026\/156$/);
+    await expect(page.locator('.bluat-cv')).toContainText('Phụ lục II, mục 3');
+    await page.goto('/app.html#bo-luat/blhs-2026/237');
+    await expect(page.locator('.bluat-cv')).toContainText('hình phạt tử hình bị bỏ');
+    await page.click('[data-bluat-guide="nq-37-2026"]');
+    await expect(page).toHaveURL(/#bo-luat\/vb\/nq-37-2026$/);
+    await expect(page.locator('[data-bluat-article="5"] .bl-title')).toContainText('Điều 5.');
+    await expect(page.locator('.bluat-info')).toContainText('31/08/2029');
+    t.assertClean();
+  });
 });

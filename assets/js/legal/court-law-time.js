@@ -16,7 +16,7 @@ export const DEFAULT_LAWS = [
   { id: 'blhs-2026', loai: 'blhs', ten: 'Bộ luật Hình sự năm 2026 (số 36/2026/QH16)', tu: '2027-03-01', den: '' },
   { id: 'bltths-2015', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2015 (sửa đổi, bổ sung)', tu: '2018-01-01', den: '2027-02-28' },
   { id: 'vbhn-172-2026', loai: 'bltths', ten: 'Văn bản hợp nhất số 172/2026/VBHN-LQ-VPQH ngày 01/10/2026 (tra cứu nguyên văn)', tu: '2026-10-01', den: '2027-02-28', hopNhat: true, kiemTra: true },
-  { id: 'bltths-2026', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2026 (số 50/2026/QH16)', tu: '2027-03-01', den: '', kiemTra: true },
+  { id: 'bltths-2026', loai: 'bltths', ten: 'Bộ luật Tố tụng hình sự năm 2026 (số 50/2026/QH16)', tu: '2027-03-01', den: '' },
 ];
 export const LAWS_KEY = 'court-laws';
 /**
@@ -60,6 +60,10 @@ export function lawNotes({ ngayHanhVi = '', ngayXetXu = '', laws = DEFAULT_LAWS,
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   if (iso(hv) >= '2027-03-01') out.push({ level: 'goi', text: 'Hành vi từ 0 giờ ngày 01/3/2027: áp dụng Bộ luật Hình sự năm 2026 (khoản 1 Điều 1 Nghị quyết số 54/2026/QH16).' });
   else if (iso(xx) >= '2026-12-03') out.push({ level: 'canh', text: 'Hành vi trước 01/3/2027: áp dụng văn bản có hiệu lực khi thực hiện hành vi; quy định có lợi của Bộ luật Hình sự 2026 (xóa bỏ tội, hình phạt, tình tiết tăng nặng; hình phạt nhẹ hơn; nâng định lượng…) được áp dụng, quy định không có lợi thì không (khoản 2, 3, 6 Điều 1 Nghị quyết 54/2026/QH16). Kể từ ngày công bố Bộ luật: không áp dụng tử hình với tội mà BLHS 2026 đã bỏ tử hình; không xử lý hình sự hành vi BLHS 2026 không còn quy định là tội phạm (khoản 11). Đối chiếu điều tương ứng ở mục “BLHS các thời kỳ”.' });
+  if (iso(hv) < '2027-03-01' && iso(xx) >= '2026-12-03')
+    out.push({ level: 'canh', text: 'Công văn số 732/TANDTC-PC ngày 03/12/2026: từ 03/12/2026 không áp dụng tử hình đối với 05 tội (Điều 95, 124, 237, 410, 411 BLHS 2026); không xử lý hình sự các tội đã bị bãi bỏ (Điều 183, 361, 362 BLHS 2015), các trường hợp loại trừ trách nhiệm hình sự mới (Phụ lục I) và hành vi không còn cấu thành tội phạm do thay đổi yếu tố cấu thành, nâng định lượng (Phụ lục II, 85 mục); các quy định có lợi khác của BLHS 2026 chỉ áp dụng từ 01/3/2027 (mục I.7). Xem danh sách tại mục “BLHS các thời kỳ” › Công văn 732/TANDTC-PC.' });
+  if (iso(xx) >= '2026-09-01' && iso(xx) <= '2029-08-31' && iso(hv) <= '2029-08-31')
+    out.push({ level: 'goi', text: 'Vụ án về kinh tế (kinh tế nhà nước, kinh tế tư nhân, khoa học công nghệ, đổi mới sáng tạo, chuyển đổi số) mà người vi phạm không tham nhũng, vì lợi ích chung: xem xét Nghị quyết số 37/2026/QH16 (từ 01/9/2026 đến 31/8/2029) — không truy cứu, miễn trách nhiệm hình sự (Điều 5, 8), tạm hoãn truy cứu để khắc phục hậu quả (Điều 7, 9), hoãn, miễn, giảm chấp hành hình phạt đối với bản án (Điều 10).' });
   for (const l of blhs.filter((x) => x.suaDoi)) {
     const tu = parseIso(l.tu);
     if (!tu) continue;
@@ -69,6 +73,8 @@ export function lawNotes({ ngayHanhVi = '', ngayXetXu = '', laws = DEFAULT_LAWS,
   }
   const tt = laws.filter((l) => l.loai === 'bltths' && inRange(xx, l));
   if (tt.length) out.push({ level: 'goi', text: `Thủ tục tố tụng: áp dụng Bộ luật Tố tụng hình sự có hiệu lực tại thời điểm tiến hành tố tụng — ${tt.map((l) => l.ten).join('; ')}.` });
+  if (iso(xx) >= '2026-12-03' && iso(xx) < '2027-03-01')
+    out.push({ level: 'goi', text: 'Vật chứng, tài sản bị kê biên, phong tỏa: từ 03/12/2026 xử lý sớm theo điểm đ khoản 3 Điều 111 và các Điều 112 – 117 BLTTHS 2026; Nghị quyết số 164/2024/QH15 hết hiệu lực, biện pháp đang áp dụng theo nghị quyết đó tiếp tục thực hiện (mục II Công văn 732/TANDTC-PC; Nghị quyết số 60/2026/QH16).' });
   return out;
 }
 
