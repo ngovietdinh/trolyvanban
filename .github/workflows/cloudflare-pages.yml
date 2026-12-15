@@ -45,7 +45,8 @@ jobs:
           # Tìm dự án Pages: đúng tên trolyvanban, hoặc có địa chỉ trolyvanban.pages.dev, hoặc dự án duy nhất có chữ trolyvanban.
           PROJECT=""; ACC=""
           for id in $IDS; do
-            LIST=$(cf "/accounts/$id/pages/projects?per_page=100")
+            if cf "/accounts/$id/pages/projects/trolyvanban" | jq -e '.success' >/dev/null; then PROJECT=trolyvanban; ACC=$id; break; fi
+            LIST=$(cf "/accounts/$id/pages/projects")
             echo "Tài khoản ${id:0:6}…: dự án Pages = $(echo "$LIST" | jq -c '[.result[]? | "\(.name) (\(.subdomain))"]') lỗi = $(echo "$LIST" | jq -c '[.errors[]?.message]')"
             P=$(echo "$LIST" | jq -r '[.result[]? | select(.name == "trolyvanban" or .subdomain == "trolyvanban.pages.dev")][0].name // empty')
             [ -z "$P" ] && P=$(echo "$LIST" | jq -r '[.result[]? | select(.name | test("trolyvanban"))] | if length == 1 then .[0].name else empty end')
