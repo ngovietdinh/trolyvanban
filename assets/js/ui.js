@@ -8,6 +8,12 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export { escapeHtml };
 
+/** Lời báo lỗi đọc được cho người dùng; lỗi hết chỗ lưu của trình duyệt (QuotaExceededError) không có lời nhắn riêng. */
+export function errText(err, fallback = 'Có lỗi xảy ra, thử lại.') {
+  if (err?.name === 'QuotaExceededError') return 'Trình duyệt không cho lưu thêm dữ liệu: đang mở ở cửa sổ ẩn danh hoặc máy sắp hết dung lượng. Mở trang ở cửa sổ thường (hoặc giải phóng bộ nhớ máy) rồi nạp lại.';
+  return err?.message || fallback;
+}
+
 export function toast(message, { type = 'success', timeout = 2800, action = null } = {}) {
   let host = $('.toasts');
   if (!host) {

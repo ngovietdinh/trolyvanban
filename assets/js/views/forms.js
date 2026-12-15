@@ -1,5 +1,5 @@
 // Biểu mẫu văn bản tố tụng hình sự: chọn mẫu theo giai đoạn → điền (tự điền từ hồ sơ vụ án) → xem trước A4 → xuất Word / lưu vào hồ sơ.
-import { $, $$, icon, toast, escapeHtml, downloadBlob, debounce } from '../ui.js';
+import { $, $$, icon, toast, escapeHtml, downloadBlob, debounce, errText } from '../ui.js';
 import { STAGES, FORMS, FIELDS, LOAI, findForm, formKeys } from '../legal/forms-catalog.js';
 import { buildFormDocument, prefillFromCase } from '../legal/forms-build.js';
 import { casesRepo, legalDocsRepo } from '../legal/repo.js';
@@ -309,7 +309,7 @@ export function render(ctx, params = []) {
       main.querySelector('[data-fields]').dispatchEvent(new Event('input'));
       toast('AI đã soạn nội dung — kiểm tra lại trước khi ban hành');
     } catch (err) {
-      toast(err.message, { type: 'error', timeout: 6000 });
+      toast(errText(err, 'Không nạp được gói biểu mẫu.'), { type: 'error', timeout: 9000 });
     } finally {
       btn.disabled = false;
       btn.innerHTML = `${icon('sparkles', 'ic-sm')}AI soạn`;

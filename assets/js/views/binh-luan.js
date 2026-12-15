@@ -1,6 +1,6 @@
 // Mục "Bình luận khoa học Bộ luật Hình sự": nạp sách một lần, mục lục theo Phần / Chương / Mục, đọc từng điều
 // (nguyên văn điều luật + bình luận + chú thích), tìm toàn văn không dấu, cỡ chữ tùy chỉnh. Nội dung giữ nguyên 100%.
-import { $, $$, icon, toast, escapeHtml, debounce, warnMissing } from '../ui.js';
+import { $, $$, icon, toast, escapeHtml, debounce, warnMissing, errText } from '../ui.js';
 import { store } from '../lib/store.js';
 import { tocTree, searchBook } from '../legal/binh-luan.js';
 import { loadBook, bookFor, bookEdOf, BOOK_EDS, importBookFile, removeBook } from '../legal/binh-luan-store.js';
@@ -175,7 +175,7 @@ export function render(ctx, params = []) {
           draw();
         } catch (e) {
           if (say) say.textContent = '';
-          toast(e.message, { type: 'error', timeout: 9000 });
+          toast(errText(e, 'Không nạp được sách.'), { type: 'error', timeout: 9000 });
         }
       }),
     );
