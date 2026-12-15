@@ -1,5 +1,5 @@
-# Đăng bản web lên Cloudflare Pages (dự án trolyvanban, địa chỉ trolyvanban.pages.dev) mỗi lần đẩy lên main.
-# Giữ nguyên dự án đã tạo bằng cách tải tệp lên tay, nên địa chỉ không đổi.
+# DỰ PHÒNG, chỉ chạy tay (tab Actions → Run workflow). Dự án Pages trolyvanban nối Git với repo này nên Cloudflare
+# tự build mỗi lần đẩy lên main; quy trình này chỉ dùng khi kết nối Git của Cloudflare bị hỏng.
 # Cần secret của repo (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN  — token có quyền "Cloudflare Pages: Edit"
 #   CLOUDFLARE_ACCOUNT_ID — (không bắt buộc) mã tài khoản; bỏ trống thì tự tìm tài khoản chứa dự án
@@ -7,8 +7,6 @@
 name: Bản web Cloudflare
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
