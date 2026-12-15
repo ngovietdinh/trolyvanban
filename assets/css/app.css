@@ -246,7 +246,7 @@ body.sb-collapsed .sb-grip {
   text-overflow: ellipsis;
 }
 .ed-pick { flex: 0 0 auto; }
-.topbar .crumbs { min-width: 90px; flex: 0 1 auto; }
+@media (min-width: 761px) { .topbar .crumbs { min-width: 90px; flex: 0 1 auto; } }
 .ed-pick-in { display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 4px 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .ed-pick-k { font-size: 12px; color: var(--text-3); white-space: nowrap; }
 .ed-pick-sel { border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; min-height: 34px; width: auto; field-sizing: content; cursor: pointer; }

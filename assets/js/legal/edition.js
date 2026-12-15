@@ -73,6 +73,15 @@ function applyExtras(id) {
   return import('./relevance.js').then((m) => m.setExtraPhrases(extraPhrases));
 }
 
+/** Tên tội theo bộ luật đang chọn. Bộ luật cùng số điều với kho (BLHS 2015 các bản) giữ tên trong kho — tên này có thể đã
+ * được cập nhật từ nguyên văn người dùng nạp. */
+export function edTen(dieu, fallback = '', id = edition()) {
+  const own = /^blhs-[\w-]+:/.test(String(dieu));
+  if (!own && (id === BASE || id === 'blhs-2015-2017')) return fallback;
+  const r = edArt(dieu, id);
+  return r && !r.missing ? r.ten : fallback;
+}
+
 /** Số điều viết theo bộ luật đang chọn → khóa tội trong kho (số BLHS 2015 hoặc "id:số"); null nếu không có. */
 export function edKeyOf(so, id = edition()) {
   const n = String(so).toLowerCase();

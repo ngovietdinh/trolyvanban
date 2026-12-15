@@ -2,7 +2,7 @@
 import { $, $$, icon, toast, escapeHtml, copyText, downloadBlob, debounce, need, needAttr, warnMissing } from '../ui.js';
 import { DOMAINS, findCrime, searchCrimes, generatePlan, planToText, SOURCE_LABELS, LEGAL_DISCLAIMER, ALL_CRIMES, crimeWithCustomActs, localFollowUps, CATALOG_STATUS, BUOC } from '../legal/engine.js';
 import { CATALOG } from '../legal/blhs-catalog.js';
-import { edNo, edArt, edHas, edLabel, editionInfo, onEdition, BASE } from '../legal/edition.js';
+import { edNo, edArt, edTen, edHas, edLabel, editionInfo, onEdition, BASE } from '../legal/edition.js';
 import { parseBlhsText, compareWithCatalog } from '../legal/blhs-import.js';
 import { fileToText } from '../lib/extract.js';
 import { audit } from '../lib/accounts.js';
@@ -70,10 +70,7 @@ export function render(ctx, params = []) {
   const root = ctx.view;
   // Số điều, tên tội theo bộ luật đang chọn (ô Bộ luật trên thanh trên).
   const D = (dieu) => edNo(dieu);
-  const T = (c) => {
-    const r = edArt(c.dieu);
-    return r && !r.missing ? r.ten : c.ten;
-  };
+  const T = (c) => edTen(c.dieu, c.ten);
   const tree = $('[data-tree]', root);
   const main = $('[data-main]', root);
   const panes = mobilePanes($('.legal', root), [
@@ -365,11 +362,14 @@ export function render(ctx, params = []) {
     return `<p class="note">${icon('info', 'ic-sm')}<span>Đang xem theo <strong>${escapeHtml(ed.ngan)}</strong> (${escapeHtml(ed.why.toLowerCase())}): Điều ${escapeHtml(r.so)} tương ứng Điều ${escapeHtml(crime.dieu)} BLHS 2015. Hành vi, cấu thành và bộ câu hỏi biên soạn theo BLHS 2015 — đối chiếu nguyên văn Điều ${escapeHtml(r.so)} bên dưới.${r.kiemTra ? ' Số điều đối chiếu tự động, cần kiểm tra.' : ''}${r.gop ? ' Bộ luật này quy định nhiều tội trong cùng một điều.' : ''}</span></p>`;
   }
   function nguyenVanHtml(crime) {
-    const r = edArt(crime.dieu);
+    const ed = editionInfo().id;
+    // Bộ luật cùng số điều với kho: nguyên văn người dùng tự nạp (Cập nhật Bộ luật) được ưu tiên như trước.
+    const own = crime.nguyenVan && !/^blhs-[\w-]+:/.test(crime.dieu) && (ed === BASE || ed === 'blhs-2015-2017');
+    const r = own ? null : edArt(crime.dieu);
     const lines = r && !r.missing ? r.vb : crime.nguyenVan ? crime.nguyenVan.split('\n') : null;
     if (!lines?.length) return '';
     const so = r && !r.missing ? r.so : crime.dieu;
-    return `<details class="lg-signs lg-nguyen-van" ${r && !r.missing && editionInfo().id !== BASE ? 'open' : ''}><summary>Nguyên văn Điều ${escapeHtml(so)}${r && !r.missing ? ` ${escapeHtml(r.ngan)}` : ''}</summary><div>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div><p class="hint"><a href="#bo-luat/${r && !r.missing ? r.id : BASE}/${encodeURIComponent(so)}">Mở trong BLHS các thời kỳ</a></p></details>`;
+    return `<details class="lg-signs lg-nguyen-van" ${r && !r.missing && ed !== BASE ? 'open' : ''}><summary>Nguyên văn Điều ${escapeHtml(so)}${r && !r.missing ? ` ${escapeHtml(r.ngan)}` : ''}</summary><div>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div><p class="hint"><a href="#bo-luat/${r && !r.missing ? r.id : BASE}/${encodeURIComponent(so)}">Mở trong BLHS các thời kỳ</a></p></details>`;
   }
 
   function renderMain() {

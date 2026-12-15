@@ -8,12 +8,9 @@ import { analyzeActs, analyzeOffline, mergeResults } from '../legal/analyze.js';
 import { store } from '../lib/store.js';
 import { aiModeHtml, bindMethod, readMethod, runMethod, METHOD_LABEL } from './legal-analyze.js';
 import { lawAt, versionAt, fmtIso, isoDate } from '../legal/law-versions.js';
-import { edNo, edArt, edHas, editionInfo, setContext } from '../legal/edition.js';
+import { edNo, edTen, edHas, editionInfo, setContext } from '../legal/edition.js';
 const D = (d) => edNo(d);
-const T = (c) => {
-  const r = edArt(c.dieu);
-  return r && !r.missing ? r.ten : c.ten;
-};
+const T = (c) => edTen(c.dieu, c.ten);
 import { dropzoneHtml, bindDropzone, readAll, toRows, newRow, rowHtml, bindRows, commitRows, mountRowsRefine } from './acts-review.js';
 
 export const WIZARD_STEPS = ['Hành vi', 'Điều luật đề xuất', 'Hành vi theo điều', 'Câu hỏi & sơ đồ cây'];
