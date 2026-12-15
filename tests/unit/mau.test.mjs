@@ -5,7 +5,7 @@ import { W, run, para, DOTS, templateDocx, indexDocx } from '../fixtures/mau-syn
 import { parseTemplateDocx, scanPart } from '../../assets/js/lib/tpl-docx.js';
 import { fillMauDocx } from '../../assets/js/lib/mau-docx.js';
 import { analyzeMau, isFrameForm, loaiOf } from '../../assets/js/legal/mau-analyze.js';
-import { buildPack, readPack, mauDb, mauOps, mauPrefill, matchMau, parseDate, fillMau, parseIndex } from '../../assets/js/legal/mau-pack.js';
+import { buildPack, readPack, exportPack, mauDb, mauOps, mauPrefill, matchMau, parseDate, fillMau, parseIndex } from '../../assets/js/legal/mau-pack.js';
 
 const find = (a, key) => a.fields.find((f) => f.key === key);
 
@@ -216,7 +216,13 @@ test('dựng gói từ thư mục Word, đọc lại, lưu trên máy và báo m
   await mauDb.save(pack);
   assert.equal((await mauDb.meta()).count, 3);
   assert.ok((await mauDb.docx('m27')).length > 100);
+  // v2.55: Tải gói về → nạp lại được, cùng danh mục và tệp mẫu.
+  const again = await readPack(await exportPack());
+  assert.equal(again.meta.count, 3);
+  assert.deepEqual(Object.keys(again.files).sort(), Object.keys(pack.files).sort());
+  assert.deepEqual([...again.files.m27], [...pack.files.m27]);
   await mauDb.clear();
+  await assert.rejects(exportPack(), /Chưa nạp gói/);
   assert.equal(await mauDb.meta(), null);
   assert.ok(parseIndex(await (async () => (await parseTemplateDocx(indexDocx())).paragraphs)()).xa.includes('294'));
   await assert.rejects(() => readPack(templateDocx()), /mau-pack\.json/);

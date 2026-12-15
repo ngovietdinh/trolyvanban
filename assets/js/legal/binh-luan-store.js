@@ -1,7 +1,7 @@
 // Lưu sách Bình luận khoa học BLHS trên máy này (IndexedDB) — nạp một lần, dùng chung cho mọi tài khoản trên máy; mỗi bộ
 // luật (BLHS 2015, BLHS 2026, BLHS 1999) một sách riêng.
 // Sách là tài liệu tham khảo có bản quyền: KHÔNG nằm trong mã nguồn phần mềm, người dùng tự nạp tệp của mình.
-import { parseBinhLuan, verify, findArticle } from './binh-luan.js';
+import { parseBinhLuan, verify, findArticle, rebuild } from './binh-luan.js';
 
 const DB = 'tlvb-binh-luan';
 const STORE = 'book';
@@ -96,12 +96,38 @@ export async function importBookFile(file, ed = 'blhs-2015') {
   const buf = new Uint8Array(await file.arrayBuffer());
   let text;
   let notes = [];
+  if (/\.json$/i.test(name)) {
+    // Tệp xuất từ nút “Tải sách về” (exportBook): nội dung + chú thích, nạp lại qua đúng bước đối chiếu như tệp Word.
+    let j = null;
+    try {
+      j = JSON.parse(new TextDecoder().decode(buf));
+    } catch {
+      /* xử lý dưới */
+    }
+    if (j?.kind !== BOOK_KIND || typeof j.text !== 'string') throw new Error('Tệp .json này không phải sách bình luận xuất từ phần mềm.');
+    const fileEd = BOOK_EDS.some((e) => e.id === j.ed) ? j.ed : ed;
+    return importBookText(j.text, Array.isArray(j.notes) ? j.notes : [], { file: j.meta?.file || name, size: j.meta?.size || file.size }, fileEd);
+  }
   if (/\.(txt|md)$/i.test(name)) text = new TextDecoder().decode(buf);
   else {
     const { docToTextWithNotes } = await import('../lib/doc.js');
     ({ text, notes } = await docToTextWithNotes(buf, name));
   }
   return importBookText(text, notes, { file: name, size: file.size }, ed);
+}
+
+const BOOK_KIND = 'tlvb-binh-luan';
+/**
+ * Sách đang lưu trên máy → tệp .json (nội dung từng dòng theo thứ tự gốc + chú thích) để chuyển sang máy / trang khác.
+ * Tệp chỉ dành cho chính người dùng (sách có bản quyền), nạp lại bằng nút Nạp sách.
+ */
+export function exportBook(ed = 'blhs-2015') {
+  ed = bookEdOf(ed);
+  const b = books.get(ed);
+  if (!b) throw new Error('Chưa nạp sách của bộ luật này trên máy.');
+  const ngan = BOOK_EDS.find((e) => e.id === ed)?.ngan || ed;
+  const data = JSON.stringify({ kind: BOOK_KIND, v: 1, ed, meta: { file: b.meta?.file || '', size: b.meta?.size || 0 }, text: rebuild(b).join('\n'), notes: b.notes || [] });
+  return { name: `Binh-luan-${ngan.replace(/\s+/g, '-')}.json`, data };
 }
 
 export async function removeBook(ed = 'blhs-2015') {

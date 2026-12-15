@@ -60,7 +60,7 @@ export function mauOverviewHtml(meta) {
   return `<div class="tt-mau-card"><h2>Biểu mẫu chính thức đã nạp: ${meta.count} mẫu</h2>
     <p>Chọn mẫu ở danh mục bên trái (13 nhóm theo Danh mục của Thông tư), hoặc gõ số mẫu / tên mẫu vào ô tìm kiếm. Phần mềm giữ nguyên bố cục, phông chữ, khung và bảng của file gốc; chỉ thay các chỗ chấm bằng nội dung bạn điền.</p>
     ${missing ? `<p class="lg-disclaimer">${icon('info', 'ic-sm')}Gói chưa có ${(meta.missing || []).length} mẫu trong danh mục (số ${escapeHtml(missing)}).</p>` : ''}
-    <div class="inline"><label class="btn btn-sm btn-ghost tt-import">${icon('refresh', 'ic-sm')}Nạp lại gói khác<input type="file" accept=".zip,application/zip" hidden data-mau-import /></label><button type="button" class="btn btn-sm btn-ghost" data-mau-remove>${icon('trash', 'ic-sm')}Gỡ gói khỏi máy này</button></div></div>`;
+    <div class="inline"><label class="btn btn-sm btn-ghost tt-import">${icon('refresh', 'ic-sm')}Nạp lại gói khác<input type="file" accept=".zip,application/zip" hidden data-mau-import /></label><button type="button" class="btn btn-sm btn-ghost" data-mau-export title="Lưu gói đang nạp thành tệp .zip để nạp sang máy hoặc trang khác">${icon('download', 'ic-sm')}Tải gói về</button><button type="button" class="btn btn-sm btn-ghost" data-mau-remove>${icon('trash', 'ic-sm')}Gỡ gói khỏi máy này</button></div></div>`;
 }
 
 /** Đọc tệp gói người dùng chọn và lưu vào máy. */

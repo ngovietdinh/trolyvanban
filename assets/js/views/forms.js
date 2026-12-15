@@ -11,7 +11,7 @@ import { store } from '../lib/store.js';
 import { mobilePanes } from '../lib/panes.js';
 import { deleteWithUndo, repoOps } from '../lib/undo-delete.js';
 import { isMauId, loadMauMeta, mauFormOf, mauListHtml, mauOverviewHtml, importPackFile, mountMauEditor } from './forms-mau.js';
-import { mauDb } from '../legal/mau-pack.js';
+import { mauDb, exportPack } from '../legal/mau-pack.js';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const norm = (s) =>
@@ -360,6 +360,20 @@ export function render(ctx, params = []) {
       toast(err.message, { type: 'error', timeout: 6000 });
     } finally {
       input.value = '';
+    }
+  });
+  root.addEventListener('click', async (e) => {
+    const exp = e.target.closest('[data-mau-export]');
+    if (!exp) return;
+    exp.disabled = true;
+    try {
+      const bytes = await exportPack();
+      downloadBlob(bytes, `mau-pack-TT128-${mauMeta?.count || ''}-mau.zip`, 'application/zip');
+      toast('Đã tải gói biểu mẫu — nạp lại ở trang khác bằng nút Nạp gói mẫu chính thức');
+    } catch (err) {
+      toast(errText(err, 'Không tải được gói biểu mẫu.'), { type: 'error', timeout: 6000 });
+    } finally {
+      exp.disabled = false;
     }
   });
   root.addEventListener('click', async (e) => {

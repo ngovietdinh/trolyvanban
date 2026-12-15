@@ -1,10 +1,10 @@
 {
-  "version": "2.54.0",
+  "version": "2.55.0",
   "date": "2026-12-15",
   "notes": [
-    "Ô Bộ luật trên thanh trên cho mọi mục liên quan đến điều luật: BLHS 1985, 1999, 2015, 2026 hoặc theo ngày hành vi — cây hỏi đáp, gợi ý tội, lời khai, sơ đồ, kho, biểu mẫu, Tòa án dùng đúng số điều, tên tội, nguyên văn của bộ luật đó",
-    "Tội chỉ có ở một bộ luật được thêm và gợi ý (17 tội mới của BLHS 2026 như Điều 190 tài sản mã hóa); tội bị bãi bỏ được ẩn",
-    "Bình luận nạp sách riêng cho từng bộ luật; chưa có sách BLHS 2026 thì hiện bình luận điều tương ứng BLHS 2015, ghi rõ",
-    "Bản web chạy trên Cloudflare (workers.dev)"
+    "Bình luận BLHS: nút Tải sách về — lưu sách đang nạp thành tệp để nạp sang máy hoặc trang web khác",
+    "Biểu mẫu TT 128: nút Tải gói về — xuất lại gói mẫu đang nạp thành tệp .zip",
+    "Báo lỗi rõ khi trình duyệt không cho lưu (cửa sổ ẩn danh, hết dung lượng)",
+    "Thanh trên gọn hơn ở màn hình máy tính cỡ vừa"
   ]
 }

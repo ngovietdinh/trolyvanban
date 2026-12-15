@@ -79,6 +79,18 @@ export async function buildPack(files, { built = new Date().toISOString() } = {}
   return { bytes, report, missing, meta };
 }
 
+/** Gói đang lưu trên máy → tệp ZIP cùng định dạng gói gốc (để chuyển sang máy / trang khác rồi nạp lại). */
+export async function exportPack() {
+  const meta = await mauDb.meta();
+  if (!meta) throw new Error('Chưa nạp gói biểu mẫu trên máy này.');
+  const out = [{ name: 'mau-pack.json', data: JSON.stringify(meta) }];
+  for (const f of meta.forms) {
+    const d = await mauDb.docx(f.id);
+    if (d) out.push({ name: `docx/${f.id}.docx`, data: d instanceof Uint8Array ? d : new Uint8Array(d) });
+  }
+  return createZip(out);
+}
+
 /* ---------------- Nạp, lưu trên máy ---------------- */
 
 /** Đọc gói ZIP → { meta, files: { id: Uint8Array } }. */

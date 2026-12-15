@@ -1,9 +1,9 @@
 // Mục "Bình luận khoa học Bộ luật Hình sự": nạp sách một lần, mục lục theo Phần / Chương / Mục, đọc từng điều
 // (nguyên văn điều luật + bình luận + chú thích), tìm toàn văn không dấu, cỡ chữ tùy chỉnh. Nội dung giữ nguyên 100%.
-import { $, $$, icon, toast, escapeHtml, debounce, warnMissing, errText } from '../ui.js';
+import { $, $$, icon, toast, escapeHtml, debounce, warnMissing, errText, downloadBlob } from '../ui.js';
 import { store } from '../lib/store.js';
 import { tocTree, searchBook } from '../legal/binh-luan.js';
-import { loadBook, bookFor, bookEdOf, BOOK_EDS, importBookFile, removeBook } from '../legal/binh-luan-store.js';
+import { loadBook, bookFor, bookEdOf, BOOK_EDS, importBookFile, removeBook, exportBook } from '../legal/binh-luan-store.js';
 import { edition } from '../legal/edition.js';
 import { articleHtml } from './bl-render.js';
 import { foldKeep, tokens, matchAt } from '../lib/universal-search.js';
@@ -47,14 +47,14 @@ function emptyHtml(ed = 'blhs-2015') {
     <h2>Chưa nạp sách bình luận ${escapeHtml(ngan)}</h2>
     <p>${ed === 'blhs-2026' ? 'Bộ luật Hình sự 2026 (số 36/2026/QH16) được thông qua ngày 20/11/2026, hiện chưa có sách bình luận khoa học được xuất bản. Khi có sách, chọn tệp Word (.doc / .docx) hoặc .txt để nạp — phần mềm đọc trên máy, đối chiếu từng dòng với bản gốc, không gửi đi đâu.' : `Chọn tệp sách bình luận ${escapeHtml(ngan)} (Word .doc / .docx hoặc .txt) — phần mềm đọc trên máy, đối chiếu từng dòng với bản gốc, không gửi đi đâu.`}</p>
     <p>Trong lúc chưa có sách, bấm “Điều …” ở các màn hình khi ô <strong>Bộ luật</strong> chọn ${escapeHtml(ngan)} sẽ hiện bình luận của <strong>điều tương ứng trong BLHS 2015</strong> (ghi rõ nguồn) kèm liên kết đối chiếu nguyên văn.</p>
-    <label class="btn btn-primary bl-import">${icon('upload', 'ic-sm')}Nạp sách bình luận ${escapeHtml(ngan)}<input type="file" accept=".doc,.docx,.txt,application/msword" hidden data-bl-file /></label>
+    <label class="btn btn-primary bl-import">${icon('upload', 'ic-sm')}Nạp sách bình luận ${escapeHtml(ngan)}<input type="file" accept=".doc,.docx,.txt,.json,application/msword,application/json" hidden data-bl-file /></label>
     <p class="hint" data-bl-say aria-live="polite"></p>
   </section>`;
   return `<section class="bl-empty card">
     <span class="bl-empty-ic">${icon('book')}</span>
     <h2>Chưa nạp sách Bình luận</h2>
     <p>Chọn tệp sách <strong>Bình luận khoa học Bộ luật Hình sự</strong> của bạn (Word .doc / .docx hoặc .txt). Phần mềm đọc ngay trên máy, tách theo Phần – Chương – Mục – Điều, <strong>đối chiếu từng dòng với bản gốc</strong> (không thêm, bớt, sửa chữ nào) rồi lưu trên máy này. Sách không gửi đi đâu và không nằm trong mã nguồn phần mềm.</p>
-    <label class="btn btn-primary bl-import">${icon('upload', 'ic-sm')}Nạp sách Bình luận<input type="file" accept=".doc,.docx,.txt,application/msword" hidden data-bl-file /></label>
+    <label class="btn btn-primary bl-import">${icon('upload', 'ic-sm')}Nạp sách Bình luận<input type="file" accept=".doc,.docx,.txt,.json,application/msword,application/json" hidden data-bl-file /></label>
     <p class="hint" data-bl-say aria-live="polite"></p>
   </section>`;
 }
@@ -116,9 +116,10 @@ export function render(ctx, params = []) {
             ? `<div class="bl-tools">
           <label class="bl-search">${icon('search', 'ic-sm')}<input class="input" type="search" placeholder="Tìm trong sách (không dấu được) hoặc số điều…" value="${escapeHtml(lastQuery)}" data-bl-q aria-label="Tìm trong sách Bình luận" /></label>
           <div class="bl-size" role="group" aria-label="Cỡ chữ"><button class="btn btn-sm btn-ghost" type="button" data-bl-size="-1" aria-label="Chữ nhỏ hơn">A−</button><span data-bl-size-v>${size}</span><button class="btn btn-sm btn-ghost" type="button" data-bl-size="1" aria-label="Chữ lớn hơn">A+</button></div>
+          <button class="btn btn-sm" type="button" data-bl-export title="Lưu sách đang nạp thành tệp để nạp sang máy hoặc trang khác">${icon('download', 'ic-sm')}Tải sách về</button>
           <details class="bl-more"><summary class="btn btn-sm btn-ghost btn-icon" aria-label="Tùy chọn sách">${icon('settings', 'ic-sm')}</summary><div class="bl-more-menu">
             <p class="hint">${escapeHtml(book.meta?.file || '')}${book.meta?.lines ? ` · đối chiếu khớp ${fmt(book.meta.lines)} dòng với bản gốc` : ''}</p>
-            <label class="btn btn-sm">${icon('upload', 'ic-sm')}Nạp lại sách<input type="file" accept=".doc,.docx,.txt,application/msword" hidden data-bl-file /></label>
+            <label class="btn btn-sm">${icon('upload', 'ic-sm')}Nạp lại sách<input type="file" accept=".doc,.docx,.txt,.json,application/msword,application/json" hidden data-bl-file /></label>
             <button class="btn btn-sm btn-ghost" type="button" data-bl-remove>${icon('trash', 'ic-sm')}Gỡ sách khỏi máy này</button>
           </div></details>
         </div>`
@@ -188,6 +189,15 @@ export function render(ctx, params = []) {
         $('[data-bl-size-v]', root).textContent = size;
       }),
     );
+    $('[data-bl-export]', root)?.addEventListener('click', () => {
+      try {
+        const f = exportBook(pickEd());
+        downloadBlob(f.data, f.name, 'application/json');
+        toast(`Đã tải ${f.name} — chỉ dùng cho chính bạn; nạp lại ở trang khác bằng nút Nạp sách`);
+      } catch (e) {
+        toast(errText(e), { type: 'error', timeout: 6000 });
+      }
+    });
     $('[data-bl-remove]', root)?.addEventListener('click', async () => {
       if (!(await ctx.confirm('Gỡ sách Bình luận khỏi máy này? Muốn đọc lại phải nạp lại tệp sách.', { title: 'Gỡ sách Bình luận', okText: 'Gỡ sách', danger: true }))) return;
       await removeBook(pickEd());

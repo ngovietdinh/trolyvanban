@@ -5177,6 +5177,10 @@ body.dg-lock { overflow: hidden; }
   .bl-tools { width: 100%; }
   .bl-search { flex: 1; }
 }
+@media (max-width: 640px) {
+  .bl-search { flex: 1 1 100%; }
+  .bl-tools .btn, .bl-more > summary, .tt-mau-card .inline .btn { min-height: 44px; }
+}
 .bl-badge { cursor: pointer; border: 0; font: inherit; display: inline-flex; align-items: center; gap: 4px; }
 .bl-badge:hover { filter: brightness(0.95); }
 .lg-crime-art[data-bl-dieu] { cursor: pointer; }

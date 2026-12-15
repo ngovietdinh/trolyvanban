@@ -503,7 +503,7 @@ export const GUIDES = [
     ],
     tips: ['Điều của luật khác (BLTTHS, Bộ luật Dân sự, Luật…, Nghị quyết…) không bị gắn liên kết; số điều được hiểu theo bộ luật đang chọn ở ô Bộ luật.', 'Nội dung hiển thị đúng nguyên văn sách — phần mềm chỉ chia đoạn, thụt lề cho dễ đọc, không thêm bớt chữ nào.', 'Mục lục in cuối sách (số trang) không cần thiết nên không hiển thị; mục lục của phần mềm thay thế.'],
     mistakes: [['Nạp tệp báo không nhận ra cấu trúc', 'Tệp cần có các dòng “Điều N. Tên điều” và dòng “Bình luận” trước phần bình luận của từng điều.'], ['Không thấy gạch chân ở “Điều …”', 'Chưa nạp sách, hoặc chữ nằm trong nút bấm / ô nhập / bản xem trước văn bản (những chỗ này không gắn liên kết).']],
-    faq: [['Có cần nạp lại khi đổi tài khoản không?', 'Không — sách lưu chung cho máy này, mọi tài khoản đọc được. Gỡ sách ở nút cài đặt cạnh ô tìm.']],
+    faq: [['Có cần nạp lại khi đổi tài khoản không?', 'Không — sách lưu chung cho máy này, mọi tài khoản đọc được. Gỡ sách ở nút cài đặt cạnh ô tìm.'], ['Chuyển sang máy khác hoặc địa chỉ web khác thì sao?', 'Bấm [[Tải sách về]] cạnh ô tìm để lưu sách đang nạp thành tệp .json, rồi ở máy / trang mới bấm Nạp sách và chọn tệp đó (đối chiếu lại như tệp Word). Tệp chỉ dành cho chính bạn vì sách có bản quyền.']],
     related: ['legal', 'loi-khai', 'so-do'],
   },
   {

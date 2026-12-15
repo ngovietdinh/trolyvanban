@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parseBinhLuan, verify, rebuild, searchBook, tocTree, findArticle, dieuKey } from '../../assets/js/legal/binh-luan.js';
 import { splitLawRefs } from '../../assets/js/lib/law-links.js';
 import { docToTextWithNotes } from '../../assets/js/lib/doc.js';
-import { importBookText, currentBook, removeBook, article } from '../../assets/js/legal/binh-luan-store.js';
+import { importBookText, importBookFile, exportBook, currentBook, bookFor, removeBook, article } from '../../assets/js/legal/binh-luan-store.js';
 
 // Sách mẫu tự tạo, mô phỏng cấu trúc sách Bình luận (không dùng nội dung sách thật).
 const BOOK = [
@@ -132,6 +132,19 @@ test('nạp sách: từ chối tệp không phải sách Bình luận; nạp đ�
   assert.equal(meta.withBl, 64);
   assert.equal(article('173').ten, 'Tội trộm cắp tài sản');
   assert.equal(currentBook().meta.file, 'mau.doc');
+  // v2.55: Tải sách về (.json) rồi nạp lại ở máy / trang khác — giữ nguyên nội dung, chú thích, qua bước đối chiếu.
+  const f = exportBook('blhs-2015');
+  assert.equal(f.name, 'Binh-luan-BLHS-2015.json');
+  const before = JSON.stringify(currentBook().articles);
+  await removeBook();
+  assert.equal(currentBook(), null);
+  const back = await importBookFile(new File([f.data], f.name, { type: 'application/json' }), 'blhs-2026');
+  assert.equal(back.ed, 'blhs-2015', 'sách quay về đúng bộ luật đã xuất');
+  assert.equal(back.file, 'mau.doc');
+  assert.equal(JSON.stringify(currentBook().articles), before);
+  assert.equal(currentBook().notes.length, NOTES.length);
+  assert.equal(bookFor('blhs-2026'), null);
+  await assert.rejects(importBookFile(new File(['{"a":1}'], 'khac.json')), /không phải sách bình luận/);
   await removeBook();
   assert.equal(currentBook(), null);
 });
