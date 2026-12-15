@@ -1,6 +1,6 @@
 // Bản web chạy trên Cloudflare Pages (trang tĩnh, địa chỉ trolyvanban.pages.dev).
-// Cloudflare Pages nối với repo GitHub: mỗi lần đẩy lên main → lệnh build `node scripts/cf-build.mjs` gom bản web vào
-// dist-web/ rồi đăng lên. Pages tự chuyển /app.html → /app; sw.js đã xử lý phản hồi chuyển hướng khi lưu đệm.
+// Mỗi lần đẩy lên main, GitHub Actions (.github/workflows/cloudflare-pages.yml) chạy `node scripts/cf-build.mjs` gom bản web
+// vào dist-web/ rồi `wrangler pages deploy` lên dự án trolyvanban (giữ nguyên địa chỉ). Pages tự chuyển /app.html → /app; sw.js đã xử lý phản hồi chuyển hướng khi lưu đệm.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "trolyvanban",

@@ -263,7 +263,7 @@ Có thể triển khai thẳng lên GitHub Pages, Netlify, Vercel hoặc bất k
 
 Bản web chính chạy trên Cloudflare Pages (gói miễn phí), địa chỉ `https://trolyvanban.pages.dev`.
 
-- Cloudflare Pages nối với repo GitHub (Workers & Pages → Create → Pages → Connect to Git → `trolyvanban`, nhánh `main`; Build command `node scripts/cf-build.mjs`; Build output directory `dist-web`): mỗi lần đẩy lên `main` tự triển khai.
+- Dự án Pages `trolyvanban` tạo bằng cách tải tệp lên (Direct Upload). Tự cập nhật bằng GitHub Actions `.github/workflows/cloudflare-pages.yml`: mỗi lần đẩy lên `main` → `node scripts/cf-build.mjs` → `wrangler pages deploy dist-web --project-name=trolyvanban --branch=main`. Cần 2 secret của repo: `CLOUDFLARE_API_TOKEN` (quyền *Cloudflare Pages: Edit*) và `CLOUDFLARE_ACCOUNT_ID`; chưa có thì bước đăng bỏ qua. Nhánh production của dự án phải là `main` (Settings → Builds & deployments).
 - `scripts/cf-build.mjs` gom bản web (`app.html`, `index.html`, `manifest.webmanifest`, `version.json`, `assets/`, `sw.js`, `_headers`) vào `dist-web/`; `wrangler.jsonc` ghi `pages_build_output_dir`.
 - `_headers`: header bảo mật; `sw.js` và `version.json` không lưu đệm.
 - Pages tự chuyển `/app.html` → `/app`; `sw.js` lưu lại các phản hồi đã qua chuyển hướng thành phản hồi thường để mở trang ngoại tuyến không lỗi.
