@@ -1,12 +1,14 @@
-# DỰ PHÒNG, chỉ chạy tay (tab Actions → Run workflow). Dự án Pages trolyvanban nối Git với repo này nên Cloudflare
-# tự build mỗi lần đẩy lên main; quy trình này chỉ dùng khi kết nối Git của Cloudflare bị hỏng.
+# Đăng bản web lên Cloudflare Pages (dự án trolyvanban, địa chỉ trolyvanban.pages.dev) mỗi lần đẩy lên main.
+# Dùng thay cho kết nối Git của Cloudflare (đang bị ngắt); giữ nguyên dự án nên địa chỉ không đổi.
 # Cần secret của repo (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN  — token có quyền "Cloudflare Pages: Edit"
-#   CLOUDFLARE_ACCOUNT_ID — (không bắt buộc) mã tài khoản; bỏ trống thì tự tìm tài khoản chứa dự án
+#   CLOUDFLARE_ACCOUNT_ID — (không bắt buộc) mã tài khoản; mặc định lấy mã ghi ở dưới (mã nhận diện, không phải khóa bí mật)
 # Chưa có secret thì bước đăng được bỏ qua, không báo lỗi.
 name: Bản web Cloudflare
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || 'e306184b0ab97092aa26464622adcd3c' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
