@@ -28,12 +28,15 @@ const CORE = [
 // Luôn tải bản mới từ máy chủ (bỏ qua bộ nhớ đệm HTTP của trình duyệt) — tránh trường hợp service worker
 // mới lại lưu tệp cũ, khiến ứng dụng vẫn chạy bản cũ và báo “có bản cập nhật” mãi.
 const fresh = (req) => fetch(new Request(req, { cache: 'reload' }));
+// Máy chủ như Cloudflare Pages tự chuyển /app.html → /app. Phản hồi đã qua chuyển hướng không được dùng để trả cho
+// lượt mở trang (trình duyệt báo lỗi), nên lưu lại nội dung thành phản hồi mới không kèm dấu chuyển hướng.
+const clean = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => Promise.all(CORE.map((u) => fresh(u).then((res) => res.ok && c.put(u, res)).catch(() => {}))))
+      .then((c) => Promise.all(CORE.map((u) => fresh(u).then(async (res) => res.ok && c.put(u, await clean(res))).catch(() => {}))))
       .catch(() => {}),
   );
 });
@@ -67,7 +70,7 @@ self.addEventListener('fetch', (e) => {
       const hit = await cache.match(req);
       if (hit) return hit;
       const res = await fetch(new Request(req, { cache: 'no-cache' }));
-      if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+      if (res.ok && res.type === 'basic') clean(res.clone()).then((r) => cache.put(req, r)).catch(() => {});
       return res;
     }),
   );

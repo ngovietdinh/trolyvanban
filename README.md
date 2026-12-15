@@ -259,13 +259,14 @@ Có thể triển khai thẳng lên GitHub Pages, Netlify, Vercel hoặc bất k
 
 ### Bản web trên Cloudflare
 
-Bản web chính chạy trên Cloudflare Workers (chỉ tài nguyên tĩnh, gói miễn phí), địa chỉ `https://trolyvanban.<tài khoản>.workers.dev`.
+Bản web chính chạy trên Cloudflare Pages (gói miễn phí), địa chỉ `https://trolyvanban.pages.dev`.
 
-- `wrangler.jsonc`: tên Worker `trolyvanban`, `build.command` chạy `scripts/cf-build.mjs` gom bản web (`app.html`, `index.html`, `manifest.webmanifest`, `version.json`, `assets/`, `sw.js`) vào `dist-web/`; `html_handling: "none"` để `app.html` giữ nguyên đường dẫn (service worker không gặp chuyển hướng).
-- `_headers` (header bảo mật, `sw.js` và `version.json` không lưu đệm), `_redirects` (trang gốc `/` → `index.html`).
-- Cloudflare nối với repo GitHub (Workers & Pages → Create → Import a repository → `trolyvanban`, nhánh `main`, lệnh triển khai `npx wrangler deploy`): mỗi lần đẩy lên `main` tự triển khai.
-- Thử tại chỗ: `npx wrangler dev` (cổng 8787). Kiểm tra cấu hình không tải lên: `npx wrangler deploy --dry-run`.
-- Dữ liệu bản web nằm trong trình duyệt, gắn với địa chỉ trang: chuyển sang địa chỉ mới thì sao lưu ở trang cũ (Cài đặt → Sao lưu) rồi khôi phục ở trang mới.
+- Cloudflare Pages nối với repo GitHub (Workers & Pages → Create → Pages → Connect to Git → `trolyvanban`, nhánh `main`; Build command `node scripts/cf-build.mjs`; Build output directory `dist-web`): mỗi lần đẩy lên `main` tự triển khai.
+- `scripts/cf-build.mjs` gom bản web (`app.html`, `index.html`, `manifest.webmanifest`, `version.json`, `assets/`, `sw.js`, `_headers`) vào `dist-web/`; `wrangler.jsonc` ghi `pages_build_output_dir`.
+- `_headers`: header bảo mật; `sw.js` và `version.json` không lưu đệm.
+- Pages tự chuyển `/app.html` → `/app`; `sw.js` lưu lại các phản hồi đã qua chuyển hướng thành phản hồi thường để mở trang ngoại tuyến không lỗi.
+- Thử tại chỗ: `node scripts/cf-build.mjs && npx wrangler pages dev dist-web`.
+- Dữ liệu bản web nằm trong trình duyệt, gắn với địa chỉ trang: chuyển sang địa chỉ mới thì sao lưu ở trang cũ (Cài đặt → Xuất sao lưu) rồi khôi phục ở trang mới.
 
 ### Bật AI
 
