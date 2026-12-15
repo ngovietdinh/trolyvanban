@@ -1,0 +1,12 @@
+# Header cho bản web trên Cloudflare (tệp này được chép vào dist-web/).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), payment=(), usb=()
+
+/sw.js
+  Cache-Control: no-cache
+
+/version.json
+  Cache-Control: no-cache

@@ -1,0 +1,15 @@
+// Bản web chạy trên Cloudflare Workers (chỉ tài nguyên tĩnh, không có mã máy chủ).
+// Cloudflare nối với repo GitHub: mỗi lần đẩy lên main → chạy build.command rồi `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trolyvanban",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node scripts/cf-build.mjs" },
+  "assets": {
+    "directory": "./dist-web",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}

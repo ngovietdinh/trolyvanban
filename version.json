@@ -1,9 +1,10 @@
 {
-  "version": "2.53.0",
+  "version": "2.54.0",
   "date": "2026-12-15",
   "notes": [
-    "Công văn 732/TANDTC-PC: 05 tội bỏ tử hình, 03 tội bị bãi bỏ, Phụ lục I và 85 mục Phụ lục II — ghi chú theo ngày hành vi, ngày giải quyết; đọc nguyên văn có liên kết tới điều BLHS 2026",
-    "Nghị quyết 37/2026/QH16 về xử lý vi phạm liên quan đến kinh tế vì lợi ích chung: nguyên văn, ghi chú cho tội kinh tế, chức vụ (không tham nhũng)",
-    "Tòa án: ghi chú Công văn 732, Nghị quyết 37, xử lý sớm vật chứng theo BLTTHS 2026"
+    "Ô Bộ luật trên thanh trên cho mọi mục liên quan đến điều luật: BLHS 1985, 1999, 2015, 2026 hoặc theo ngày hành vi — cây hỏi đáp, gợi ý tội, lời khai, sơ đồ, kho, biểu mẫu, Tòa án dùng đúng số điều, tên tội, nguyên văn của bộ luật đó",
+    "Tội chỉ có ở một bộ luật được thêm và gợi ý (17 tội mới của BLHS 2026 như Điều 190 tài sản mã hóa); tội bị bãi bỏ được ẩn",
+    "Bình luận nạp sách riêng cho từng bộ luật; chưa có sách BLHS 2026 thì hiện bình luận điều tương ứng BLHS 2015, ghi rõ",
+    "Bản web chạy trên Cloudflare (workers.dev)"
   ]
 }
