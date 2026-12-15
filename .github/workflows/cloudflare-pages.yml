@@ -1,8 +1,8 @@
 # Đăng bản web lên Cloudflare Pages (dự án trolyvanban, địa chỉ trolyvanban.pages.dev) mỗi lần đẩy lên main.
 # Giữ nguyên dự án đã tạo bằng cách tải tệp lên tay, nên địa chỉ không đổi.
-# Cần 2 secret của repo (Settings → Secrets and variables → Actions):
+# Cần secret của repo (Settings → Secrets and variables → Actions):
 #   CLOUDFLARE_API_TOKEN  — token có quyền "Cloudflare Pages: Edit"
-#   CLOUDFLARE_ACCOUNT_ID — mã tài khoản Cloudflare (Account ID)
+#   CLOUDFLARE_ACCOUNT_ID — (không bắt buộc) mã tài khoản; bỏ trống thì tự tìm tài khoản chứa dự án
 # Chưa có secret thì bước đăng được bỏ qua, không báo lỗi.
 name: Bản web Cloudflare
 
@@ -33,8 +33,24 @@ jobs:
         run: node scripts/cf-build.mjs
       - name: Đăng lên Cloudflare Pages
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::warning::Chưa có secret CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID: bỏ qua bước đăng lên Cloudflare."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Chưa có secret CLOUDFLARE_API_TOKEN: bỏ qua bước đăng lên Cloudflare."
             exit 0
           fi
-          npx --yes wrangler@4.173.1 pages deploy dist-web --project-name=trolyvanban --branch=main --commit-dirty=true
+          API=https://api.cloudflare.com/client/v4
+          cf() { curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$API$1"; }
+          # Không có CLOUDFLARE_ACCOUNT_ID thì tự tìm tài khoản đang chứa dự án trolyvanban.
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            for id in $(cf "/accounts?per_page=50" | jq -r '.result[].id'); do
+              if cf "/accounts/$id/pages/projects/trolyvanban" >/dev/null 2>&1; then CLOUDFLARE_ACCOUNT_ID=$id; break; fi
+            done
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Không tìm thấy dự án trolyvanban bằng token này. Kiểm tra token có quyền Cloudflare Pages: Edit, hoặc thêm secret CLOUDFLARE_ACCOUNT_ID."
+            exit 1
+          fi
+          export CLOUDFLARE_ACCOUNT_ID
+          # Đăng lên đúng nhánh production của dự án để trang chính trolyvanban.pages.dev cập nhật.
+          BRANCH=$(cf "/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/trolyvanban" | jq -r '.result.production_branch // "main"')
+          echo "Nhánh production: $BRANCH"
+          npx --yes wrangler@4.173.1 pages deploy dist-web --project-name=trolyvanban --branch="$BRANCH" --commit-dirty=true
