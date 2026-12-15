@@ -1,6 +1,7 @@
 // Sơ đồ vụ việc: từ các biên bản lời khai đã chọn hoặc tài liệu tải lên, dựng nhanh bản chất vụ việc —
 // điều luật, hành vi (ai làm, trích dẫn, số tiền), người liên quan và vai trò, quan hệ / dòng tiền giữa các
 // người, dòng thời gian. Chạy trên máy; có AI thì phân tích sâu hơn (cùng cấu trúc dữ liệu).
+import { edNo, edLabel } from './edition.js';
 import { findCrime } from './engine.js';
 import { analyzeOffline, amountsIn } from './analyze.js';
 import { extractJson } from '../lib/ai.js';
@@ -347,7 +348,7 @@ export function buildCaseMap({ sources = [], known = [], primary = null, learn =
   const amounts = [...new Map(amountsIn(text).map((m) => [m.v, m])).values()].sort((a, b) => b.v - a.v);
   const main = people.filter((p) => p.mentions).sort((a, b) => b.mentions - a.mentions);
   const banChat = [];
-  if (crimes.length) banChat.push(`Vụ việc có dấu hiệu ${crimes.map((c) => `${c.ten.toLowerCase()} (Điều ${c.dieu} BLHS)`).join('; ')}.`);
+  if (crimes.length) banChat.push(`Vụ việc có dấu hiệu ${crimes.map((c) => `${c.ten.toLowerCase()} (${edLabel(c.dieu)})`).join('; ')}.`);
   crimes.forEach((c) => c.items.slice(0, 3).forEach((it) => banChat.push(`${it.nguoi.length ? `${it.nguoi.join(', ')}: ` : ''}${it.ten.charAt(0).toLowerCase() + it.ten.slice(1)}${it.soTien ? ` (${it.soTien})` : ''}.`)));
   edges.filter((e) => e.type === 'tien').slice(0, 4).forEach((e) => banChat.push(`Dòng tiền: ${e.from.ten} → ${e.to.ten}${e.amount ? `: ${e.amount.raw}` : ''}${e.n > 1 ? ` (${e.n} lần nêu)` : ''}.`));
   edges.filter((e) => e.type === 'chi-dao').slice(0, 3).forEach((e) => banChat.push(`${e.from.ten} ${e.verb} ${e.to.ten}.`));
@@ -615,7 +616,7 @@ export function caseMapToTree(m, title = 'Vụ việc') {
   const crimes = m.crimes.map((c) => ({
     id: id('crime'),
     kind: 'crime',
-    label: c.dieu ? `Điều ${c.dieu}` : 'Chưa xác định điều luật',
+    label: c.dieu ? `Điều ${edNo(c.dieu)}` : 'Chưa xác định điều luật',
     sub: c.ten.replace(/^Tội /, ''),
     count: c.items.length,
     children: c.items.map((it) => ({

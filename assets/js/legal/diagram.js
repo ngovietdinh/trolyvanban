@@ -1,3 +1,4 @@
+import { edNo, edLabel } from './edition.js';
 // Sơ đồ logic tùy chỉnh: dữ liệu + bố cục + xuất SVG (không phụ thuộc DOM — dùng chung cho màn hình sửa sơ đồ và kiểm thử).
 //
 // diagram = {
@@ -133,7 +134,7 @@ export function autoFromCaseMap(m, { title = '', preset = 'tong-hop' } = {}) {
   if (!behaviour) for (const p of m.people || []) add({ id: personId(p.ten), kind: 'person', label: p.ten, sub: p.vaiTro || '' });
   for (const c of m.crimes || []) {
     const cid = `c:${c.dieu || 'khac'}`;
-    add({ id: cid, kind: 'crime', label: c.dieu ? `Điều ${c.dieu}` : 'Chưa xác định điều luật', sub: String(c.ten || '').replace(/^Tội /, '') });
+    add({ id: cid, kind: 'crime', label: c.dieu ? `Điều ${edNo(c.dieu)}` : 'Chưa xác định điều luật', sub: String(c.ten || '').replace(/^Tội /, '') });
     edge('root', cid, '', 'thuoc');
     for (const it of c.items || []) {
       const aid = `a:${c.dieu || 'khac'}:${key(it.ten).slice(0, 80)}`;

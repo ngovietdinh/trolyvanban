@@ -12,6 +12,7 @@ import { RECOGNIZER_OF, recognize, explain, JOB_CUE } from './recognizers.js';
 // Tội của quân nhân (Chương XXV, Điều 392–414, chủ thể “Quân nhân tại ngũ…”): chỉ xét khi nội dung có bối cảnh quân đội.
 const MIL_CUE = /quân nhân|quân đội|bộ đội|sĩ quan|hạ sĩ quan|binh sĩ|chiến sĩ|đơn vị quân|tiểu đội|trung đội|đại đội|tiểu đoàn|trung đoàn|sư đoàn|quân khu|quân chủng|binh chủng|doanh trại|chiến đấu|tù binh|cho địch|quân kỳ|vũ khí quân dụng|tại ngũ|nhập ngũ|xuất ngũ|đào ngũ/iu;
 import { LAW_PHRASES } from './law-phrases-generated.js';
+import { edHas, edKeyOf } from './edition.js';
 import { namePhrases } from './law-phrases.js';
 import { findPhrase, rx as rxl } from './lexicon.js';
 import { parseAct, actRegex, ILLEGAL_CUE, ACT_LABEL, needsCue, VERB_CLASSES, CLASS_RE } from './verbs.js';
@@ -21,11 +22,18 @@ import { parseAct, actRegex, ILLEGAL_CUE, ACT_LABEL, needsCue, VERB_CLASSES, CLA
  * loại trừ cụm vô hại (lexicon.js). Đủ căn cứ khi: có cụm tự đủ (tên điều, cụm dài chỉ điều này dùng) hoặc ≥ 2 cụm đặc
  * trưng khác nhau trong cùng cảnh (3 câu liền nhau). */
 const PH = new Map();
+// Cụm định tội của các tội chỉ có ở bộ luật đang chọn (khóa "blhs-2026:190"), rút từ nguyên văn bộ luật đó khi đổi bộ luật.
+const EXTRA_PH = {};
+export function setExtraPhrases(o = {}) {
+  for (const k of Object.keys(EXTRA_PH)) delete EXTRA_PH[k];
+  Object.assign(EXTRA_PH, o);
+  PH.clear();
+}
 export function lawPhrasesOf(d) {
   const k = String(d);
   if (PH.has(k)) return PH.get(k);
   // Điều chưa có trong gói sinh sẵn (điều mới bổ sung): dùng tên điều làm cụm định danh — tên phải xuất hiện nguyên cụm.
-  const src = LAW_PHRASES[k] || namePhrases(findCrime(k)?.ten || '').map((n) => [n, 3, 1]);
+  const src = LAW_PHRASES[k] || EXTRA_PH[k] || namePhrases(findCrime(k)?.ten || '').map((n) => [n, 3, 1]);
   const tenNorm = norm(findCrime(k)?.ten || '');
   const list = src.map(([ph, w, solo, nguon]) => {
     const act = parseAct(ph); // động từ + đối tượng → khớp tương đương ("chỉnh sửa dữ liệu" ≈ "làm giả tài liệu")
@@ -241,7 +249,7 @@ export function keywordEvidence(dieu, text, { sentences = null, primary = null, 
 export function assessCrime(dieu, text, { sentences = null, primary = null, cited = null, ctxText = null, jobNames: extraJob = [] } = {}) {
   const d = String(dieu);
   const crime = findCrime(d);
-  if (!crime) return null;
+  if (!crime || !edHas(d)) return null; // tội không có trong bộ luật đang chọn: không đề xuất
   const isCited = !!cited?.has(d);
   const isPrimary = primary != null && String(primary) === d;
   const pinWhy = isCited ? `Tài liệu viện dẫn Điều ${d}` : isPrimary ? 'Điều đang xét của hồ sơ' : '';
@@ -348,7 +356,11 @@ export function lawGate(dieu, { trich = '', source = '', primary = null, cited =
 /** Điều được viện dẫn trong văn bản (“Điều 354”, “điểm a khoản 1 Điều 353 BLHS”). */
 export function citedArticles(text) {
   const out = new Set();
-  for (const m of String(text || '').matchAll(/Điều\s+(\d{1,3}[a-zđ]?)\b(?!\s*(?:Luật|Nghị|Thông))/giu)) if (findCrime(m[1])) out.add(findCrime(m[1]).dieu);
+  // Số điều viện dẫn đọc theo bộ luật đang chọn (vd hồ sơ năm 2016 viện dẫn Điều 194 BLHS 1999 → tội ma túy của kho).
+  for (const m of String(text || '').matchAll(/Điều\s+(\d{1,3}[a-zđ]?)\b(?!\s*(?:Luật|Nghị|Thông))/giu)) {
+    const k = edKeyOf(m[1]);
+    if (k && findCrime(k)) out.add(findCrime(k).dieu);
+  }
   return out;
 }
 

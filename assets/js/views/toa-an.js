@@ -1,6 +1,7 @@
 // Mục "Tòa án": phân tích hành vi phạm tội và hướng giải quyết; kiểm tra tội danh, khung, mức hình phạt đã áp dụng;
 // xem xét đơn khiếu nại / kháng cáo người khác gửi đến: từng yêu cầu có căn cứ hay không (căn cứ pháp lý nguyên văn + căn cứ
 // thực tế trích tài liệu vụ án), xuất phiếu xem xét đơn (Word).
+import { setContext } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, debounce, downloadBlob, warnMissing } from '../ui.js';
 import { courtRepo, casesRepo, recordsRepo } from '../legal/repo.js';
 import { uid } from '../lib/store.js';
@@ -180,6 +181,9 @@ export function render(ctx, params = []) {
     const el = $('[data-ct-status]', root);
     if (el) el.textContent = `Đã lưu ${new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
   };
+  // Ô Bộ luật trên thanh trên: theo ngày thực hiện hành vi của hồ sơ này; chọn tay thì nhớ riêng cho hồ sơ.
+  const syncEd = () =>
+    setContext({ date: rec.moc?.ngayHanhVi || '', label: rec.thuLy?.so ? `hồ sơ thụ lý ${rec.thuLy.so}` : 'hồ sơ xét xử', choice: rec.boLuat || (rec.moc?.ngayHanhVi ? 'auto' : undefined), onChoice: (v) => ((rec.boLuat = v), save()) });
   const saveNow = () => {
     dirty = false;
     if (draft) {
@@ -192,8 +196,10 @@ export function render(ctx, params = []) {
     setStatus();
   };
   const saveLater = debounce(() => dirty && saveNow(), 300);
+  syncEd();
   const save = () => {
     dirty = true;
+    syncEd();
     if (draft) changed = true;
     saveLater();
   };

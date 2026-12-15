@@ -1,5 +1,6 @@
 // Hiển thị VÌ SAO một điều luật được chọn: độ chắc chắn, từng yếu tố cấu thành (đã có — kèm câu trích; còn thiếu — kèm câu
 // cần hỏi), cách phân biệt với điều gần nghĩa. Dùng chung cho Sơ đồ vụ việc, Phân tích lời khai, phân tích vụ án.
+import { edNo, edLabel } from '../legal/edition.js';
 import { icon, escapeHtml } from '../ui.js';
 
 const MUC = {
@@ -29,5 +30,5 @@ export function lawElementsHtml(can) {
 export function lawReasonHtml(c, { open = false } = {}) {
   const can = c.can || null;
   const hasEl = (can?.yeuTo || []).length > 0;
-  return `<li class="lr"><div class="lr-h"><strong>${c.dieu ? `Điều ${escapeHtml(c.dieu)}` : 'Chưa xác định điều luật'}</strong> <span>${escapeHtml(String(c.ten || '').replace(/^Tội /, ''))}</span> ${lawBadge(can)}</div>${c.canCu ? `<p class="lr-why">${icon('info', 'ic-sm')}${escapeHtml(c.canCu)}</p>` : ''}${hasEl || can?.vs ? `<details class="lr-more" ${open ? 'open' : ''}><summary>Căn cứ chọn điều này — ${(can?.yeuTo || []).filter((y) => y.ok).length}/${(can?.yeuTo || []).length} yếu tố cấu thành</summary>${lawElementsHtml(can)}${can?.vs ? `<p class="lr-vs"><b>Phân biệt:</b> ${escapeHtml(can.vs)}</p>` : ''}</details>` : ''}</li>`;
+  return `<li class="lr"><div class="lr-h"><strong>${c.dieu ? `Điều ${escapeHtml(edNo(c.dieu))}` : 'Chưa xác định điều luật'}</strong> <span>${escapeHtml(String(c.ten || '').replace(/^Tội /, ''))}</span> ${lawBadge(can)}</div>${c.canCu ? `<p class="lr-why">${icon('info', 'ic-sm')}${escapeHtml(c.canCu)}</p>` : ''}${hasEl || can?.vs ? `<details class="lr-more" ${open ? 'open' : ''}><summary>Căn cứ chọn điều này — ${(can?.yeuTo || []).filter((y) => y.ok).length}/${(can?.yeuTo || []).length} yếu tố cấu thành</summary>${lawElementsHtml(can)}${can?.vs ? `<p class="lr-vs"><b>Phân biệt:</b> ${escapeHtml(can.vs)}</p>` : ''}</details>` : ''}</li>`;
 }

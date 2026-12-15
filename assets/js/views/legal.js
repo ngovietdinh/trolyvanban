@@ -2,6 +2,7 @@
 import { $, $$, icon, toast, escapeHtml, copyText, downloadBlob, debounce, need, needAttr, warnMissing } from '../ui.js';
 import { DOMAINS, findCrime, searchCrimes, generatePlan, planToText, SOURCE_LABELS, LEGAL_DISCLAIMER, ALL_CRIMES, crimeWithCustomActs, localFollowUps, CATALOG_STATUS, BUOC } from '../legal/engine.js';
 import { CATALOG } from '../legal/blhs-catalog.js';
+import { edNo, edArt, edHas, edLabel, editionInfo, onEdition, BASE } from '../legal/edition.js';
 import { parseBlhsText, compareWithCatalog } from '../legal/blhs-import.js';
 import { fileToText } from '../lib/extract.js';
 import { audit } from '../lib/accounts.js';
@@ -67,36 +68,47 @@ export function render(ctx, params = []) {
   </div>`;
 
   const root = ctx.view;
+  // Số điều, tên tội theo bộ luật đang chọn (ô Bộ luật trên thanh trên).
+  const D = (dieu) => edNo(dieu);
+  const T = (c) => {
+    const r = edArt(c.dieu);
+    return r && !r.missing ? r.ten : c.ten;
+  };
   const tree = $('[data-tree]', root);
   const main = $('[data-main]', root);
   const panes = mobilePanes($('.legal', root), [
     { id: 'tree', el: $('.lg-side', root), label: 'Danh mục tội danh', icon: 'layers' },
-    { id: 'main', el: main, label: sel.dieu ? `Điều ${sel.dieu}` : 'Tổng quan', icon: 'book' },
+    { id: 'main', el: main, label: sel.dieu ? `Điều ${D(sel.dieu)}` : 'Tổng quan', icon: 'book' },
   ], { initial: params[0] ? 'main' : 'tree' });
 
   /* ---------------- Cây bên trái ---------------- */
   function renderTree(q = '') {
     if (q.trim()) {
-      const hits = searchCrimes(q);
+      const num = /^(?:điều\s*|đ\.?\s*)?(\d{1,3}[a-zđ]?)$/iu.exec(q.trim());
+      const byNo = num ? ALL_CRIMES.filter((c) => edHas(c.dieu) && D(c.dieu) === num[1].toLowerCase()) : [];
+      const hits = [...byNo, ...searchCrimes(q).filter((c) => edHas(c.dieu) && !byNo.includes(c))];
       tree.innerHTML = hits.length
-        ? `<div class="lg-hits">${hits.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''}" type="button" data-crime="${c.dieu}"><span class="lg-art">Đ.${c.dieu}</span><span>${escapeHtml(c.ten.replace(/^Tội /, ''))}</span></button>`).join('')}</div>`
-        : `<p class="lg-empty">Không tìm thấy tội danh phù hợp.</p>`;
+        ? `<div class="lg-hits">${hits.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''}" type="button" data-crime="${c.dieu}"><span class="lg-art">Đ.${D(c.dieu)}</span><span>${escapeHtml(T(c).replace(/^Tội /, ''))}</span></button>`).join('')}</div>`
+        : `<p class="lg-empty">Không tìm thấy tội danh phù hợp trong ${escapeHtml(editionInfo().ngan)}.</p>`;
       return;
     }
-    tree.innerHTML = DOMAINS.map((d) => {
+    const ed = editionInfo();
+    const hidden = ALL_CRIMES.filter((c) => !edHas(c.dieu)).length;
+    tree.innerHTML = `<p class="lg-ed-note">${escapeHtml(ed.ngan)}${ed.id !== BASE ? ` — số điều, tên tội, nguyên văn theo bộ luật này${hidden ? `; ẩn ${hidden} tội không có trong bộ luật` : ''}` : ''}.</p>` + DOMAINS.map((d) => {
+      const dCrimes = d.crimes.filter((c) => edHas(c.dieu));
       const dOpen = openTree.has(d.id);
       return `<div class="lg-node lg-domain ${dOpen ? 'open' : ''}">
-        <button class="lg-toggle" type="button" data-toggle="${d.id}" aria-expanded="${dOpen}">${icon('chevron-down', 'ic-sm lg-chev')}${icon(d.icon, 'ic-sm')}<span>${d.ten}</span><small>${d.crimes.length}</small></button>
+        <button class="lg-toggle" type="button" data-toggle="${d.id}" aria-expanded="${dOpen}">${icon('chevron-down', 'ic-sm lg-chev')}${icon(d.icon, 'ic-sm')}<span>${d.ten}</span><small>${dCrimes.length}</small></button>
         ${
           dOpen
             ? `<div class="lg-children">${d.groups
                 .map((g) => {
                   const key = `${d.id}/${g.id}`;
-                  const crimes = d.crimes.filter((c) => c.nhom === g.id);
+                  const crimes = dCrimes.filter((c) => c.nhom === g.id);
                   const gOpen = openTree.has(key) || crimes.some((c) => c.dieu === sel.dieu);
                   return `<div class="lg-node lg-group ${gOpen ? 'open' : ''}">
                     <button class="lg-toggle" type="button" data-toggle="${key}" aria-expanded="${gOpen}" title="${escapeHtml(g.moTa)}">${icon('chevron-down', 'ic-sm lg-chev')}<span>${escapeHtml(g.ten)}</span><small>${crimes.length}</small></button>
-                    ${gOpen ? `<div class="lg-children">${crimes.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''} ${c.kiemTra ? 'unverified' : ''}" type="button" data-crime="${c.dieu}" ${c.dieu === sel.dieu ? 'aria-current="true"' : ''} ${c.kiemTra ? 'title="Tên/số điều cần đối chiếu nguyên văn"' : ''}><span class="lg-art">Đ.${c.dieu}</span><span>${escapeHtml(c.ten.replace(/^Tội /, ''))}</span></button>`).join('')}</div>` : ''}
+                    ${gOpen ? `<div class="lg-children">${crimes.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''} ${c.kiemTra ? 'unverified' : ''}" type="button" data-crime="${c.dieu}" ${c.dieu === sel.dieu ? 'aria-current="true"' : ''} ${c.kiemTra ? 'title="Tên/số điều cần đối chiếu nguyên văn"' : ''}><span class="lg-art">Đ.${D(c.dieu)}</span><span>${escapeHtml(T(c).replace(/^Tội /, ''))}</span></button>`).join('')}</div>` : ''}
                   </div>`;
                 })
                 .join('')}</div>`
@@ -131,7 +143,7 @@ export function render(ctx, params = []) {
     history.replaceState(null, '', `#legal/${dieu}`);
     renderTree($('[data-q]', root).value);
     renderMain();
-    panes.label('main', `Điều ${dieu}`);
+    panes.label('main', `Điều ${D(dieu)}`);
     panes.go('main');
     main.scrollTop = 0;
   }
@@ -309,7 +321,7 @@ export function render(ctx, params = []) {
         history.replaceState(null, '', `#legal/${dieu}`);
         renderTree($('[data-q]', root).value);
         renderMain();
-        panes.label('main', `Điều ${dieu}`);
+        panes.label('main', `Điều ${D(dieu)}`);
         // Bước ④: đưa thẳng tới sơ đồ cây và câu hỏi.
         requestAnimationFrame(() => $('[data-result]', main)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
       },
@@ -331,9 +343,9 @@ export function render(ctx, params = []) {
       ${list
         .map(
           ({ l, c }) => `<div class="lg-related-item" data-lq="${c.dieu}">
-            <div class="lg-related-head"><strong>Điều ${c.dieu}</strong><span>${escapeHtml(c.ten)}</span>
-              <button type="button" class="btn btn-ghost btn-sm" data-lq-open="${c.dieu}" title="Mở Điều ${c.dieu} trên cây hỏi đáp">${icon('book', 'ic-sm')}Mở</button>
-              <button type="button" class="btn btn-ghost btn-sm btn-icon" data-lq-del="${c.dieu}" aria-label="Bỏ Điều ${c.dieu} khỏi kế hoạch">${icon('x', 'ic-sm')}</button></div>
+            <div class="lg-related-head"><strong>Điều ${D(c.dieu)}</strong><span>${escapeHtml(T(c))}</span>
+              <button type="button" class="btn btn-ghost btn-sm" data-lq-open="${c.dieu}" title="Mở Điều ${D(c.dieu)} trên cây hỏi đáp">${icon('book', 'ic-sm')}Mở</button>
+              <button type="button" class="btn btn-ghost btn-sm btn-icon" data-lq-del="${c.dieu}" aria-label="Bỏ Điều ${D(c.dieu)} khỏi kế hoạch">${icon('x', 'ic-sm')}</button></div>
             <div class="lg-acts lg-acts-sm">${c.hanhVi
               .map((h) => `<label class="lg-act ${l.hanhViIds.includes(h.id) ? 'on' : ''} ${h.custom ? 'custom' : ''}"><input type="checkbox" data-hv2="${c.dieu}|${h.id}" ${l.hanhViIds.includes(h.id) ? 'checked' : ''}/><span>${escapeHtml(h.ten)}</span><small>${h.custom ? '<em class="badge">Tự thêm</em> ' : ''}${h.cauHoi.length} câu hỏi đặc thù</small></label>`)
               .join('')}</div>
@@ -341,6 +353,23 @@ export function render(ctx, params = []) {
         )
         .join('')}
     </div>`;
+  }
+
+  /** Ghi chú bộ luật đang chọn: kho tri thức biên soạn theo BLHS 2015, nguyên văn theo bộ luật chọn. */
+  function edNoteHtml(crime) {
+    const r = edArt(crime.dieu);
+    const ed = editionInfo();
+    if (!r) return '';
+    if (r.missing) return `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(edLabel(crime.dieu))}. Đổi ô <strong>Bộ luật</strong> trên thanh trên để xem theo bộ luật khác.</span></p>`;
+    if (crime.edOnly || ed.id === BASE || ed.id === 'blhs-2015-2017') return r.kiemTra ? `<p class="note warn">${icon('info', 'ic-sm')}<span>Số điều đối chiếu tự động — kiểm tra nguyên văn.</span></p>` : '';
+    return `<p class="note">${icon('info', 'ic-sm')}<span>Đang xem theo <strong>${escapeHtml(ed.ngan)}</strong> (${escapeHtml(ed.why.toLowerCase())}): Điều ${escapeHtml(r.so)} tương ứng Điều ${escapeHtml(crime.dieu)} BLHS 2015. Hành vi, cấu thành và bộ câu hỏi biên soạn theo BLHS 2015 — đối chiếu nguyên văn Điều ${escapeHtml(r.so)} bên dưới.${r.kiemTra ? ' Số điều đối chiếu tự động, cần kiểm tra.' : ''}${r.gop ? ' Bộ luật này quy định nhiều tội trong cùng một điều.' : ''}</span></p>`;
+  }
+  function nguyenVanHtml(crime) {
+    const r = edArt(crime.dieu);
+    const lines = r && !r.missing ? r.vb : crime.nguyenVan ? crime.nguyenVan.split('\n') : null;
+    if (!lines?.length) return '';
+    const so = r && !r.missing ? r.so : crime.dieu;
+    return `<details class="lg-signs lg-nguyen-van" ${r && !r.missing && editionInfo().id !== BASE ? 'open' : ''}><summary>Nguyên văn Điều ${escapeHtml(so)}${r && !r.missing ? ` ${escapeHtml(r.ngan)}` : ''}</summary><div>${lines.map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div><p class="hint"><a href="#bo-luat/${r && !r.missing ? r.id : BASE}/${encodeURIComponent(so)}">Mở trong BLHS các thời kỳ</a></p></details>`;
   }
 
   function renderMain() {
@@ -352,12 +381,13 @@ export function render(ctx, params = []) {
 
     main.innerHTML = `
       ${wizardBarHtml()}
-      <nav class="lg-crumbs" aria-label="Đường dẫn">${escapeHtml(domain.ten)} ${icon('chevron-down', 'ic-sm rot')} ${escapeHtml(group.ten)} ${icon('chevron-down', 'ic-sm rot')} <strong>Điều ${crime.dieu}</strong></nav>
+      <nav class="lg-crumbs" aria-label="Đường dẫn">${escapeHtml(domain.ten)} ${icon('chevron-down', 'ic-sm rot')} ${escapeHtml(group.ten)} ${icon('chevron-down', 'ic-sm rot')} <strong>Điều ${D(crime.dieu)}</strong></nav>
       <header class="lg-crime">
-        <div class="lg-crime-art" role="button" tabindex="0" data-bl-dieu="${crime.dieu}" title="Đọc bình luận khoa học Điều ${crime.dieu}">Điều<strong>${crime.dieu}</strong></div>
+        <div class="lg-crime-art" role="button" tabindex="0" data-bl-dieu="${D(crime.dieu)}" title="Đọc bình luận khoa học Điều ${D(crime.dieu)}">Điều<strong>${D(crime.dieu)}</strong></div>
         <div class="lg-crime-body">
-          <h1>${escapeHtml(crime.ten)}</h1>
-          <p class="lg-crime-ch">${escapeHtml(crime.chuong)}${crime.phapNhan ? ' · <span class="badge">Pháp nhân thương mại chịu TNHS</span>' : ''}${crime.generic ? ' · <span class="badge" title="Cấu thành và câu hỏi sinh theo mẫu của chương">Theo mẫu chương</span>' : ' · <span class="badge badge-success">Dữ liệu chuyên sâu</span>'}${crime.kiemTra ? ' · <span class="badge badge-warning">Cần đối chiếu tên điều</span>' : ''}${crime.nguyenVan ? ' · <span class="badge badge-success">Có nguyên văn</span>' : ''} · <button type="button" class="badge badge-accent bl-badge" data-bl-dieu="${crime.dieu}">${icon('book', 'ic-sm')}Bình luận Điều ${crime.dieu}</button></p>
+          <h1>${escapeHtml(T(crime))}</h1>
+          ${edNoteHtml(crime)}
+          <p class="lg-crime-ch">${escapeHtml(crime.chuong)}${crime.phapNhan ? ' · <span class="badge">Pháp nhân thương mại chịu TNHS</span>' : ''}${crime.generic ? ' · <span class="badge" title="Cấu thành và câu hỏi sinh theo mẫu của chương">Theo mẫu chương</span>' : ' · <span class="badge badge-success">Dữ liệu chuyên sâu</span>'}${crime.kiemTra ? ' · <span class="badge badge-warning">Cần đối chiếu tên điều</span>' : ''}${crime.nguyenVan ? ' · <span class="badge badge-success">Có nguyên văn</span>' : ''} · <button type="button" class="badge badge-accent bl-badge" data-bl-dieu="${D(crime.dieu)}">${icon('book', 'ic-sm')}Bình luận Điều ${D(crime.dieu)}</button></p>
           ${crime.tenChinhThuc && crime.tenChinhThuc.toLowerCase() !== crime.ten.toLowerCase() ? `<p class="note warn">${icon('info', 'ic-sm')}<span>Tên điều theo văn bản đã nạp: <strong>${escapeHtml(crime.tenChinhThuc)}</strong></span></p>` : ''}
           <dl class="lg-elements">
             <div><dt>Khách thể</dt><dd>${escapeHtml(crime.khachThe)}</dd></div>
@@ -366,7 +396,7 @@ export function render(ctx, params = []) {
           </dl>
           <details class="lg-signs" open><summary>Dấu hiệu định tội cần chứng minh (${crime.dauHieu.length})</summary><ul>${crime.dauHieu.map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul></details>
           ${crime.ghiChu ? `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(crime.ghiChu)}</span></p>` : ''}
-          ${crime.nguyenVan ? `<details class="lg-signs lg-nguyen-van"><summary>Nguyên văn Điều ${crime.dieu}</summary><div>${crime.nguyenVan.split('\n').map((l) => `<p>${escapeHtml(l)}</p>`).join('')}</div></details>` : ''}
+          ${nguyenVanHtml(crime)}
         </div>
       </header>
 
@@ -587,7 +617,7 @@ export function render(ctx, params = []) {
         messages: [
           {
             role: 'user',
-            content: `Tội danh: Điều ${plan.crime.dieu} BLHS — ${plan.crime.ten}\nHành vi: ${plan.hanhVi.map((h) => h.ten).join('; ')}\nĐối tượng lấy lời khai: ${plan.role.ten}\nVấn đề cần làm rõ: ${is.tieuDe} (${is.canCu})\nCác câu hỏi đã có:\n${is.cauHoi.map((c) => `- ${c.text}`).join('\n')}\n\n${qText ? `Đề xuất 4–6 câu hỏi truy tiếp, đào sâu câu hỏi: "${qText}"` : 'Đề xuất 5–8 câu hỏi bổ sung, sắc bén, chưa có trong danh sách trên'} — đúng tư cách tố tụng của người khai, không mớm cung. Chỉ trả về JSON: {"cauHoi":["câu hỏi", "..."]}`,
+            content: `Tội danh: ${edLabel(plan.crime.dieu)} — ${T(plan.crime)}\nHành vi: ${plan.hanhVi.map((h) => h.ten).join('; ')}\nĐối tượng lấy lời khai: ${plan.role.ten}\nVấn đề cần làm rõ: ${is.tieuDe} (${is.canCu})\nCác câu hỏi đã có:\n${is.cauHoi.map((c) => `- ${c.text}`).join('\n')}\n\n${qText ? `Đề xuất 4–6 câu hỏi truy tiếp, đào sâu câu hỏi: "${qText}"` : 'Đề xuất 5–8 câu hỏi bổ sung, sắc bén, chưa có trong danh sách trên'} — đúng tư cách tố tụng của người khai, không mớm cung. Chỉ trả về JSON: {"cauHoi":["câu hỏi", "..."]}`,
           },
         ],
       });
@@ -623,7 +653,7 @@ export function render(ctx, params = []) {
       <section><h3>${icon('folder', 'ic-sm')}Tài liệu cần thu thập</h3>${plan.taiLieu.length ? `<ul>${plan.taiLieu.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : '<p class="muted">Không có gợi ý riêng.</p>'}</section>
       <section><h3>${icon('zap', 'ic-sm')}Trưng cầu giám định, định giá</h3>${plan.giamDinh.length ? `<ul>${plan.giamDinh.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : '<p class="muted">Không có gợi ý riêng.</p>'}</section>
       <section><h3>${icon('shield', 'ic-sm')}Quyền, nghĩa vụ của ${escapeHtml(plan.role.ten.toLowerCase())}</h3><p>${escapeHtml(plan.role.quyenTomTat)}</p><p><strong>Nghĩa vụ:</strong> ${escapeHtml(plan.role.nghiaVu)}</p>${plan.role.canhBao ? `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(plan.role.canhBao)}</span></p>` : ''}<p class="muted">Căn cứ: ${escapeHtml(plan.role.quyen)}</p></section>
-      <section><h3>${icon('book', 'ic-sm')}Tình tiết định khung của Điều ${crime.dieu}</h3><ul>${crime.dinhKhung.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></section>
+      <section><h3>${icon('book', 'ic-sm')}Tình tiết định khung của Điều ${D(crime.dieu)}</h3><ul>${crime.dinhKhung.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></section>
     </div>`;
   }
 
@@ -999,7 +1029,7 @@ export function render(ctx, params = []) {
         model,
         system: INVESTIGATOR_SYSTEM,
         cache: true,
-        messages: [{ role: 'user', content: `Tội danh: Điều ${plan.crime.dieu} BLHS — ${plan.crime.ten}\nHành vi: ${plan.hanhVi.map((h) => h.ten).join('; ')}\nĐối tượng lấy lời khai: ${plan.role.ten}\nCác vấn đề hiện có:\n${issues}\n\nĐề xuất bổ sung 6–10 câu hỏi chuyên sâu, sắc bén (đặc biệt về thủ đoạn che giấu, dòng tiền, chứng cứ điện tử, kiến thức chuyên ngành) chưa có trong bộ câu hỏi. Chỉ trả về JSON: {"cauHoi":[{"issueKey":"key vấn đề phù hợp nhất","text":"câu hỏi"}]}` }],
+        messages: [{ role: 'user', content: `Tội danh: ${edLabel(plan.crime.dieu)} — ${T(plan.crime)}\nHành vi: ${plan.hanhVi.map((h) => h.ten).join('; ')}\nĐối tượng lấy lời khai: ${plan.role.ten}\nCác vấn đề hiện có:\n${issues}\n\nĐề xuất bổ sung 6–10 câu hỏi chuyên sâu, sắc bén (đặc biệt về thủ đoạn che giấu, dòng tiền, chứng cứ điện tử, kiến thức chuyên ngành) chưa có trong bộ câu hỏi. Chỉ trả về JSON: {"cauHoi":[{"issueKey":"key vấn đề phù hợp nhất","text":"câu hỏi"}]}` }],
       });
       const j = extractJson(out);
       const list = (j?.cauHoi || []).filter((x) => x.text);
@@ -1024,7 +1054,7 @@ export function render(ctx, params = []) {
     ctx.modal(
       `<button class="btn btn-ghost btn-sm btn-icon modal-close" type="button" aria-label="Đóng" data-close>${icon('x')}</button>
       <h2 class="modal-title">${act ? 'Sửa hành vi' : 'Thêm hành vi vi phạm'}</h2>
-      <p class="hint" style="margin-bottom:14px">Điều ${crime.dieu} — ${escapeHtml(crime.ten)}. Hành vi tự thêm được lưu trên máy, theo tài khoản của bạn.</p>
+      <p class="hint" style="margin-bottom:14px">Điều ${D(crime.dieu)} — ${escapeHtml(T(crime))}. Hành vi tự thêm được lưu trên máy, theo tài khoản của bạn.</p>
       <form class="auth-form" data-f>
         <div class="field"><label for="act-ten">Tên hành vi</label><input class="input" id="act-ten" name="ten" required value="${escapeHtml(act?.ten || '')}" placeholder="VD: Lập hồ sơ khống để rút tiền tạm ứng" /></div>
         <div class="field"><label for="act-q">Câu hỏi đặc thù (mỗi dòng một câu)</label><textarea class="textarea" rows="6" id="act-q" name="cauHoi">${escapeHtml((act?.cauHoi || []).join('\n'))}</textarea></div>
@@ -1054,7 +1084,7 @@ export function render(ctx, params = []) {
                   model,
                   system: INVESTIGATOR_SYSTEM,
                   cache: true,
-                  messages: [{ role: 'user', content: `Tội danh: Điều ${crime.dieu} BLHS — ${crime.ten}\nHành vi vi phạm cần làm rõ: ${ten}\nĐối tượng lấy lời khai: ${getRole(sel.roleId).ten}\nĐề xuất 6–10 câu hỏi đặc thù bám sát hành vi này và 3–5 tài liệu cần thu thập. Chỉ trả về JSON: {"cauHoi":["..."],"taiLieu":["..."]}` }],
+                  messages: [{ role: 'user', content: `Tội danh: ${edLabel(crime.dieu)} — ${T(crime)}\nHành vi vi phạm cần làm rõ: ${ten}\nĐối tượng lấy lời khai: ${getRole(sel.roleId).ten}\nĐề xuất 6–10 câu hỏi đặc thù bám sát hành vi này và 3–5 tài liệu cần thu thập. Chỉ trả về JSON: {"cauHoi":["..."],"taiLieu":["..."]}` }],
                 });
                 const j = extractJson(out) || {};
                 list = { cauHoi: (j.cauHoi || []).filter(Boolean), taiLieu: (j.taiLieu || []).filter(Boolean) };
@@ -1116,7 +1146,7 @@ export function render(ctx, params = []) {
     ctx.modal(
       `<h2 class="modal-title">${existing ? 'Cập nhật kế hoạch hỏi' : 'Lưu kế hoạch hỏi'}</h2>
        <form class="auth-form" data-f>
-         <div class="field"><label for="pl-title">Tên kế hoạch</label><input class="input" id="pl-title" name="title" value="${escapeHtml(existing?.title || `Điều ${plan.crime.dieu} — ${plan.role.ten.split('/')[0].trim()}`)}" /></div>
+         <div class="field"><label for="pl-title">Tên kế hoạch</label><input class="input" id="pl-title" name="title" value="${escapeHtml(existing?.title || `Điều ${D(plan.crime.dieu)} — ${plan.role.ten.split('/')[0].trim()}`)}" /></div>
          <div class="field"><label for="pl-case">Gắn vào hồ sơ vụ án</label><select class="select" id="pl-case" name="caseId">${caseOptions(existing?.caseId)}</select></div>
          <div class="modal-actions"><button class="btn" type="button" data-close>Hủy</button><button class="btn btn-primary" type="submit">${icon('save', 'ic-sm')}Lưu</button></div>
        </form>`,
@@ -1142,7 +1172,7 @@ export function render(ctx, params = []) {
     const cases = casesRepo.list();
     ctx.modal(
       `<h2 class="modal-title">Ghi lời khai theo kế hoạch</h2>
-       <p class="hint" style="margin-bottom:14px">${escapeHtml(plan.role.ten)} · Điều ${plan.crime.dieu} · ${plan.stats.questions} câu hỏi</p>
+       <p class="hint" style="margin-bottom:14px">${escapeHtml(plan.role.ten)} · Điều ${D(plan.crime.dieu)} · ${plan.stats.questions} câu hỏi</p>
        <form class="auth-form" data-f>
          <div class="field"><label for="st-case">Hồ sơ vụ án</label><select class="select" id="st-case" name="caseId">${caseOptions(cases[0]?.id || '')}</select></div>
          <div class="field"><label for="st-person">Người khai</label><select class="select" id="st-person" name="personId"></select></div>
@@ -1197,5 +1227,16 @@ export function render(ctx, params = []) {
   renderTree();
   if (params[0] === 'vu-viec') renderWizard();
   else renderMain();
-  return () => treeCtl?.destroy();
+  // Đổi bộ luật: vẽ lại cây và điều đang xem (không đổi khi đang ở Phân tích vụ việc).
+  const offEd = onEdition(() => {
+    renderTree($('[data-q]', root)?.value || '');
+    if (sel.dieu && findCrime(sel.dieu) && !$('.wz', root)) {
+      renderMain();
+      panes.label('main', `Điều ${D(sel.dieu)}`);
+    }
+  });
+  return () => {
+    offEd();
+    treeCtl?.destroy();
+  };
 }

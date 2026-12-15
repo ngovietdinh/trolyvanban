@@ -8,6 +8,12 @@ import { analyzeActs, analyzeOffline, mergeResults } from '../legal/analyze.js';
 import { store } from '../lib/store.js';
 import { aiModeHtml, bindMethod, readMethod, runMethod, METHOD_LABEL } from './legal-analyze.js';
 import { lawAt, versionAt, fmtIso, isoDate } from '../legal/law-versions.js';
+import { edNo, edArt, edHas, editionInfo, setContext } from '../legal/edition.js';
+const D = (d) => edNo(d);
+const T = (c) => {
+  const r = edArt(c.dieu);
+  return r && !r.missing ? r.ten : c.ten;
+};
 import { dropzoneHtml, bindDropzone, readAll, toRows, newRow, rowHtml, bindRows, commitRows, mountRowsRefine } from './acts-review.js';
 
 export const WIZARD_STEPS = ['Hành vi', 'Điều luật đề xuất', 'Hành vi theo điều', 'Câu hỏi & sơ đồ cây'];
@@ -41,6 +47,8 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
   let dz = null;
   let shownStep = 0;
   const persist = () => save(s);
+  // Ngày hành vi của vụ việc đang phân tích quyết định bộ luật khi ô Bộ luật để "Theo ngày hành vi".
+  if (s.ngayHanhVi) setContext({ date: s.ngayHanhVi, label: 'Phân tích vụ việc' });
 
   function render() {
     persist();
@@ -109,6 +117,7 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     dz = bindDropzone(body);
     $('[data-wz-date]', body).addEventListener('change', (e) => {
       s.ngayHanhVi = isoDate(e.target.value);
+      setContext(s.ngayHanhVi ? { date: s.ngayHanhVi, label: 'Phân tích vụ việc' } : null);
       $('[data-wz-date-say]', body).innerHTML = s.ngayHanhVi ? whenSay(s.ngayHanhVi) : 'Để trống: đề xuất theo BLHS 2015 hiện hành.';
       persist();
     });
@@ -188,6 +197,7 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     body.innerHTML = `
       ${s.result?.tomTat ? `<section class="la-sum"><h3>${icon('file', 'ic-sm')}Tóm tắt tài liệu${s.result.ai ? ' <span class="badge">AI</span>' : ''}</h3><p>${escapeHtml(s.result.tomTat)}</p></section>` : ''}
       <p class="la-method-used">${icon('check-circle', 'ic-sm')}Phân tích bằng: <strong>${METHOD_LABEL[s.result?.method] || METHOD_LABEL['doi-chieu']}</strong> <button type="button" class="btn btn-ghost btn-sm" data-redo>${icon('refresh', 'ic-sm')}Đổi cách phân tích</button></p>
+      <p class="hint">${icon('scales', 'ic-sm')} Đề xuất theo <strong>${escapeHtml(editionInfo().ngan)}</strong> — ${escapeHtml(editionInfo().why)}. Đổi ở ô <strong>Bộ luật</strong> trên thanh trên.</p>
       <h3 class="wz-h">${icon('book', 'ic-sm')}Điều luật đề xuất <small>tích các điều áp dụng · chọn một điều chính · có thể chọn nhiều điều</small></h3>
       <div class="wz-crimes">${
         list
@@ -195,13 +205,13 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
             const crime = findCrime(c.dieu);
             const on = s.chosen.includes(c.dieu);
             return `<article class="wz-crime ${on ? 'on' : ''} ${s.primary === c.dieu ? 'primary' : ''}" data-crime-card="${c.dieu}" style="--i:${i}">
-              <label class="wz-crime-pick"><input type="checkbox" data-pick="${c.dieu}" ${on ? 'checked' : ''} /><span class="wz-art">Điều<strong>${c.dieu}</strong></span></label>
+              <label class="wz-crime-pick"><input type="checkbox" data-pick="${c.dieu}" ${on ? 'checked' : ''} /><span class="wz-art">Điều<strong>${D(c.dieu)}</strong></span></label>
               <div class="wz-crime-body">
-                <h4>${escapeHtml(crime.ten)}</h4>
+                <h4>${escapeHtml(T(crime))}</h4>
                 <div class="wz-meter" title="Mức độ phù hợp"><span style="width:${Math.round(((c.score || 0) / max) * 100)}%"></span></div>
                 <ul class="wz-reasons">${(c.reasons || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('')}${nActs(c.dieu) && !(c.reasons || []).some((r) => /hành vi/.test(r)) ? `<li><strong>${nActs(c.dieu)}</strong> hành vi đề xuất</li>` : ''}</ul>
                 ${signsHtml(c, crime)}
-                ${s.ngayHanhVi ? `<div class="wz-law-time" data-wz-lt="${c.dieu}"><p class="hint">Đang đối chiếu bộ luật theo ngày ${fmtIso(s.ngayHanhVi)}…</p></div>` : ''}
+                ${s.ngayHanhVi && !String(c.dieu).includes(':') ? `<div class="wz-law-time" data-wz-lt="${c.dieu}"><p class="hint">Đang đối chiếu bộ luật theo ngày ${fmtIso(s.ngayHanhVi)}…</p></div>` : ''}
               </div>
               <label class="wz-primary" title="Điều chính của kế hoạch hỏi"><input type="radio" name="wz-primary" data-primary="${c.dieu}" ${s.primary === c.dieu ? 'checked' : ''} ${on ? '' : 'disabled'} />Điều chính</label>
             </article>`;
@@ -238,8 +248,8 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
     const q = $('[data-crime-q]', body);
     q.addEventListener('input', () => {
       const v = q.value.trim();
-      const hits = v ? searchCrimes(v).slice(0, 8) : [];
-      $('[data-hits]', body).innerHTML = hits.map((c) => `<button type="button" class="wz-hit" data-add-crime="${c.dieu}"><b>Điều ${c.dieu}</b>${escapeHtml(c.ten.replace(/^Tội /, ''))}</button>`).join('');
+      const hits = v ? searchCrimes(v).filter((c) => edHas(c.dieu)).slice(0, 8) : [];
+      $('[data-hits]', body).innerHTML = hits.map((c) => `<button type="button" class="wz-hit" data-add-crime="${c.dieu}"><b>Điều ${D(c.dieu)}</b>${escapeHtml(T(c).replace(/^Tội /, ''))}</button>`).join('');
     });
     $('[data-hits]', body).addEventListener('click', (e) => {
       const b = e.target.closest('[data-add-crime]');
@@ -293,14 +303,14 @@ export function mountWizard(ctx, host, { step, onPlan, onExit } = {}) {
           const used = new Set(rows.map((r) => r.hanhViId).filter(Boolean));
           const more = crime.hanhVi.filter((h) => !used.has(h.id));
           return `<section class="la-group wz-group" data-group="${d}">
-            <h4>Điều ${d} — ${escapeHtml(crime.ten)} ${d === s.primary ? '<em class="badge badge-accent">Điều chính</em>' : '<em class="badge">Liên quan</em>'}</h4>
+            <h4>Điều ${D(d)} — ${escapeHtml(T(crime))} ${d === s.primary ? '<em class="badge badge-accent">Điều chính</em>' : '<em class="badge">Liên quan</em>'}</h4>
             ${rows.map((r) => rowHtml(r, ds)).join('') || '<p class="hint">Chưa có hành vi — chọn hành vi có sẵn hoặc thêm hành vi tự nhập.</p>'}
-            ${more.length ? `<div class="wz-more"><small>Hành vi có sẵn của Điều ${d}:</small>${more.map((h) => `<button type="button" class="chip" data-add-known="${d}|${h.id}">${icon('plus', 'ic-sm')}${escapeHtml(h.ten)}</button>`).join('')}</div>` : ''}
-            <button class="btn btn-ghost btn-sm" type="button" data-add-row="${d}">${icon('plus', 'ic-sm')}Thêm hành vi tự nhập vào Điều ${d}</button>
+            ${more.length ? `<div class="wz-more"><small>Hành vi có sẵn của Điều ${D(d)}:</small>${more.map((h) => `<button type="button" class="chip" data-add-known="${d}|${h.id}">${icon('plus', 'ic-sm')}${escapeHtml(h.ten)}</button>`).join('')}</div>` : ''}
+            <button class="btn btn-ghost btn-sm" type="button" data-add-row="${d}">${icon('plus', 'ic-sm')}Thêm hành vi tự nhập vào Điều ${D(d)}</button>
           </section>`;
         })
         .join('')}
-      ${outside.length ? `<details class="wz-outside"><summary>${outside.length} hành vi thuộc điều chưa chọn (không đưa vào kế hoạch)</summary>${outside.map((r) => `<p>Điều ${escapeHtml(r.dieu)} — ${escapeHtml(r.ten)}</p>`).join('')}<p class="hint">Quay lại bước 2 để chọn thêm điều luật.</p></details>` : ''}
+      ${outside.length ? `<details class="wz-outside"><summary>${outside.length} hành vi thuộc điều chưa chọn (không đưa vào kế hoạch)</summary>${outside.map((r) => `<p>Điều ${escapeHtml(D(r.dieu))} — ${escapeHtml(r.ten)}</p>`).join('')}<p class="hint">Quay lại bước 2 để chọn thêm điều luật.</p></details>` : ''}
       <section class="la-refine" data-la-refine></section>`;
     bindRows(body, s.rows, { rerender: render, onCount: count3 });
     if (s.result && (s.docText || s.manual)) {

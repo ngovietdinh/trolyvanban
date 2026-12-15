@@ -160,6 +160,7 @@
   color: var(--accent);
   font-size: 13px;
 }
+.lg-ed-note { margin: 0 4px 8px; font-size: 12px; line-height: 1.45; color: var(--text-3); }
 .lg-empty {
   padding: 16px;
   color: var(--text-3);
@@ -5468,6 +5469,11 @@ body.dg-lock { overflow: hidden; }
 .bluat-map .cf-table td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bluat-map .tt-table-wrap { overflow-x: auto; }
 .bluat-map .badge, .bluat-ver .badge { white-space: nowrap; }
+.bl-eds { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -6px 0 14px; font-size: 14px; }
+.bl-eds a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--accent); }
+.bl-eds a[aria-current='page'] { color: var(--text); font-weight: 600; text-decoration: none; }
+.bl-eds a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) { .bl-eds { gap: 0 14px; } .bl-eds a { min-height: 44px; } .bl-eds-w { display: none; } }
 .bluat-guides { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: -4px 0 14px; font-size: 14px; }
 .bluat-guides a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); }
 .bluat-guides a[aria-current='page'] { color: var(--text); font-weight: 600; text-decoration: none; }

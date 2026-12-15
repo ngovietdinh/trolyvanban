@@ -1,6 +1,7 @@
 // Khối dùng chung: nhập tài liệu (tải tệp / dán chữ) và duyệt danh sách hành vi đề xuất (chọn, sửa tên, đổi điều
 // luật, xem câu hỏi sẽ sinh), rồi lưu thành lựa chọn kế hoạch hỏi. Dùng ở hộp thoại “Thêm hành vi từ tài liệu”
 // và luồng “Phân tích vụ việc” 4 bước.
+import { edNo, edKeyOf } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml } from '../ui.js';
 import { findCrime, crimeWithCustomActs } from '../legal/engine.js';
 import { customActs } from '../legal/repo.js';
@@ -110,23 +111,23 @@ export function rowHtml(r, ds) {
         ${
           r.askOther
             ? `<span class="la-other"><input class="input" data-r-other inputmode="numeric" placeholder="Số điều" aria-label="Số điều BLHS" /><button class="btn btn-sm" type="button" data-r-other-ok>Chọn</button></span>`
-            : `<select class="select la-dieu" data-r-dieu aria-label="Điều luật">${ds.map((d) => `<option value="${d}" ${d === r.dieu ? 'selected' : ''}>Điều ${d}</option>`).join('')}<option value="__other">Điều khác…</option></select>`
+            : `<select class="select la-dieu" data-r-dieu aria-label="Điều luật">${ds.map((d) => `<option value="${d}" ${d === r.dieu ? 'selected' : ''}>Điều ${edNo(d)}</option>`).join('')}<option value="__other">Điều khác…</option></select>`
         }
       </div>
       <div class="la-meta">
         ${known ? `<span class="badge badge-success" title="Dùng bộ câu hỏi có sẵn của hành vi này">Có trong hệ thống</span>` : `<span class="badge badge-accent" title="Sẽ được lưu thành hành vi tự thêm của Điều ${r.dieu}">Hành vi mới</span>`}
         ${r.daCo ? '<span class="badge">Đã có trong kế hoạch</span>' : ''}
         ${r.luatYeu ? `<span class="badge badge-warning" title="AI gán điều này nhưng máy chưa tìm thấy đủ căn cứ trong tài liệu — kiểm tra kỹ hoặc chọn điều khác">Chưa đủ căn cứ điều luật: ${escapeHtml(r.luatYeu)}</span>` : ''}
-        ${r.ngoaiDanhMuc ? `<span class="badge badge-warning">Điều ${escapeHtml(r.dieu)} chưa có trong hệ thống — chọn điều khác</span>` : ''}
+        ${r.ngoaiDanhMuc ? `<span class="badge badge-warning">Điều ${escapeHtml(edNo(r.dieu))} chưa có trong hệ thống — chọn điều khác</span>` : ''}
         ${r.nguon === 'ai' ? `<span class="badge" title="${known ? 'AI xác định, đã khớp hành vi trong Bộ luật của phần mềm' : 'AI đề xuất — chưa có trong Bộ luật của phần mềm, kiểm tra kỹ'}">${known ? 'AI · khớp Bộ luật' : 'AI đề xuất'}</span>` : r.nguon === 'tu-nhap' ? '' : '<span class="badge" title="Xác định bằng đối chiếu với Bộ luật trong phần mềm">Đối chiếu Bộ luật</span>'}
         <small>${c ? escapeHtml(c.ten) : ''}</small>
       </div>
       ${r.trich ? `<blockquote class="la-quote">${icon('quote', 'ic-sm')}${escapeHtml(r.trich)}</blockquote>` : ''}
       ${r.lyDo ? `<p class="la-why">${escapeHtml(r.lyDo)}</p>` : ''}
-      ${r.canCu || r.can ? `<details class="la-law-why"><summary>${icon('info', 'ic-sm')}Căn cứ chọn Điều ${escapeHtml(r.dieu)}${r.canCu ? `: ${escapeHtml(r.canCu)}` : ''}</summary>${lawElementsHtml(r.can)}${r.can?.vs ? `<p class="lr-vs"><b>Phân biệt:</b> ${escapeHtml(r.can.vs)}</p>` : ''}</details>` : ''}
+      ${r.canCu || r.can ? `<details class="la-law-why"><summary>${icon('info', 'ic-sm')}Căn cứ chọn Điều ${escapeHtml(edNo(r.dieu))}${r.canCu ? `: ${escapeHtml(r.canCu)}` : ''}</summary>${lawElementsHtml(r.can)}${r.can?.vs ? `<p class="lr-vs"><b>Phân biệt:</b> ${escapeHtml(r.can.vs)}</p>` : ''}</details>` : ''}
       ${
         known
-          ? `<small class="hint">${known.cauHoi.length} câu hỏi đặc thù có sẵn + câu hỏi theo cấu thành Điều ${r.dieu}.</small>`
+          ? `<small class="hint">${known.cauHoi.length} câu hỏi đặc thù có sẵn + câu hỏi theo cấu thành Điều ${edNo(r.dieu)}.</small>`
           : `<details class="la-qs"><summary>Câu hỏi sẽ sinh (${r.q.length}) — sửa được</summary><textarea class="textarea" rows="${Math.min(10, r.q.length + 1)}" data-r-q>${escapeHtml(r.q.join('\n'))}</textarea></details>`
       }
     </div>
@@ -166,8 +167,8 @@ export function bindRows(box, rows, { rerender, onCount }) {
     });
     const pickOther = () => {
       const v = $('[data-r-other]', el).value.trim();
-      const c = v && findCrime(v);
-      if (!c) return toast(v ? `Hệ thống chưa có Điều ${v} của Bộ luật Hình sự` : 'Nhập số điều, vd: 174', { type: 'error' });
+      const c = v && findCrime(edKeyOf(v) || v);
+      if (!c) return toast(v ? `Hệ thống chưa có Điều ${v} của bộ luật đang chọn` : 'Nhập số điều, vd: 174', { type: 'error' });
       setDieu(c.dieu);
     };
     $('[data-r-other-ok]', el)?.addEventListener('click', pickOther);

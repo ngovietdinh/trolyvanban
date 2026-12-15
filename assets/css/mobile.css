@@ -170,6 +170,36 @@
   .topbar .theme-toggle {
     display: none;
   }
+  .ed-pick-k {
+    display: none;
+  }
+  .ed-pick-in {
+    height: 44px;
+    padding: 0 2px 0 6px;
+  }
+  /* Màn hình có điều luật: ô Bộ luật thay chỗ tên màn hình (thanh dưới đã cho biết đang ở mục nào). */
+  /* Chỗ cho ô Bộ luật: nút Xem/Sửa chỉ còn biểu tượng (tên đầy đủ ở aria-label, title). */
+  body.has-ed-pick .mode-toggle span {
+    display: none;
+  }
+  body.has-ed-pick .mode-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  body.has-ed-pick .crumbs,
+  body.has-ed-pick .search-trigger {
+    display: none;
+  }
+  .ed-pick {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .ed-pick-sel {
+    max-width: 100%;
+    min-height: 42px;
+    font-size: 13px;
+  }
   .crumbs {
     flex: 1;
     min-width: 0;

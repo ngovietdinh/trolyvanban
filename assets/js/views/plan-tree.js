@@ -1,6 +1,7 @@
 // Sơ đồ cây kế hoạch hỏi: Vụ việc → Điều luật (chính, liên quan) → Hành vi / vấn đề theo cấu thành → Câu hỏi,
 // kèm nhánh vấn đề chung (Điều 85 BLTTHS) và tài liệu, giám định. Mở / thu gọn từng nhánh, hiệu ứng hiện dần,
 // làm nổi đường đi khi rê chuột, tìm trong sơ đồ, phóng to / thu nhỏ, toàn màn hình.
+import { edNo, edLabel } from '../legal/edition.js';
 import { $, $$, icon, escapeHtml } from '../ui.js';
 import { Q_STATUS, Q_STATUS_ORDER } from '../legal/tracking.js';
 
@@ -33,7 +34,7 @@ export function planToTree(plan, track = null) {
     return {
       id: `crime-${crime.dieu}`,
       kind: primary ? 'crime' : 'crime-rel',
-      label: `Điều ${crime.dieu}`,
+      label: `Điều ${edNo(crime.dieu)}`,
       sub: crime.ten.replace(/^Tội /, ''),
       badge: primary ? 'Điều chính' : 'Liên quan',
       count: its.reduce((s, i) => s + i.cauHoi.length, 0),
@@ -86,7 +87,7 @@ export function mountPlanTree(host, plan, { onJump, initialOpen, track } = {}) {
     onJump,
     initialOpen,
     title: `Kế hoạch hỏi — ${plan.role.ten.split('/')[0].trim()}`,
-    subtitle: [plan.crime, ...(plan.lienQuan || []).map((r) => r.crime)].map((c) => `Điều ${c.dieu} — ${c.ten.replace(/^Tội /, '')}`).join(' · '),
+    subtitle: [plan.crime, ...(plan.lienQuan || []).map((r) => r.crime)].map((c) => `Điều ${edNo(c.dieu)} — ${c.ten.replace(/^Tội /, '')}`).join(' · '),
     legendHtml: `<span class="lg-k pt-k-crime">Điều chính</span><span class="lg-k pt-k-rel">Điều liên quan</span><span class="lg-k pt-k-act">Hành vi</span><span class="lg-k pt-k-issue">Vấn đề</span><span class="lg-k pt-k-q">Câu hỏi <i class="pt-dot hi"></i> quan trọng</span>
       ${track ? `<span class="pt-legend-st">${Q_STATUS_ORDER.map((k) => `<span><i class="tk-dot tk-st-${k}"></i>${Q_STATUS[k].short}</span>`).join('')}</span>` : ''}
       <small>Bấm vào nút để mở / thu gọn · bấm câu hỏi để đến bộ câu hỏi</small>`,

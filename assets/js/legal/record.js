@@ -1,4 +1,5 @@
 // Biên bản ghi lời khai / hỏi cung và kế hoạch lấy lời khai → doc model (dùng chung cho xem trước A4 và xuất Word).
+import { edCite } from './edition.js';
 import { getRole, canCuText } from './roles.js';
 import { findCrime } from './engine.js';
 import { toDate } from '../lib/vn-date.js';
@@ -209,7 +210,7 @@ export function qaToText(rec) {
 /** Kế hoạch lấy lời khai → doc model để in/xuất Word. */
 export function buildPlanDocument(plan, { coQuan = '', coQuanCapTren = '', tenVu = '', dieuTraVien = '' } = {}) {
   const body = [];
-  body.push(para([run('Tội danh: ', { bold: true }), run(`Điều ${plan.crime.dieu} Bộ luật Hình sự — ${plan.crime.ten}${(plan.lienQuan || []).map((r) => `; Điều ${r.crime.dieu} — ${r.crime.ten}`).join('')}.`)]));
+  body.push(para([run('Tội danh: ', { bold: true }), run(`${edCite(plan.crime.dieu, plan.crime.ten)}${(plan.lienQuan || []).map((r) => `; ${edCite(r.crime.dieu, r.crime.ten)}`).join('')}.`)]));
   if (tenVu) body.push(para([run('Vụ án/vụ việc: ', { bold: true }), run(tenVu)]));
   body.push(para([run('Đối tượng lấy lời khai: ', { bold: true }), run(plan.role.ten + '.')]));
   body.push(para([run('Hành vi cần làm rõ: ', { bold: true }), run(plan.hanhVi.map((h) => h.ten).join('; ') + '.')]));

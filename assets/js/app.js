@@ -1,4 +1,6 @@
 // Ứng dụng chính: khung giao diện, điều hướng theo hash, tài khoản, bảng lệnh.
+import { blHas } from './legal/bl-resolve.js';
+import { mountEditionPick, routeEditionPick } from './views/edition-pick.js';
 import { $, $$, icon, toast, bindThemeToggles, escapeHtml, need, needAttr } from './ui.js';
 import { store, docsRepo, getEnv, sessionStore } from './lib/store.js';
 import { isPhone, viewMode, PHONE_QUERY } from './lib/phone.js';
@@ -242,6 +244,7 @@ function applyViewMode() {
     b.hidden = !isPhone();
     b.setAttribute('aria-pressed', String(!on));
     b.title = on ? 'Đang ở chế độ xem — bấm để bật chỉnh sửa' : 'Đang chỉnh sửa — bấm để về chế độ xem';
+    b.setAttribute('aria-label', b.title);
     b.innerHTML = `${icon(on ? 'eye' : 'wand', 'ic-sm')}<span>${on ? 'Xem' : 'Sửa'}</span>`;
   }
 }
@@ -298,6 +301,7 @@ function route() {
   });
   closeSidebar();
   refreshChrome();
+  routeEditionPick($('[data-edition-pick]'), denied || agencyNext != null ? '' : name);
   if (denied) {
     view.innerHTML = `<div class="page"><div class="empty"><div class="empty-icon">${icon('lock', 'ic-lg')}</div><h3>Bạn chưa được cấp quyền truy cập</h3><p>Chức năng “${escapeHtml(r.title)}” cần được quản trị viên cấp quyền cho tài khoản của bạn.</p><a class="btn btn-primary" href="#dashboard">${icon('home')}Về Tổng quan</a></div></div>`;
     return;
@@ -805,6 +809,7 @@ async function enterApp() {
   if (gateEl) gateEl.hidden = true;
   shell.hidden = false;
   touchActivity();
+  mountEditionPick($('[data-edition-pick]'));
   refreshChrome();
   if (/^#(login|register)$/.test(location.hash)) history.replaceState(null, '', '#dashboard');
   route();
@@ -997,10 +1002,10 @@ document.addEventListener('keydown', (e) => {
 
 // Sách Bình luận BLHS: nạp từ máy; có sách thì mọi chỗ ghi "Điều N" bấm được để đọc bình luận.
 loadBook();
-onBookChange((b) => {
-  if (!b) return stopLawLinks();
+onBookChange((b, all) => {
+  if (!all?.size) return stopLawLinks();
   startLawLinks({
-    has: (so) => !!b.articles.find((a) => a.so === so),
+    has: (so) => blHas(so),
     open: (so, el) => {
       const modalBox = el.closest('.bl-modal');
       if (modalBox) return modalBox.dispatchEvent(new CustomEvent('bl-go', { detail: so }));

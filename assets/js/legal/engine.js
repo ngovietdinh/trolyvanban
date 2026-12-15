@@ -40,7 +40,19 @@ export const CATALOG_STATUS = { hidden: [], repealed: [], official: null };
  * Dựng (lại) toàn bộ cây: dữ liệu chuyên sâu + danh mục Bộ luật (+ nguyên văn chính thức nếu đã nạp).
  * Mảng DOMAINS[*].crimes và ALL_CRIMES được cập nhật tại chỗ để các màn hình dùng chung tham chiếu.
  */
+let EXTRA = []; // tội chỉ có ở bộ luật đang chọn (BLHS 1985, 1999, 2026), không có điều tương ứng trong BLHS 2015
+let lastOfficial = null;
+/**
+ * Đặt các tội chỉ có ở bộ luật đang chọn: [{ key: 'blhs-2026:190', so, ten, vb, gan (số điều BLHS 2015 đứng trước), chuong, chuongTen, ngan }].
+ * Mỗi tội thành một mục "theo mẫu chương" trên cây, khóa là key.
+ */
+export function setExtraCrimes(list = []) {
+  EXTRA = list;
+  return rebuildCatalog(lastOfficial);
+}
+
 export function rebuildCatalog(official = null) {
+  lastOfficial = official;
   const arts = official?.articles || {};
   const curatedIds = new Set(Object.values(CURATED_CRIMES).flatMap((l) => l.map((c) => c.dieu)));
   for (const d of DOMAINS) d.crimes.length = 0;
@@ -78,8 +90,27 @@ export function rebuildCatalog(official = null) {
     if (!byId[domainId].groups.some((g) => g.id === crime.nhom)) crime.nhom = byId[domainId].groups[0].id;
     byId[domainId].crimes.push(crime);
   }
+  // 3. Tội chỉ có ở bộ luật đang chọn — xếp sau điều BLHS 2015 đứng trước nó.
+  for (const x of EXTRA) {
+    const ch = chapterOf(x.gan);
+    const domainId = CHAPTERS[ch]?.linhVuc;
+    if (!byId[domainId]) continue;
+    const crime = generateCrime([x.gan, x.ten, byId[domainId].groups[0].id, ''], { ten: x.ten });
+    const near = byId[domainId].crimes.find((c) => c.dieu === x.gan);
+    Object.assign(crime, {
+      dieu: x.key,
+      sortKey: (parseInt(x.gan, 10) || 0) + 0.7,
+      nhom: near?.nhom && byId[domainId].groups.some((g) => g.id === near.nhom) ? near.nhom : byId[domainId].groups[0].id,
+      chuong: x.chuong ? `Chương ${x.chuong}. ${x.chuongTen}` : x.chuongTen || crime.chuong,
+      dauHieu: [`Có hành vi theo mô tả tại khoản 1 Điều ${x.so} ${x.ngan}`, 'Thỏa mãn các dấu hiệu bắt buộc về hậu quả, giá trị, số lượng, tiền sự (nếu điều luật quy định)'],
+      nguyenVan: (x.vb || []).join('\n'),
+      ghiChu: `Tội chỉ có trong ${x.ngan} (không có điều tương ứng trong BLHS 2015): cấu thành và câu hỏi sinh theo mẫu của chương — đối chiếu nguyên văn bên dưới.`,
+      edOnly: true,
+    });
+    byId[domainId].crimes.push(crime);
+  }
   const num = (d) => parseInt(d, 10) + (/[a-z]$/.test(d) ? 0.5 : 0);
-  for (const d of DOMAINS) d.crimes.sort((a, b) => num(a.dieu) - num(b.dieu));
+  for (const d of DOMAINS) d.crimes.sort((a, b) => (a.sortKey ?? num(a.dieu)) - (b.sortKey ?? num(b.dieu)));
   ALL.length = 0;
   for (const d of DOMAINS) for (const c of d.crimes) ALL.push({ ...c, linhVuc: d.id });
   return ALL.length;

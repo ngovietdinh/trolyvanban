@@ -1,6 +1,7 @@
 // Xem chi tiết ngay khi bấm: số điều luật, hành vi, người liên quan, dòng tiền, tổng tiền, số tiền lớn nhất — và từng người,
 // từng khoản. Dùng chung cho Sơ đồ vụ việc và Phân tích lời khai. Mọi con số lấy từ sơ đồ (nguyên văn); tổng do máy cộng
 // được ghi rõ. Khoản tiền sửa được (đảo chiều, đổi loại, không phải dòng tiền) và máy ghi nhớ cho lần sau.
+import { edNo, edLabel } from '../legal/edition.js';
 import { icon, escapeHtml as esc } from '../ui.js';
 import { analyzeMoney, personProfile, essenceOf, formatVnd, XAC_NHAN } from '../legal/money-flow.js';
 import { learnCount, describeVerb } from '../legal/learn.js';
@@ -101,7 +102,7 @@ export function personHtml(m, name, { compact = false } = {}) {
     : '';
   const others = pr.rel.filter((e) => e.loai !== 'tien');
   const rel = others.length ? `<div class="cm-pf-s"><b>Quan hệ khác</b><ul>${others.map((e) => `<li>${key(e.tu) === key(pr.ten) ? '→' : '←'} ${nm(key(e.tu) === key(pr.ten) ? e.den : e.tu)} · ${esc(e.noiDung || 'liên quan')}${compact ? '' : quote(e.trich)}</li>`).join('')}</ul></div>` : '';
-  const acts = pr.acts.length ? `<div class="cm-pf-s"><b>Hành vi</b><ul>${pr.acts.map((a) => `<li>${a.dieu ? `Điều ${esc(a.dieu)} — ` : ''}${esc(a.ten)}${a.soTien ? ` (${esc(a.soTien)})` : ''}${compact ? '' : quote(a.trich)}</li>`).join('')}</ul></div>` : '';
+  const acts = pr.acts.length ? `<div class="cm-pf-s"><b>Hành vi</b><ul>${pr.acts.map((a) => `<li>${a.dieu ? `Điều ${esc(edNo(a.dieu))} — ` : ''}${esc(a.ten)}${a.soTien ? ` (${esc(a.soTien)})` : ''}${compact ? '' : quote(a.trich)}</li>`).join('')}</ul></div>` : '';
   return `${head}${money}${rel}${acts}${compact ? '' : `<div class="cm-fl-act"><button type="button" class="btn btn-sm" data-show="${esc(pr.ten)}">${icon('eye', 'ic-sm')}Xem trên sơ đồ</button></div>`}`;
 }
 
@@ -121,7 +122,7 @@ function actsHtml(m) {
   const groups = (m.crimes || []).filter((c) => (c.items || []).length);
   if (!groups.length) return '<p class="muted">Chưa xác định được hành vi.</p>';
   return groups
-    .map((c) => `<div class="cm-pf-s"><b>${c.dieu ? `Điều ${esc(c.dieu)} — ${esc(String(c.ten).replace(/^Tội /, ''))}` : 'Chưa xác định điều luật'}</b><ul>${c.items.map((it) => `<li>${esc(it.ten)}${it.soTien ? ` <strong>(${esc(it.soTien)})</strong>` : ''}${(it.nguoi || []).length ? ` — ${it.nguoi.map(nameBtn).join(', ')}` : ''}${quote(it.trich)}</li>`).join('')}</ul></div>`)
+    .map((c) => `<div class="cm-pf-s"><b>${c.dieu ? `Điều ${esc(edNo(c.dieu))} — ${esc(String(c.ten).replace(/^Tội /, ''))}` : 'Chưa xác định điều luật'}</b><ul>${c.items.map((it) => `<li>${esc(it.ten)}${it.soTien ? ` <strong>(${esc(it.soTien)})</strong>` : ''}${(it.nguoi || []).length ? ` — ${it.nguoi.map(nameBtn).join(', ')}` : ''}${quote(it.trich)}</li>`).join('')}</ul></div>`)
     .join('');
 }
 

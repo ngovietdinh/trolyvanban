@@ -1,4 +1,5 @@
 // Ghi lời khai / hỏi cung trực tiếp theo kế hoạch, có trợ lý phân tích (AI hoặc cục bộ) và xuất biên bản.
+import { edNo, edLabel } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, copyText, downloadBlob, debounce, needAttr, warnMissing } from '../ui.js';
 import { recordsRepo, casesRepo, learnedBank, deleteRecords, restoreRecords } from '../legal/repo.js';
 import { audit } from '../lib/accounts.js';
@@ -66,7 +67,7 @@ function renderList(ctx) {
               const crime = r.plan?.dieu ? findCrime(r.plan.dieu) : null;
               return `<li class="doc-item" data-rid="${r.id}"><input type="checkbox" class="rec-check" data-sel="${r.id}" ${selected.has(r.id) ? 'checked' : ''} aria-label="Chọn biên bản ${escapeHtml(r.nguoiKhai?.hoTen || '')}" /><span class="doc-icon">${r.roleId === 'bi-can' ? 'HC' : 'LK'}</span>
                 <div class="doc-meta"><a href="#interview/${r.id}">${escapeHtml(r.nguoiKhai?.hoTen || 'Chưa ghi tên')} — ${escapeHtml(getRole(r.roleId).ten.split('/')[0])}</a>
-                <small>${c ? escapeHtml(c.ten) + ' · ' : ''}${crime ? `Điều ${crime.dieu} · ` : ''}${(r.qa || []).length} lượt hỏi – đáp · ${r.status === 'hoan-thanh' ? 'Đã hoàn thành' : 'Đang ghi'} · ${relativeTime(r.updatedAt)}</small></div>
+                <small>${c ? escapeHtml(c.ten) + ' · ' : ''}${crime ? `Điều ${edNo(crime.dieu)} · ` : ''}${(r.qa || []).length} lượt hỏi – đáp · ${r.status === 'hoan-thanh' ? 'Đã hoàn thành' : 'Đang ghi'} · ${relativeTime(r.updatedAt)}</small></div>
                 <span class="badge ${r.status === 'hoan-thanh' ? 'badge-success' : 'badge-warning'}">${r.status === 'hoan-thanh' ? 'Hoàn thành' : 'Đang ghi'}</span>
                 <button class="btn btn-ghost btn-sm btn-icon" type="button" data-del-rec="${r.id}" aria-label="Xóa biên bản ${escapeHtml(r.nguoiKhai?.hoTen || '')}" title="Xóa biên bản">${icon('trash', 'ic-sm')}</button></li>`;
             })
@@ -231,7 +232,7 @@ export function render(ctx, params = []) {
   function renderHead() {
     $('[data-who]', root).textContent = rec.nguoiKhai?.hoTen || 'Chưa ghi tên người khai';
     const c = rec.caseId ? casesRepo.get(rec.caseId) : null;
-    $('[data-whosub]', root).textContent = [role().ten.split('/')[0].trim(), crime ? `Điều ${crime.dieu}` : null, c?.ten, rec.lan > 1 ? `Lần ${rec.lan}` : null].filter(Boolean).join(' · ');
+    $('[data-whosub]', root).textContent = [role().ten.split('/')[0].trim(), crime ? `Điều ${edNo(crime.dieu)}` : null, c?.ten, rec.lan > 1 ? `Lần ${rec.lan}` : null].filter(Boolean).join(' · ');
     $('[data-finish-label]', root).textContent = rec.status === 'hoan-thanh' ? 'Đã kết thúc' : 'Kết thúc';
   }
 

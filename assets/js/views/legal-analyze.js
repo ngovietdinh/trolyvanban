@@ -1,6 +1,7 @@
 // Thêm hành vi từ tài liệu (trong một điều cụ thể): tải đơn tố giác, báo cáo, kết luận thanh tra, biên bản… → đọc,
 // tóm tắt, liệt kê hành vi có dấu hiệu tội phạm theo điều luật trong hệ thống (một vụ việc có thể liên quan nhiều điều).
 // Người dùng chọn / bỏ chọn, sửa tên, đổi điều luật, xem câu hỏi sẽ sinh → bấm “Thêm hành vi”.
+import { edNo } from '../legal/edition.js';
 import { chunkSizeFor, concurrencyFor } from '../lib/ai-chunk.js';
 import { $, $$, icon, toast, escapeHtml, needAttr, warnMissing } from '../ui.js';
 import { findCrime } from '../legal/engine.js';
@@ -82,7 +83,7 @@ export function openAnalyzeDialog(ctx, { crime, roleId, selected = [], onAdd }) 
   ctx.modal(
     `<button class="btn btn-ghost btn-sm btn-icon modal-close" type="button" aria-label="Đóng" data-close>${icon('x')}</button>
     <h2 class="modal-title">Thêm hành vi từ tài liệu</h2>
-    <p class="hint">Điều đang làm việc: <strong>Điều ${crime.dieu}</strong> — ${escapeHtml(crime.ten)}. Hệ thống đọc tài liệu, tóm tắt và đối chiếu từng hành vi với các điều luật đang có; một vụ việc có thể thuộc nhiều điều cùng lúc.</p>
+    <p class="hint">Điều đang làm việc: <strong>Điều ${edNo(crime.dieu)}</strong> — ${escapeHtml(crime.ten)}. Hệ thống đọc tài liệu, tóm tắt và đối chiếu từng hành vi với các điều luật đang có; một vụ việc có thể thuộc nhiều điều cùng lúc.</p>
     <div class="la-body" data-step="input">
       ${dropzoneHtml()}
       <div class="field"><label for="la-text">Hoặc dán nội dung</label><textarea class="textarea" rows="5" id="la-text" data-text placeholder="Dán nội dung đơn, báo cáo, lời khai…"></textarea></div>
@@ -159,13 +160,13 @@ export function openAnalyzeDialog(ctx, { crime, roleId, selected = [], onAdd }) 
             <p class="la-method-used">${icon('check-circle', 'ic-sm')}Phân tích bằng: <strong>${METHOD_LABEL[result.method] || METHOD_LABEL['doi-chieu']}</strong></p>
             ${result.tomTat ? `<section class="la-sum"><h3>${icon('file', 'ic-sm')}Tóm tắt tài liệu${result.ai ? ' <span class="badge">AI</span>' : ''}</h3><p>${escapeHtml(result.tomTat)}</p></section>` : ''}
             <section class="la-crimes"><h3>${icon('book', 'ic-sm')}Điều luật liên quan (${result.crimes.length})</h3>
-              <div class="la-chips">${result.crimes.map((c) => `<span class="la-chip ${c.dieu === crime.dieu ? 'primary' : ''}" title="${escapeHtml((c.reasons || []).join(' · '))}"><strong>Điều ${c.dieu}</strong> ${escapeHtml(c.ten.replace(/^Tội /, ''))}${c.dieu === crime.dieu ? ' <em>(đang mở)</em>' : ''}</span>`).join('') || '<small class="hint">Chưa xác định được điều luật nào — chọn điều cho từng hành vi bên dưới.</small>'}</div>
+              <div class="la-chips">${result.crimes.map((c) => `<span class="la-chip ${c.dieu === crime.dieu ? 'primary' : ''}" title="${escapeHtml((c.reasons || []).join(' · '))}"><strong>Điều ${edNo(c.dieu)}</strong> ${escapeHtml(c.ten.replace(/^Tội /, ''))}${c.dieu === crime.dieu ? ' <em>(đang mở)</em>' : ''}</span>`).join('') || '<small class="hint">Chưa xác định được điều luật nào — chọn điều cho từng hành vi bên dưới.</small>'}</div>
               ${result.crimes.some((c) => c.can?.yeuTo?.length || c.reasons?.length) ? `<details class="la-law-why"><summary>Vì sao chọn các điều này — yếu tố cấu thành, câu trích</summary><ul class="cm-law">${result.crimes.map((c) => lawReasonHtml({ ...c, canCu: (c.reasons || [])[0] || '' }, { open: true })).join('')}</ul></details>` : ''}
             </section>
             <section class="la-list"><h3>${icon('check-circle', 'ic-sm')}Hành vi phát hiện <small data-count></small></h3>
               ${rows.length ? '' : '<p class="hint">Không tìm thấy hành vi nào phù hợp. Thêm hành vi tự nhập bên dưới.</p>'}
               ${[...groups, ...(orphan.length ? [{ d: null, items: orphan }] : [])]
-                .map((g) => `<div class="la-group"><h4>${g.d ? `Điều ${g.d} — ${escapeHtml(findCrime(g.d).ten)}${g.d === crime.dieu ? ' <em>(điều đang mở)</em>' : ' <em>(sẽ thêm làm điều liên quan)</em>'}` : 'Cần chọn điều luật'}</h4>${g.items.map((r) => rowHtml(r, ds)).join('')}</div>`)
+                .map((g) => `<div class="la-group"><h4>${g.d ? `Điều ${edNo(g.d)} — ${escapeHtml(findCrime(g.d).ten)}${g.d === crime.dieu ? ' <em>(điều đang mở)</em>' : ' <em>(sẽ thêm làm điều liên quan)</em>'}` : 'Cần chọn điều luật'}</h4>${g.items.map((r) => rowHtml(r, ds)).join('')}</div>`)
                 .join('')}
               <button class="btn btn-ghost btn-sm" type="button" data-add-row>${icon('plus', 'ic-sm')}Thêm hành vi tự nhập</button>
             </section>
@@ -202,7 +203,7 @@ export function openAnalyzeDialog(ctx, { crime, roleId, selected = [], onAdd }) 
           const related = [...byDieu].filter(([d]) => d !== crime.dieu).map(([dieu, hanhViIds]) => ({ dieu, hanhViIds }));
           onAdd({ primaryIds, related, quotes });
           close();
-          const parts = [...byDieu].map(([d, ids]) => `Điều ${d}: ${ids.length}`);
+          const parts = [...byDieu].map(([d, ids]) => `Điều ${edNo(d)}: ${ids.length}`);
           toast(`Đã thêm ${[...byDieu.values()].flat().length} hành vi (${parts.join(', ')})${created ? ` — ${created} hành vi mới đã sinh câu hỏi` : ''}`, { timeout: 6000 });
         }
       },

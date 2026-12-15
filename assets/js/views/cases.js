@@ -1,4 +1,5 @@
 // Hồ sơ vụ án: thông tin vụ án, người tham gia tố tụng, kế hoạch hỏi, biên bản, đối chiếu lời khai.
+import { edNo, edLabel } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, warnMissing } from '../ui.js';
 import { deleteWithUndo, repoOps } from '../lib/undo-delete.js';
 import { casesRepo, recordsRepo, plansRepo, deleteCase, legalDocsRepo } from '../legal/repo.js';
@@ -150,7 +151,7 @@ function renderList(ctx) {
 
 function planRow(p) {
   const crime = findCrime(p.dieu);
-  return `<li class="doc-item"><span class="doc-icon">KH</span><div class="doc-meta"><a href="#legal/plan/${p.id}">${escapeHtml(p.title)}</a><small>Điều ${p.dieu} — ${escapeHtml(crime?.ten || '')} · ${escapeHtml(getRole(p.roleId).ten.split('/')[0])} · ${p.stats?.questions || '?'} câu hỏi · ${relativeTime(p.updatedAt)}</small></div><button class="btn btn-ghost btn-sm btn-icon" type="button" data-del-plan="${p.id}" aria-label="Xóa kế hoạch “${escapeHtml(p.title)}”" title="Xóa kế hoạch">${icon('trash', 'ic-sm')}</button></li>`;
+  return `<li class="doc-item"><span class="doc-icon">KH</span><div class="doc-meta"><a href="#legal/plan/${p.id}">${escapeHtml(p.title)}</a><small>Điều ${edNo(p.dieu)} — ${escapeHtml(crime?.ten || '')} · ${escapeHtml(getRole(p.roleId).ten.split('/')[0])} · ${p.stats?.questions || '?'} câu hỏi · ${relativeTime(p.updatedAt)}</small></div><button class="btn btn-ghost btn-sm btn-icon" type="button" data-del-plan="${p.id}" aria-label="Xóa kế hoạch “${escapeHtml(p.title)}”" title="Xóa kế hoạch">${icon('trash', 'ic-sm')}</button></li>`;
 }
 
 export function render(ctx, params = []) {
@@ -300,7 +301,7 @@ export function render(ctx, params = []) {
          <div class="field"><label for="si-plan">Kế hoạch hỏi</label><select class="select" id="si-plan" name="plan">
            ${canNext ? `<option value="next" selected>Lời khai lần ${nPrev + 1} — câu hỏi làm rõ những điểm chưa rõ, mâu thuẫn từ ${nPrev} biên bản trước (khuyến nghị)</option>` : ''}
            ${plans.map((p) => `<option value="plan:${p.id}">Kế hoạch đã lưu: ${escapeHtml(p.title)}</option>`).join('')}
-           ${crimes.map((cr) => `<option value="auto:${cr.dieu}">Tự động — Điều ${cr.dieu} ${escapeHtml(cr.ten.replace(/^Tội /, ''))} (tất cả hành vi)</option>`).join('')}
+           ${crimes.map((cr) => `<option value="auto:${cr.dieu}">Tự động — Điều ${edNo(cr.dieu)} ${escapeHtml(cr.ten.replace(/^Tội /, ''))} (tất cả hành vi)</option>`).join('')}
            <option value="">Không dùng kế hoạch</option>
          </select></div>
          <div class="modal-actions"><button class="btn" type="button" data-close>Hủy</button><button class="btn btn-primary" type="submit">${icon('message', 'ic-sm')}Bắt đầu</button></div>

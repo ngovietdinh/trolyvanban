@@ -3,6 +3,7 @@
 // gian, người, câu trả lời mơ hồ, quá ngắn) → hỏi nội dung kế hoạch còn bỏ ngỏ → làm rõ dấu hiệu định tội còn
 // thiếu → đối chiếu mâu thuẫn (trong lời khai của chính người đó và với người khác) → chốt lại.
 // Chạy hoàn toàn trên máy.
+import { edNo, edLabel } from './edition.js';
 import { findCrime, generatePlan } from './engine.js';
 import { getRole } from './roles.js';
 import { extractFacts, localContradictions } from './assist.js';
@@ -112,7 +113,7 @@ export function followUpPlan({ prev = [], others = [], base = null, dieu = null,
   // ④ Dấu hiệu định tội chưa có lời khai đề cập.
   const text = answered.map((x) => `${x.q}\n${x.a}`).join('\n');
   const missSigns = crime && text ? signCoverage(crime, text).filter((s) => !s.hit) : [];
-  add('dau-hieu', `Dấu hiệu định tội Điều ${dieu} chưa được làm rõ`, crime ? `Điều ${crime.dieu} BLHS — ${crime.ten}` : '', 'Các dấu hiệu cấu thành mà lời khai các lần trước chưa đề cập — cần hỏi để chứng minh hoặc loại trừ.', uniq(missSigns.slice(0, 6).map((s) => q(suspect ? `Về nội dung “${short(lc(s.text), 150)}”: ${ban} trình bày cụ thể sự việc liên quan (ai, khi nào, ở đâu, như thế nào), căn cứ, tài liệu nào thể hiện?` : `Về nội dung “${short(lc(s.text), 150)}”: ${ban} biết những gì, biết trong hoàn cảnh nào, ai có thể xác nhận?`, 'Dấu hiệu định tội chưa có lời khai đề cập.', 'high', 'cu-the'))));
+  add('dau-hieu', `Dấu hiệu định tội Điều ${edNo(dieu)} chưa được làm rõ`, crime ? `${edLabel(crime.dieu)} — ${crime.ten}` : '', 'Các dấu hiệu cấu thành mà lời khai các lần trước chưa đề cập — cần hỏi để chứng minh hoặc loại trừ.', uniq(missSigns.slice(0, 6).map((s) => q(suspect ? `Về nội dung “${short(lc(s.text), 150)}”: ${ban} trình bày cụ thể sự việc liên quan (ai, khi nào, ở đâu, như thế nào), căn cứ, tài liệu nào thể hiện?` : `Về nội dung “${short(lc(s.text), 150)}”: ${ban} biết những gì, biết trong hoàn cảnh nào, ai có thể xác nhận?`, 'Dấu hiệu định tội chưa có lời khai đề cập.', 'high', 'cu-the'))));
 
   // ⑤ Đối chiếu mâu thuẫn: giữa các lần khai của chính người đó, và với lời khai người khác.
   const contra = [];
@@ -172,7 +173,7 @@ export function followUpPlan({ prev = [], others = [], base = null, dieu = null,
 /** Lời nhắc cho AI: đọc các biên bản trước, đề xuất câu hỏi lần tiếp theo theo tư duy điều tra viên cao cấp. */
 export function followUpPrompt({ prev, others = [], crime, role, plan, max = 22000 }) {
   const qa = (r) => (r.qa || []).filter((x) => x.q || x.a).map((x, i) => `[${i + 1}] Hỏi: ${x.q}\nĐáp: ${x.a || '(chưa trả lời)'}`).join('\n');
-  const body = `Tội danh: ${crime ? `Điều ${crime.dieu} BLHS — ${crime.ten}\nDấu hiệu định tội: ${(crime.dauHieu || []).join('; ')}` : 'chưa xác định'}
+  const body = `Tội danh: ${crime ? `${edLabel(crime.dieu)} — ${crime.ten}\nDấu hiệu định tội: ${(crime.dauHieu || []).join('; ')}` : 'chưa xác định'}
 Người khai: ${prev.at(-1)?.nguoiKhai?.hoTen || ''} — ${role.ten}
 Sắp lấy lời khai lần ${plan.followUp.lan}.
 

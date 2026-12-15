@@ -2,6 +2,7 @@
 // phía), hồ sơ từng người (đã nhận / đã đưa / số tiền rút), đối chiếu “tiền vào – tiền ra” để chỉ ra khoản chưa rõ đi đâu,
 // vai trò theo dòng tiền, và tóm lược bản chất lập TỪ DỮ LIỆU ĐÃ CÓ NGUYÊN VĂN (không sinh nội dung mới).
 // Mọi tổng đều do máy cộng — chỉ để đối chiếu, luôn ghi rõ, không phải số liệu trong lời khai.
+import { edNo, edLabel } from './edition.js';
 import { amountsIn } from './terms.js';
 import { key } from './text-sim.js';
 
@@ -100,7 +101,7 @@ export function essenceOf(m) {
     if (!c.dieu) continue;
     const ppl = [...new Set((c.items || []).flatMap((it) => it.nguoi || []))];
     const it = (c.items || [])[0];
-    out.push({ nhom: 'Hành vi, điều luật', text: `Điều ${c.dieu} (${String(c.ten).replace(/^Tội /, '').toLowerCase()}): ${ppl.length ? `${ppl.join(', ')} — ` : ''}${it?.ten || ''}${it?.soTien ? ` (${it.soTien})` : ''}`, nguoi: ppl });
+    out.push({ nhom: 'Hành vi, điều luật', text: `Điều ${edNo(c.dieu)} (${String(c.ten).replace(/^Tội /, '').toLowerCase()}): ${ppl.length ? `${ppl.join(', ')} — ` : ''}${it?.ten || ''}${it?.soTien ? ` (${it.soTien})` : ''}`, nguoi: ppl });
   }
   if (mo.flows.length) {
     out.push({ nhom: 'Dòng tiền', text: `${mo.flows.length} khoản đã xác định: ${mo.flows.slice(0, 4).map((f) => `${f.tu} → ${f.den}${f.soTien ? ` ${f.soTien}` : ''}${f.thoiGian ? ` (${f.thoiGian})` : ''}`).join('; ')}${mo.flows.length > 4 ? '…' : ''}${mo.tong ? `. Tổng các khoản có số tiền: ${formatVnd(mo.tong)} (máy cộng, để đối chiếu)` : ''}`, nguoi: [...new Set(mo.flows.flatMap((f) => [f.tu, f.den]))] });
@@ -112,7 +113,7 @@ export function essenceOf(m) {
   for (const g of mo.gaps.filter((x) => x.kind !== 'mot-phia')) out.push({ nhom: 'Chưa rõ', text: g.text, nguoi: g.nguoi ? [g.nguoi] : [] });
   if (mo.gaps.some((g) => g.kind === 'mot-phia')) out.push({ nhom: 'Chưa rõ', text: mo.gaps.find((g) => g.kind === 'mot-phia').text, nguoi: [] });
   if ((m.unclear || []).length) out.push({ nhom: 'Chưa rõ', text: `${m.unclear.length} tên chưa đủ họ tên nên chưa đưa vào sơ đồ: ${m.unclear.map((u) => u.ten).join(', ')}`, nguoi: [] });
-  for (const c of m.canLamRo || []) out.push({ nhom: 'Chưa rõ', text: `Điều ${c.dieu} (${String(c.ten).replace(/^Tội /, '').toLowerCase()}): ${c.canCu}`, nguoi: [] });
+  for (const c of m.canLamRo || []) out.push({ nhom: 'Chưa rõ', text: `Điều ${edNo(c.dieu)} (${String(c.ten).replace(/^Tội /, '').toLowerCase()}): ${c.canCu}`, nguoi: [] });
   return out;
 }
 

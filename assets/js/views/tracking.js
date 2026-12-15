@@ -1,5 +1,6 @@
 // Theo dõi & báo cáo: nhìn nhanh tình trạng từng hồ sơ vụ án (đã làm / chưa làm), tiến độ theo kế hoạch hỏi,
 // trạng thái từng câu hỏi, bảng tổng hợp kết quả lời khai, cảnh báo, phân tích – kết luận sơ bộ, xuất báo cáo Word.
+import { edNo, edLabel } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, downloadBlob, renderMarkdown } from '../ui.js';
 import { casesRepo, recordsRepo, plansRepo, customBank, learnedBank } from '../legal/repo.js';
 import { findCrime } from '../legal/engine.js';
@@ -116,7 +117,7 @@ function renderOverview(ctx) {
     ${
       o.loose.length
         ? `<section class="panel"><div class="panel-head"><h2>${icon('layers', 'ic-sm')}Kế hoạch hỏi chưa gắn hồ sơ</h2></div><ul class="tk-plans">${o.loose
-            .map((p) => `<li><a href="#legal/plan/${p.saved.id}"><strong>${escapeHtml(p.saved.title)}</strong><small>${p.records.length} biên bản · Điều ${escapeHtml(p.saved.dieu)}</small></a>${p.track ? `<span class="tk-prog">${bar(p.track.totals.pct)}<b>${p.track.totals.pct}%</b></span>` : ''}</li>`)
+            .map((p) => `<li><a href="#legal/plan/${p.saved.id}"><strong>${escapeHtml(p.saved.title)}</strong><small>${p.records.length} biên bản · Điều ${escapeHtml(edNo(p.saved.dieu))}</small></a>${p.track ? `<span class="tk-prog">${bar(p.track.totals.pct)}<b>${p.track.totals.pct}%</b></span>` : ''}</li>`)
             .join('')}</ul></section>`
         : ''
     }
@@ -264,7 +265,7 @@ function renderCase(ctx, id) {
 /** Ngữ cảnh gửi AI để nhận định: tội danh, dấu hiệu, tiến độ, nội dung biên bản. */
 function concludeContext(ai, c, r) {
   const recs = recordsRepo.list((x) => x.caseId === c.id);
-  const crimes = r.analysis.crimes.map((x) => `Điều ${x.crime.dieu} — ${x.crime.ten}\n  Dấu hiệu: ${x.crime.dauHieu.join('; ')}`).join('\n');
+  const crimes = r.analysis.crimes.map((x) => `Điều ${edNo(x.crime.dieu)} — ${x.crime.ten}\n  Dấu hiệu: ${x.crime.dauHieu.join('; ')}`).join('\n');
   const qa = recs.map((x) => `--- Biên bản ${x.nguoiKhai?.hoTen || ''} (lần ${x.lan || 1}):\n${qaToText(x)}`).join('\n').slice(0, ctxFor(ai, 16000, 6000));
   return `Hồ sơ: ${c.ten}\nTội danh và dấu hiệu định tội:\n${crimes || '(chưa xác định)'}\n\nTỔNG HỢP TIẾN ĐỘ:\n${r.conclusions.join('\n')}\n\nNỘI DUNG CÁC BIÊN BẢN:\n${qa}`;
 }
@@ -274,7 +275,7 @@ function overviewTab(r) {
   const suspects = r.persons.filter((p) => p.role.nhom === 'nghi-pham');
   const signs = r.analysis.crimes.reduce((s, x) => [s[0] + x.hit, s[1] + x.total], [0, 0]);
   const steps = [
-    [!!(c.toiDanh || []).length, 'Xác định tội danh (điều luật)', (c.toiDanh || []).map((d) => `Điều ${d}`).join(', ') || 'Chưa có', `#cases/${c.id}`],
+    [!!(c.toiDanh || []).length, 'Xác định tội danh (điều luật)', (c.toiDanh || []).map((d) => `Điều ${edNo(d)}`).join(', ') || 'Chưa có', `#cases/${c.id}`],
     [r.persons.length > 0, 'Thêm người tham gia tố tụng', `${r.persons.length} người`, `#cases/${c.id}`],
     [r.plans.length > 0, 'Lập kế hoạch hỏi', `${r.plans.length} kế hoạch`, `#legal${c.toiDanh?.[0] ? `/${c.toiDanh[0]}` : ''}`],
     [suspects.length > 0 && suspects.every((p) => p.records), 'Lấy lời khai người bị buộc tội', suspects.length ? `${suspects.filter((p) => p.records).length}/${suspects.length} người` : 'Chưa có trong hồ sơ', `#cases/${c.id}`],
@@ -342,7 +343,7 @@ function analysisTab(ctx, r) {
   return `<div class="tk-grid">
     <section>
       <h3 class="tk-h">${icon('gavel', 'ic-sm')}Dấu hiệu định tội đã có lời khai đề cập</h3>
-      ${a.crimes.length ? a.crimes.map((x) => `<div class="tk-signs"><p><strong>Điều ${x.crime.dieu}. ${escapeHtml(x.crime.ten)}</strong> <span class="badge ${x.hit === x.total ? 'badge-success' : 'badge-warning'}">${x.hit}/${x.total}</span></p><ul>${x.signs.map((s) => `<li class="${s.hit ? 'hit' : 'miss'}">${icon(s.hit ? 'check' : 'x', 'ic-sm')}<span>${escapeHtml(s.text)}${s.note ? ` <small>(${escapeHtml(s.note)})</small>` : ''}</span></li>`).join('')}</ul></div>`).join('') : '<p class="muted">Hồ sơ chưa có tội danh để đối chiếu.</p>'}
+      ${a.crimes.length ? a.crimes.map((x) => `<div class="tk-signs"><p><strong>Điều ${edNo(x.crime.dieu)}. ${escapeHtml(x.crime.ten)}</strong> <span class="badge ${x.hit === x.total ? 'badge-success' : 'badge-warning'}">${x.hit}/${x.total}</span></p><ul>${x.signs.map((s) => `<li class="${s.hit ? 'hit' : 'miss'}">${icon(s.hit ? 'check' : 'x', 'ic-sm')}<span>${escapeHtml(s.text)}${s.note ? ` <small>(${escapeHtml(s.note)})</small>` : ''}</span></li>`).join('')}</ul></div>`).join('') : '<p class="muted">Hồ sơ chưa có tội danh để đối chiếu.</p>'}
       ${a.money.length ? `<h3 class="tk-h">${icon('hash', 'ic-sm')}Số tiền được nêu trong lời khai</h3><div class="chips">${a.money.slice(0, 12).map((m) => `<span class="kw">${escapeHtml(m.raw)}</span>`).join('')}</div>` : ''}
     </section>
     <section>

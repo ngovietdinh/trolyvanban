@@ -1,5 +1,6 @@
 // Sơ đồ vụ việc: chọn biên bản lời khai hoặc tải tài liệu → xem nhanh bản chất vụ việc, sơ đồ cây hành vi
 // theo điều luật, sơ đồ quan hệ – dòng tiền giữa các người, dòng thời gian; xuất Word.
+import { edNo, edLabel } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, downloadBlob } from '../ui.js';
 import { casesRepo, recordsRepo } from '../legal/repo.js';
 import { getRole } from '../legal/roles.js';
@@ -102,7 +103,7 @@ function mapDoc(m, title, org = {}) {
   body.push(head('I. BẢN CHẤT VỤ VIỆC'));
   m.banChat.forEach((t) => body.push(p(`- ${t}`)));
   body.push(head('II. HÀNH VI THEO ĐIỀU LUẬT'));
-  const acts = m.crimes.flatMap((c) => c.items.map((it) => [c.dieu ? `Điều ${c.dieu}` : '—', it.ten, it.nguoi.join(', '), it.soTien || '', it.trich || '']));
+  const acts = m.crimes.flatMap((c) => c.items.map((it) => [c.dieu ? `Điều ${edNo(c.dieu)}` : '—', it.ten, it.nguoi.join(', '), it.soTien || '', it.trich || '']));
   body.push(acts.length ? { table: { widths: [0.1, 0.27, 0.18, 0.13, 0.32], header: ['Điều', 'Hành vi', 'Người thực hiện', 'Số tiền', 'Trích dẫn'], rows: acts } } : p('Chưa xác định được hành vi.'));
   if (m.crimes.some((c) => c.dieu && c.can?.yeuTo?.length)) {
     body.push(head('II-b. CĂN CỨ CHỌN ĐIỀU LUẬT'));

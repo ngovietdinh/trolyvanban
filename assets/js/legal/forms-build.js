@@ -1,4 +1,5 @@
 // Dựng doc model (xem trước A4 + xuất Word) cho biểu mẫu tố tụng từ định nghĩa mẫu và giá trị đã điền.
+import { edLaw } from './edition.js';
 import { KY_HIEU_LOAI } from './forms-catalog.js';
 import { formNoLines, formatMoment } from './record.js';
 import { getRole } from './roles.js';
@@ -219,7 +220,7 @@ export function prefillFromCase({ caseItem = null, person = null, org = {} } = {
   if (caseItem) {
     v.tenVu = val(caseItem.ten);
     const crimes = (caseItem.toiDanh || []).map((d) => findCrime(d)).filter(Boolean);
-    if (crimes.length) v.toiDanh = crimes.map((c) => `${c.ten.replace(/^Tội\s+/i, '')} quy định tại Điều ${c.dieu} Bộ luật Hình sự`).join('; ');
+    if (crimes.length) v.toiDanh = crimes.map((c) => `${c.ten.replace(/^Tội\s+/i, '')} quy định tại ${edLaw(c.dieu)}`).join('; ');
   }
   if (person) {
     v.hoTen = val(person.hoTen);

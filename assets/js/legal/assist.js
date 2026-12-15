@@ -1,5 +1,6 @@
 // Trợ lý phân tích lời khai: gợi ý câu hỏi truy tiếp, phát hiện mâu thuẫn, đánh giá mức độ làm rõ, chuẩn hóa văn phong.
 // Dùng Claude khi có API key; nếu không, dùng bộ phân tích cục bộ theo quy tắc nghiệp vụ.
+import { edNo, edLabel } from './edition.js';
 import { streamClaude, extractJson } from '../lib/ai.js';
 import { fixAll } from '../lib/spellcheck.js';
 import { qaToText } from './record.js';
@@ -15,7 +16,7 @@ Nguyên tắc:
 
 function context(rec, crime) {
   const issues = (rec.plan?.issues || []).map((i) => `- [${i.id}] ${i.tieuDe}`).join('\n');
-  return `Tội danh: ${crime ? `Điều ${crime.dieu} BLHS — ${crime.ten}` : 'chưa xác định'}
+  return `Tội danh: ${crime ? `${edLabel(crime.dieu)} — ${crime.ten}` : 'chưa xác định'}
 Tư cách người khai: ${rec.roleId}
 Các vấn đề cần làm rõ:
 ${issues || '(chưa có kế hoạch)'}

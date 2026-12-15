@@ -1,6 +1,7 @@
 // Phân tích lời khai: đọc nhiều lời khai cùng lúc (trên máy, tức thì) → sơ đồ vụ việc + đối chiếu ai khai gì về ai
 // + danh sách điểm cần làm rõ (mâu thuẫn số tiền, phủ nhận, chỉ một người khai, thiếu số tiền / thời gian / chức vụ,
 // người chưa lấy lời khai, câu trả lời mơ hồ). AI chỉ dùng cho từng điểm cần làm rõ, gửi đúng đoạn liên quan.
+import { edNo, edLabel } from './edition.js';
 import { buildCaseMap, sentences, classifyPeople, classifySentence, isFullName, nameVerbatim, stripTitle, key, short } from './case-map.js';
 import { withCache } from '../lib/cache-mark.js';
 import { rules } from './ai-rules.js';
@@ -165,11 +166,11 @@ export function analyzeStatements(statements = [], { known = [], primary = null,
       id: idOf('thieu-yeu-to', c.dieu),
       kind: 'thieu-yeu-to',
       level: near ? 'cao' : 'vua',
-      title: `Điều ${c.dieu} (${name}): chưa rõ ${th.map((y) => y.label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()).join('; ')}`,
+      title: `Điều ${edNo(c.dieu)} (${name}): chưa rõ ${th.map((y) => y.label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()).join('; ')}`,
       detail: near ? 'Lời khai gần đủ yếu tố của điều này nhưng còn thiếu yếu tố BẮT BUỘC — chưa thể kết luận, chưa đưa vào sơ đồ; cần hỏi thêm.' : 'Lời khai đã đủ yếu tố bắt buộc của điều này nhưng còn thiếu các yếu tố sau — cần hỏi thêm để chứng minh đầy đủ cấu thành.',
       excerpts: c.can.yeuTo.filter((y) => y.ok && y.quote).slice(0, 3).map((y) => ({ speaker: y.label.replace(/\s*\([^)]*\)\s*$/, ''), t: short(y.quote, 220) })),
       people: [],
-      askWho: `Làm rõ cấu thành Điều ${c.dieu}`,
+      askWho: `Làm rõ cấu thành Điều ${edNo(c.dieu)}`,
       ask: th.map((y) => y.hoi).filter(Boolean),
     });
   }

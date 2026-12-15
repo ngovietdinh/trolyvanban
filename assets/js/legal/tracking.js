@@ -1,6 +1,7 @@
 // Theo dõi tiến độ điều tra: trạng thái từng câu hỏi của kế hoạch theo các biên bản đã ghi (hoặc tải lên),
 // tiến độ từng kế hoạch / hồ sơ vụ án, cảnh báo, phân tích – kết luận sơ bộ, báo cáo Word.
 // Chạy hoàn toàn trên máy; không phụ thuộc giao diện để kiểm thử được.
+import { edNo, edLabel } from './edition.js';
 import { generatePlan, findCrime } from './engine.js';
 import { applyPlanOverlay } from './plan-overlay.js';
 import { getRole } from './roles.js';
@@ -206,7 +207,7 @@ function caseWarnings({ c, persons, planRows, recs, analysis, now }) {
   if (analysis.vague.length) add('trung-binh', `${analysis.vague.length} câu trả lời mơ hồ, né tránh cần hỏi làm rõ.`);
   analysis.contradictions.slice(0, 3).forEach((m) => add(m.mucDo === 'cao' ? 'cao' : 'trung-binh', `Mâu thuẫn: ${m.moTa}`));
   if (analysis.answered)
-    analysis.crimes.filter((x) => x.total && x.hit < x.total).forEach((x) => add(x.hit ? 'trung-binh' : 'cao', `Điều ${x.crime.dieu}: ${x.total - x.hit}/${x.total} dấu hiệu định tội chưa được lời khai đề cập.`));
+    analysis.crimes.filter((x) => x.total && x.hit < x.total).forEach((x) => add(x.hit ? 'trung-binh' : 'cao', `Điều ${edNo(x.crime.dieu)}: ${x.total - x.hit}/${x.total} dấu hiệu định tội chưa được lời khai đề cập.`));
   const last = Math.max(c.updatedAt || 0, ...recs.map(ts));
   if (last && now - last > 30 * DAY) add('thap', `Hồ sơ không có hoạt động ${Math.floor((now - last) / DAY)} ngày.`, `#cases/${c.id}`);
   const rank = { cao: 0, 'trung-binh': 1, thap: 2 };
@@ -223,7 +224,7 @@ function conclusions(r) {
   for (const x of a.crimes) {
     const hit = x.signs.filter((s) => s.hit).map((s) => s.text);
     const miss = x.signs.filter((s) => !s.hit).map((s) => s.text);
-    out.push(`Điều ${x.crime.dieu} (${x.crime.ten}): lời khai đã đề cập ${x.hit}/${x.total} dấu hiệu định tội${hit.length ? ` — ${hit.map(shortSign).join('; ')}` : ''}.${miss.length ? ` Còn phải chứng minh: ${miss.map(shortSign).join('; ')}.` : ''}`);
+    out.push(`Điều ${edNo(x.crime.dieu)} (${x.crime.ten}): lời khai đã đề cập ${x.hit}/${x.total} dấu hiệu định tội${hit.length ? ` — ${hit.map(shortSign).join('; ')}` : ''}.${miss.length ? ` Còn phải chứng minh: ${miss.map(shortSign).join('; ')}.` : ''}`);
   }
   if (a.money.length) out.push(`Số tiền được nêu trong lời khai: ${a.money.slice(0, 5).map((m) => m.raw).join('; ')}${a.money.length > 5 ? '…' : ''}.`);
   out.push(a.contradictions.length ? `Phát hiện ${a.contradictions.length} điểm mâu thuẫn giữa các lời khai — cần đối chất hoặc hỏi làm rõ.` : t.records > 1 ? 'Chưa phát hiện mâu thuẫn rõ rệt về số tiền, diễn biến giữa các lời khai.' : '');
@@ -304,7 +305,7 @@ function caseBody(r, { detail = true } = {}) {
   const c = r.caseItem;
   const body = [];
   body.push(para([run('Vụ án/vụ việc: ', { bold: true }), run(`${c.ten}${c.soHoSo ? ` (số ${c.soHoSo})` : ''}.`)]));
-  if ((c.toiDanh || []).length) body.push(para([run('Tội danh: ', { bold: true }), run(`${c.toiDanh.map((d) => `Điều ${d} BLHS — ${findCrime(d)?.ten || ''}`).join('; ')}.`)]));
+  if ((c.toiDanh || []).length) body.push(para([run('Tội danh: ', { bold: true }), run(`${c.toiDanh.map((d) => `${edLabel(d)} — ${findCrime(d)?.ten || ''}`).join('; ')}.`)]));
   body.push(para([run('Tình trạng: ', { bold: true }), run(`${STAGES[r.stage].label}; tiến độ câu hỏi ${r.totals.pct}%; ${r.totals.records} biên bản; ${r.warnings.length} cảnh báo.`)]));
   if (!detail) return body;
   body.push(head('1. Người tham gia tố tụng'));

@@ -3,7 +3,8 @@
 import { $, $$, icon, toast, escapeHtml, debounce, warnMissing } from '../ui.js';
 import { store } from '../lib/store.js';
 import { tocTree, searchBook } from '../legal/binh-luan.js';
-import { loadBook, currentBook, importBookFile, removeBook } from '../legal/binh-luan-store.js';
+import { loadBook, bookFor, bookEdOf, BOOK_EDS, importBookFile, removeBook } from '../legal/binh-luan-store.js';
+import { edition } from '../legal/edition.js';
 import { articleHtml } from './bl-render.js';
 import { foldKeep, tokens, matchAt } from '../lib/universal-search.js';
 
@@ -11,6 +12,8 @@ const SIZE_KEY = 'bl-size';
 const LAST_KEY = 'bl-last';
 let lastQuery = '';
 let tocScroll = 0;
+// Đường dẫn theo sách đang xem: #binh-luan/<số> (BLHS 2015) hoặc #binh-luan/<bộ luật>/<số>.
+let PFX = '#binh-luan/';
 
 const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
 
@@ -36,7 +39,17 @@ function markHits(text, q) {
   return out + escapeHtml(chars.slice(i).join(''));
 }
 
-function emptyHtml() {
+function emptyHtml(ed = 'blhs-2015') {
+  const ngan = BOOK_EDS.find((e) => e.id === ed)?.ngan || 'BLHS 2015';
+  if (ed !== 'blhs-2015')
+    return `<section class="bl-empty card">
+    <span class="bl-empty-ic">${icon('book')}</span>
+    <h2>Chưa nạp sách bình luận ${escapeHtml(ngan)}</h2>
+    <p>${ed === 'blhs-2026' ? 'Bộ luật Hình sự 2026 (số 36/2026/QH16) được thông qua ngày 20/11/2026, hiện chưa có sách bình luận khoa học được xuất bản. Khi có sách, chọn tệp Word (.doc / .docx) hoặc .txt để nạp — phần mềm đọc trên máy, đối chiếu từng dòng với bản gốc, không gửi đi đâu.' : `Chọn tệp sách bình luận ${escapeHtml(ngan)} (Word .doc / .docx hoặc .txt) — phần mềm đọc trên máy, đối chiếu từng dòng với bản gốc, không gửi đi đâu.`}</p>
+    <p>Trong lúc chưa có sách, bấm “Điều …” ở các màn hình khi ô <strong>Bộ luật</strong> chọn ${escapeHtml(ngan)} sẽ hiện bình luận của <strong>điều tương ứng trong BLHS 2015</strong> (ghi rõ nguồn) kèm liên kết đối chiếu nguyên văn.</p>
+    <label class="btn btn-primary bl-import">${icon('upload', 'ic-sm')}Nạp sách bình luận ${escapeHtml(ngan)}<input type="file" accept=".doc,.docx,.txt,application/msword" hidden data-bl-file /></label>
+    <p class="hint" data-bl-say aria-live="polite"></p>
+  </section>`;
   return `<section class="bl-empty card">
     <span class="bl-empty-ic">${icon('book')}</span>
     <h2>Chưa nạp sách Bình luận</h2>
@@ -57,7 +70,7 @@ function tocHtml(book, cur) {
           ${c.mucs
             .map(
               (m) => `${m.muc ? `<p class="bl-toc-m">${escapeHtml(m.muc)}</p>` : ''}<ul>${m.items
-                .map((it) => `<li><a href="#binh-luan/${encodeURIComponent(it.so)}" data-so="${escapeHtml(it.so)}" ${it.so === cur ? 'aria-current="true"' : ''}><b>Điều ${escapeHtml(it.so)}.</b> ${escapeHtml(it.ten)}</a></li>`)
+                .map((it) => `<li><a href="${PFX}${encodeURIComponent(it.so)}" data-so="${escapeHtml(it.so)}" ${it.so === cur ? 'aria-current="true"' : ''}><b>Điều ${escapeHtml(it.so)}.</b> ${escapeHtml(it.ten)}</a></li>`)
                 .join('')}</ul>`,
             )
             .join('')}</details>`,
@@ -72,17 +85,27 @@ function navHtml(book, a) {
   const prev = book.articles[i - 1];
   const next = book.articles[i + 1];
   const link = (x, dir) =>
-    x ? `<a class="btn btn-sm ${dir === 'next' ? 'bl-next' : ''}" href="#binh-luan/${encodeURIComponent(x.so)}" data-bl-${dir}>${dir === 'prev' ? `${icon('chevron-left', 'ic-sm')}Điều ${escapeHtml(x.so)}` : `Điều ${escapeHtml(x.so)}${icon('arrow-right', 'ic-sm')}`}</a>` : '<span></span>';
+    x ? `<a class="btn btn-sm ${dir === 'next' ? 'bl-next' : ''}" href="${PFX}${encodeURIComponent(x.so)}" data-bl-${dir}>${dir === 'prev' ? `${icon('chevron-left', 'ic-sm')}Điều ${escapeHtml(x.so)}` : `Điều ${escapeHtml(x.so)}${icon('arrow-right', 'ic-sm')}`}</a>` : '<span></span>';
   return `<nav class="bl-nav" aria-label="Chuyển điều">${link(prev, 'prev')}${link(next, 'next')}</nav>`;
 }
 
 export function render(ctx, params = []) {
   const root = ctx.view;
   let size = Math.min(26, Math.max(15, +store.get(SIZE_KEY, 19) || 19));
-  let book = currentBook();
+  // Sách theo bộ luật: #binh-luan/blhs-2026/<số>; không ghi thì sách của bộ luật đang chọn (nếu đã nạp), còn lại BLHS 2015.
+  let ed = BOOK_EDS.some((e) => e.id === params[0]) ? params[0] : '';
+  if (ed) params = params.slice(1);
+  const pickEd = () => ed || (bookFor(bookEdOf(edition())) ? bookEdOf(edition()) : 'blhs-2015');
+  let book = bookFor(pickEd());
+
+  const edsHtml = (cur) => `<nav class="bl-eds" aria-label="Sách bình luận theo bộ luật">${BOOK_EDS.map(
+    (e) => `<a href="#binh-luan/${e.id}" ${e.id === cur ? 'aria-current="page"' : ''}><span class="bl-eds-w">Sách </span>${escapeHtml(e.ngan)}${bookFor(e.id) ? '' : ' <span class="badge">Chưa nạp</span>'}</a>`,
+  ).join('')}</nav>`;
 
   const draw = () => {
-    book = currentBook();
+    const cur0 = pickEd();
+    PFX = cur0 === 'blhs-2015' ? '#binh-luan/' : `#binh-luan/${cur0}/`;
+    book = bookFor(cur0);
     const want = params[0] ? decodeURIComponent(params[0]).toLowerCase() : null;
     const cur = book ? book.articles.find((a) => a.so === (want || store.get(LAST_KEY, '1'))) || book.articles[0] : null;
     root.innerHTML = `<div class="page bl-page" style="--bl-size:${size}px">
@@ -102,6 +125,7 @@ export function render(ctx, params = []) {
             : ''
         }
       </div>
+      ${edsHtml(cur0)}
       ${
         book
           ? `<div class="bl-layout">
@@ -112,7 +136,7 @@ export function render(ctx, params = []) {
         </details>
         <div class="bl-main" data-bl-main>${cur ? `${navHtml(book, cur)}${articleHtml(book, cur, { q: lastQuery && !/^\d/.test(lastQuery) ? lastQuery : '' })}${navHtml(book, cur)}` : ''}</div>
       </div>`
-          : emptyHtml()
+          : emptyHtml(cur0)
       }
     </div>`;
     if (cur) store.set(LAST_KEY, cur.so);
@@ -128,7 +152,7 @@ export function render(ctx, params = []) {
       <p class="hint">${res.length ? 'Xếp theo mức khớp: tên điều trước, rồi điều luật, rồi bình luận; cần đủ mọi từ trong cùng một câu, không cần dấu.' : 'Thử bớt từ, bỏ dấu, hoặc gõ số điều (ví dụ 174).'}</p>
       <ul>${res
         .map(
-          (r) => `<li><a href="#binh-luan/${encodeURIComponent(r.so)}"><b>Điều ${escapeHtml(r.so)}.</b> ${markHits(r.ten, q)}</a>${
+          (r) => `<li><a href="${PFX}${encodeURIComponent(r.so)}"><b>Điều ${escapeHtml(r.so)}.</b> ${markHits(r.ten, q)}</a>${
             r.hits > 1 ? `<span class="badge bl-hits">${fmt(r.hits)} chỗ</span>` : ''
           }${r.snippet ? `<p><span class="badge">${where[r.where]}</span> ${markHits(r.snippet, q)}</p>` : ''}</li>`,
         )
@@ -145,7 +169,7 @@ export function render(ctx, params = []) {
         const say = $('[data-bl-say]', root);
         if (say) say.textContent = `Đang đọc “${f.name}” và đối chiếu với bản gốc…`;
         try {
-          const meta = await importBookFile(f);
+          const meta = await importBookFile(f, pickEd());
           toast(`Đã nạp ${fmt(meta.articles)} điều (${fmt(meta.withBl)} điều có bình luận, ${fmt(meta.notes)} chú thích) — đối chiếu khớp ${fmt(meta.lines)}/${fmt(meta.lines)} dòng với bản gốc`, { timeout: 7000 });
           params = [];
           draw();
@@ -166,7 +190,7 @@ export function render(ctx, params = []) {
     );
     $('[data-bl-remove]', root)?.addEventListener('click', async () => {
       if (!(await ctx.confirm('Gỡ sách Bình luận khỏi máy này? Muốn đọc lại phải nạp lại tệp sách.', { title: 'Gỡ sách Bình luận', okText: 'Gỡ sách', danger: true }))) return;
-      await removeBook();
+      await removeBook(pickEd());
       toast('Đã gỡ sách Bình luận khỏi máy này');
       draw();
     });
@@ -178,7 +202,7 @@ export function render(ctx, params = []) {
       const num = /^(?:điều|dieu|đ\.?)?\s*(\d{1,3}[a-zđ]?)$/i.exec(q);
       if (num) {
         const a = book.articles.find((x) => x.so === num[1].toLowerCase());
-        if (a) return ctx.navigate(`#binh-luan/${encodeURIComponent(a.so)}`);
+        if (a) return ctx.navigate(`${PFX}${encodeURIComponent(a.so)}`);
         return warnMissing(`Sách không có Điều ${num[1]}`);
       }
       if (q.length < 2) return;
@@ -251,8 +275,6 @@ export function render(ctx, params = []) {
     $(`#${CSS.escape(a.getAttribute('href').slice(1))}`, root)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
 
-  if (!book) {
-    root.innerHTML = '<div class="page"><p class="hint">Đang mở sách…</p></div>';
-    loadBook().then(draw);
-  } else draw();
+  root.innerHTML = '<div class="page"><p class="hint">Đang mở sách…</p></div>';
+  loadBook().then(draw);
 }
