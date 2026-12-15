@@ -1,7 +1,7 @@
 // Service worker: cho phép dùng ngoại tuyến và cập nhật phiên bản mới.
 // Khi phát hành bản mới, VERSION thay đổi → trình duyệt cài service worker mới → ứng dụng báo "Có bản cập nhật".
 // Dữ liệu người dùng nằm trong localStorage, không bị ảnh hưởng khi cập nhật.
-const VERSION = '2.56.0';
+const VERSION = '2.56.1';
 const CACHE = `tlvb-${VERSION}`;
 const CORE = [
   './',
@@ -33,6 +33,9 @@ const fresh = (req) => fetch(new Request(req, { cache: 'reload' }));
 const clean = async (res) => (res.redirected ? new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
 
 self.addEventListener('install', (e) => {
+  // Thay ngay service worker cũ: bản cũ còn giữ quyền sẽ trả tệp cũ trong bộ nhớ đệm lẫn với tệp mới từ máy chủ
+  // (mô-đun cũ thiếu hàm mà mô-đun mới cần → trang trắng). Bản mới lấy mạng trước nên không còn lẫn phiên bản.
+  self.skipWaiting();
   e.waitUntil(
     caches
       .open(CACHE)
@@ -63,17 +66,33 @@ self.addEventListener('fetch', (e) => {
   // Gói biểu mẫu lớn (~5 MB) chỉ tải một lần rồi lưu trong IndexedDB, không giữ thêm bản trong bộ nhớ đệm.
   if (url.pathname.includes('/assets/mau/')) return;
   if (req.mode === 'navigate') {
-    // Trang HTML: ưu tiên bản trong bộ nhớ đệm của phiên bản hiện tại, dự phòng mạng.
-    e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => hit || fetch(req).catch(() => caches.match('app.html'))));
+    // Trang HTML: lấy từ máy chủ (luôn đúng bản đang phát hành); mất mạng thì dùng bản đã lưu.
+    e.respondWith(
+      online(fetch(req)).catch(async () => {
+        const c = await caches.open(CACHE);
+        return (await c.match(req, { ignoreSearch: true })) || (await c.match(new URL(req.url).pathname.startsWith('/app') ? 'app.html' : './')) || (await c.match('app.html')) || Response.error();
+      }),
+    );
     return;
   }
+  // Tệp mã, dữ liệu: lấy từ máy chủ (hỏi lại máy chủ, không đổi thì nhận 304, rất nhẹ) để mọi tệp cùng một bản;
+  // lưu bản vừa tải để dùng khi mất mạng hoặc máy chủ không trả lời kịp.
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      const hit = await cache.match(req);
-      if (hit) return hit;
-      const res = await fetch(new Request(req, { cache: 'no-cache' }));
-      if (res.ok && res.type === 'basic') clean(res.clone()).then((r) => cache.put(req, r)).catch(() => {});
-      return res;
+      try {
+        const res = await online(fetch(new Request(req, { cache: 'no-cache' })));
+        if (res.ok && res.type === 'basic') clean(res.clone()).then((r) => cache.put(req, r)).catch(() => {});
+        return res;
+      } catch (err) {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        throw err;
+      }
     }),
   );
 });
+
+// Mạng quá chậm (quá 8 giây) thì coi như mất mạng để dùng bản đã lưu.
+function online(p) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))]);
+}

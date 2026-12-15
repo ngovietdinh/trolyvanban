@@ -16,6 +16,40 @@
   <script>
     try { const t = localStorage.getItem('tlvb:theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch {}
   </script>
+  <script>
+    // Trình duyệt còn giữ tệp của bản cũ lẫn với bản mới (mô-đun thiếu hàm, không tải được mô-đun) → gỡ service worker,
+    // xóa bộ nhớ đệm của ứng dụng (dữ liệu, tài khoản giữ nguyên) rồi tải lại một lần; vẫn lỗi thì hiện thông báo kèm nút.
+    (() => {
+      const K = 'tlvb:boot-heal';
+      const BAD = /does not provide an export named|Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unexpected token '<'/i;
+      const clear = async () => {
+        try { for (const r of (await navigator.serviceWorker?.getRegistrations?.()) || []) await r.unregister(); } catch {}
+        try { for (const k of await caches.keys()) if (k.startsWith('tlvb-')) await caches.delete(k); } catch {}
+      };
+      const show = (msg) => {
+        if (document.getElementById('boot-heal')) return;
+        const box = document.createElement('div');
+        box.id = 'boot-heal';
+        box.setAttribute('role', 'alert');
+        box.style.cssText = 'position:fixed;inset:auto 16px 16px 16px;max-width:520px;margin:0 auto;z-index:9999;padding:16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--text);font:15px/1.5 system-ui,sans-serif';
+        box.innerHTML = '<strong>Chưa tải được đầy đủ bản mới.</strong><p style="margin:6px 0 12px;color:var(--text-2)">Dữ liệu và tài khoản của bạn vẫn còn. Bấm Tải lại; vẫn không được thì kiểm tra mạng rồi thử lại.</p><p style="margin:0 0 12px;color:var(--text-2);font-size:13px"></p><button type="button" class="btn btn-primary" style="min-height:44px">Tải lại</button>';
+        box.querySelector('p + p').textContent = 'Chi tiết: ' + String(msg || '').slice(0, 200);
+        box.querySelector('button').onclick = async () => { await clear(); location.reload(); };
+        (document.body || document.documentElement).append(box);
+      };
+      const heal = async (msg) => {
+        if (!BAD.test(msg || '')) return;
+        let last = 0;
+        try { last = +sessionStorage.getItem(K) || 0; } catch {}
+        if (Date.now() - last < 60000) return show(msg);
+        try { sessionStorage.setItem(K, String(Date.now())); } catch {}
+        await clear();
+        location.reload();
+      };
+      addEventListener('error', (e) => heal(e.message || e.error?.message));
+      addEventListener('unhandledrejection', (e) => heal(e.reason?.message || String(e.reason)));
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>

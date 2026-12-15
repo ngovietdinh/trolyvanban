@@ -1,8 +1,8 @@
 {
-  "version": "2.56.0",
+  "version": "2.56.1",
   "date": "2026-12-15",
   "notes": [
-    "Biểu mẫu tố tụng: có sẵn bộ 309 mẫu chính thức TT 128/2025/TT-BCA, bấm Nạp bộ mẫu TT 128 có sẵn là dùng được, không cần giữ tệp .zip",
-    "Vẫn nạp được gói tự dựng bằng Nạp từ tệp .zip; báo rõ khi mất mạng hoặc trình duyệt không cho lưu"
+    "Sửa lỗi trang trắng sau khi lên bản mới: trình duyệt còn giữ tệp của bản cũ lẫn với bản mới; nay luôn lấy bản mới khi có mạng, bản lưu chỉ dùng khi mất mạng",
+    "Nếu vẫn gặp tệp cũ, phần mềm tự dọn bộ nhớ đệm (giữ nguyên dữ liệu, tài khoản) và tải lại; không được thì hiện thông báo kèm nút Tải lại"
   ]
 }
