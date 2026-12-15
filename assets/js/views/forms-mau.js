@@ -23,16 +23,38 @@ export function mauFormOf(meta, id) {
   return meta?.forms?.find((f) => f.id === id) || null;
 }
 
+/** Gói 309 mẫu TT 128/2025/TT-BCA đi kèm phần mềm (văn bản nhà nước, nạp bằng một nút). */
+export const BUILTIN_PACK = 'assets/mau/mau-pack-TT128.zip';
+
 /** Nút/ô nạp gói mẫu: chọn tệp .zip do công cụ dựng gói tạo ra. */
-export function importButtonHtml(label = 'Nạp gói mẫu chính thức') {
-  return `<label class="btn btn-sm btn-primary tt-import">${icon('upload', 'ic-sm')}${escapeHtml(label)}<input type="file" accept=".zip,application/zip" hidden data-mau-import /></label>`;
+export function importButtonHtml(label = 'Nạp gói mẫu chính thức', primary = true) {
+  return `<label class="btn btn-sm ${primary ? 'btn-primary' : 'btn-ghost'} tt-import">${icon('upload', 'ic-sm')}${escapeHtml(label)}<input type="file" accept=".zip,application/zip" hidden data-mau-import /></label>`;
+}
+
+/** Nút nạp bộ mẫu TT 128 có sẵn trong phần mềm. */
+export function builtinButtonHtml() {
+  return `<button type="button" class="btn btn-sm btn-primary" data-mau-builtin>${icon('download', 'ic-sm')}<span>Nạp bộ mẫu TT 128 có sẵn</span></button>`;
+}
+
+/** Tải gói mẫu đi kèm phần mềm rồi lưu vào máy (tài khoản hiện tại). */
+export async function importBuiltinPack() {
+  let res;
+  try {
+    res = await fetch(BUILTIN_PACK);
+  } catch {
+    throw new Error('Không tải được bộ mẫu: kiểm tra kết nối mạng rồi bấm lại.');
+  }
+  if (!res.ok) throw new Error(`Không tải được bộ mẫu (mã ${res.status}): tải lại trang rồi bấm lại.`);
+  const pack = await readPack(await res.arrayBuffer());
+  await mauDb.save(pack);
+  return pack.meta;
 }
 
 /** Danh mục chính thức trong thanh bên: 13 nhóm theo Danh mục ban hành kèm Thông tư. */
 export function mauListHtml({ meta, q, open, activeId, xaOnly }) {
   const head = `<div class="tt-mau-title">${icon('file', 'ic-sm')}<span>Mẫu chính thức TT 128/2025/TT-BCA</span>${meta ? `<small>${meta.count}</small>` : ''}</div>`;
   if (!meta) {
-    return `${head}<div class="tt-mau-empty"><p>Chưa nạp bộ mẫu Word chính thức. Gói mẫu được lưu <b>trên máy bạn</b> (không nằm trong phần mềm hay kho mã nguồn công khai).</p>${importButtonHtml()}</div>`;
+    return `${head}<div class="tt-mau-empty"><p>Chưa nạp bộ mẫu Word chính thức. Bấm nút dưới để nạp 309 mẫu có sẵn; gói lưu <b>trên máy bạn</b>, tách theo từng tài khoản.</p><div class="inline">${builtinButtonHtml()}${importButtonHtml('Nạp từ tệp .zip', false)}</div></div>`;
   }
   const filter = `<label class="tt-mau-xa"><input type="checkbox" data-mau-xa ${xaOnly ? 'checked' : ''} />Chỉ mẫu Công an cấp xã được dùng</label>`;
   let html = head + filter;
@@ -53,8 +75,8 @@ export function mauOverviewHtml(meta) {
   if (!meta) {
     return `<div class="tt-mau-card"><h2>Bộ biểu mẫu Word chính thức (Thông tư 128/2025/TT-BCA)</h2>
       <p>Nạp một lần gói mẫu để dùng toàn bộ biểu mẫu điều tra hình sự theo đúng bố cục file gốc. Phần mềm tự nhận diện các dòng chấm “……”, điền từ hồ sơ vụ án (cơ quan, người, tội danh, ngày tháng) rồi xuất Word.</p>
-      <ul><li>Gói mẫu <b>chỉ lưu trên máy</b>, tách theo từng tài khoản; không đưa lên GitHub, không nằm trong bản cài đặt.</li><li>Tạo gói từ thư mục các tệp Word bằng <code>node scripts/build-mau-pack.mjs</code> (xem hướng dẫn trong README), hoặc nhận tệp gói đã dựng sẵn.</li></ul>
-      <div class="inline">${importButtonHtml()}</div></div>`;
+      <ul><li>Phần mềm có sẵn gói 309 mẫu ban hành kèm Thông tư: bấm <b>Nạp bộ mẫu TT 128 có sẵn</b> (khoảng 5 MB) là dùng được.</li><li>Gói nạp xong <b>lưu trên máy</b>, tách theo từng tài khoản. Có gói tự dựng thì chọn <b>Nạp từ tệp .zip</b> (tạo bằng <code>node scripts/build-mau-pack.mjs</code>, xem README).</li></ul>
+      <div class="inline">${builtinButtonHtml()}${importButtonHtml('Nạp từ tệp .zip', false)}</div></div>`;
   }
   const missing = (meta.missing || []).map((m) => m.so).join(', ');
   return `<div class="tt-mau-card"><h2>Biểu mẫu chính thức đã nạp: ${meta.count} mẫu</h2>

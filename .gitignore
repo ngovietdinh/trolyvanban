@@ -6,6 +6,8 @@ desktop/web/
 desktop/dist/
 # Gói biểu mẫu chính thức là dữ liệu riêng của người dùng — không đưa lên kho công khai.
 mau-pack*.zip
+# Gói 309 mẫu TT 128/2025/TT-BCA (văn bản nhà nước) đi kèm phần mềm từ v2.56, theo yêu cầu người dùng.
+!assets/mau/mau-pack-TT128.zip
 *.zip.report.json
 bieu-mau-docx/
 

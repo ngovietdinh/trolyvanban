@@ -593,7 +593,7 @@ export const GUIDES = [
     time: '3 phút',
     when: ['Cần lập lệnh, quyết định, biên bản tố tụng', 'Muốn văn bản tự lấy nhân thân, số vụ án từ hồ sơ'],
     steps: [
-      { t: 'Nạp bộ mẫu chính thức (một lần)', d: 'Bấm [[Nạp gói mẫu chính thức]] và chọn tệp gói (.zip) do công cụ dựng gói tạo từ thư mục các tệp Word của Thông tư 128/2025/TT-BCA. Gói **chỉ lưu trên máy bạn**, tách theo tài khoản; không nằm trong phần mềm hay kho mã nguồn công khai. Sau đó danh mục hiện 13 nhóm theo Danh mục của Thông tư; có thể lọc **mẫu Công an cấp xã được dùng**.' },
+      { t: 'Nạp bộ mẫu chính thức (một lần)', d: 'Bấm [[Nạp bộ mẫu TT 128 có sẵn]] để nạp 309 mẫu đi kèm phần mềm (khoảng 5 MB), hoặc [[Nạp từ tệp .zip]] nếu có gói tự dựng. Gói **lưu trên máy bạn**, tách theo tài khoản. Sau đó danh mục hiện 13 nhóm theo Danh mục của Thông tư; có thể lọc **mẫu Công an cấp xã được dùng**.' },
       { t: 'Tìm mẫu', d: 'Gõ **số mẫu** (27, 02A…) hoặc tên mẫu vào ô [[Tìm biểu mẫu: khám xét, tạm giam…]] (không cần dấu); hoặc mở nhóm ở cột trái. Mẫu cũ trong phần mềm nằm ở phần cuối danh mục.' },
       { t: 'Chọn hồ sơ và người liên quan', d: 'Chọn [[Hồ sơ vụ án]] và [[Người liên quan]] (bị can, người làm chứng…) — các ô họ tên, ngày sinh, nơi cư trú, điều luật, cơ quan được điền sẵn.' },
       { t: 'Điền phần còn lại', d: 'Số văn bản, ngày, lý do, nội dung… Ô dài có nút [[AI soạn]] ở mẫu cũ (cần quyền AI trong Tố tụng). Với mẫu chính thức, mỗi chỗ chấm “……” của file gốc là một ô: để trống thì **giữ nguyên dòng chấm** để điền tay; mẫu có nhiều người (người bị bắt, người chứng kiến…) hiện ô chọn **từng người** từ hồ sơ; số văn bản không tự sinh.' },

@@ -1,7 +1,7 @@
 // Service worker: cho phép dùng ngoại tuyến và cập nhật phiên bản mới.
 // Khi phát hành bản mới, VERSION thay đổi → trình duyệt cài service worker mới → ứng dụng báo "Có bản cập nhật".
 // Dữ liệu người dùng nằm trong localStorage, không bị ảnh hưởng khi cập nhật.
-const VERSION = '2.55.0';
+const VERSION = '2.56.0';
 const CACHE = `tlvb-${VERSION}`;
 const CORE = [
   './',
@@ -60,6 +60,8 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   // Tệp phiên bản luôn lấy từ mạng để phát hiện bản mới.
   if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('/sw.js')) return;
+  // Gói biểu mẫu lớn (~5 MB) chỉ tải một lần rồi lưu trong IndexedDB, không giữ thêm bản trong bộ nhớ đệm.
+  if (url.pathname.includes('/assets/mau/')) return;
   if (req.mode === 'navigate') {
     // Trang HTML: ưu tiên bản trong bộ nhớ đệm của phiên bản hiện tại, dự phòng mạng.
     e.respondWith(caches.open(CACHE).then((c) => c.match(req, { ignoreSearch: true })).then((hit) => hit || fetch(req).catch(() => caches.match('app.html'))));

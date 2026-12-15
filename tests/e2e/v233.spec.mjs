@@ -20,8 +20,8 @@ test.describe('v2.33 — biểu mẫu chính thức TT 128/2025/TT-BCA nạp t�
     const t = trackErrors(page);
     await freshApp(page, '#forms');
     const card = page.locator('.tt-mau-card').first();
-    await expect(card).toContainText('chỉ lưu trên máy');
-    await expect(card).toContainText('không đưa lên GitHub');
+    await expect(card).toContainText('lưu trên máy');
+    await expect(card.locator('[data-mau-builtin]')).toBeVisible();
     await page.setInputFiles('[data-mau-import]', await syntheticPack());
     await expect(page.locator('.toast').filter({ hasText: 'Đã nạp 3 biểu mẫu chính thức' })).toBeVisible();
     await expect(page.locator('.tt-mau-title').first()).toContainText('Mẫu chính thức TT 128/2025/TT-BCA');
@@ -79,7 +79,7 @@ test.describe('v2.33 — biểu mẫu chính thức TT 128/2025/TT-BCA nạp t�
     page.once('dialog', (d) => d.accept());
     await page.goto('/app.html#forms');
     await page.click('[data-mau-remove]');
-    await expect(page.locator('.tt-mau-card').first()).toContainText('chỉ lưu trên máy');
+    await expect(page.locator('.tt-mau-card').first()).toContainText('lưu trên máy');
     t.assertClean();
   });
 });

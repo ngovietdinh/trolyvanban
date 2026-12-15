@@ -10,7 +10,7 @@ import { INVESTIGATOR_SYSTEM } from '../legal/assist.js';
 import { store } from '../lib/store.js';
 import { mobilePanes } from '../lib/panes.js';
 import { deleteWithUndo, repoOps } from '../lib/undo-delete.js';
-import { isMauId, loadMauMeta, mauFormOf, mauListHtml, mauOverviewHtml, importPackFile, mountMauEditor } from './forms-mau.js';
+import { isMauId, loadMauMeta, mauFormOf, mauListHtml, mauOverviewHtml, importPackFile, importBuiltinPack, mountMauEditor } from './forms-mau.js';
 import { mauDb, exportPack } from '../legal/mau-pack.js';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -363,13 +363,33 @@ export function render(ctx, params = []) {
     }
   });
   root.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-mau-builtin]');
+    if (!btn || btn.disabled) return;
+    const btns = [...root.querySelectorAll('[data-mau-builtin]')];
+    const label = btn.querySelector('span').textContent;
+    const busy = (on) => btns.forEach((b) => {
+      b.disabled = on;
+      b.querySelector('span').textContent = on ? 'Đang nạp bộ mẫu…' : label;
+    });
+    busy(true);
+    try {
+      mauMeta = await importBuiltinPack();
+      toast(`Đã nạp ${mauMeta.count} biểu mẫu chính thức vào máy này`);
+      renderList();
+      showMain();
+    } catch (err) {
+      toast(errText(err, 'Không nạp được bộ mẫu.'), { type: 'error', timeout: 6000 });
+      busy(false);
+    }
+  });
+  root.addEventListener('click', async (e) => {
     const exp = e.target.closest('[data-mau-export]');
     if (!exp) return;
     exp.disabled = true;
     try {
       const bytes = await exportPack();
       downloadBlob(bytes, `mau-pack-TT128-${mauMeta?.count || ''}-mau.zip`, 'application/zip');
-      toast('Đã tải gói biểu mẫu — nạp lại ở trang khác bằng nút Nạp gói mẫu chính thức');
+      toast('Đã tải gói biểu mẫu — nạp lại ở trang khác bằng nút Nạp từ tệp .zip');
     } catch (err) {
       toast(errText(err, 'Không tải được gói biểu mẫu.'), { type: 'error', timeout: 6000 });
     } finally {
