@@ -36,3 +36,15 @@ test.describe('v2.56 — nạp bộ mẫu TT 128 có sẵn', () => {
     await expect(page.locator('[data-mau-builtin]').first()).toBeEnabled();
   });
 });
+
+test('biểu tượng màn hình chính: ảnh PNG cho iPhone (apple-touch-icon) và Android (manifest 192, 512, maskable)', async ({ page, request }) => {
+  for (const u of ['/index.html', '/app.html']) {
+    await page.goto(u);
+    const href = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
+    expect((await request.get('/' + href)).headers()['content-type']).toContain('image/png');
+  }
+  const man = await (await request.get('/manifest.webmanifest')).json();
+  const sizes = man.icons.filter((i) => i.type === 'image/png').map((i) => `${i.sizes}:${i.purpose}`);
+  expect(sizes).toEqual(expect.arrayContaining(['192x192:any', '512x512:any', '512x512:maskable']));
+  for (const i of man.icons) expect((await request.get('/' + i.src)).ok()).toBe(true);
+});

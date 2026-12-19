@@ -1,8 +1,7 @@
 {
-  "version": "2.56.1",
-  "date": "2026-12-15",
+  "version": "2.56.2",
+  "date": "2026-12-19",
   "notes": [
-    "Sửa lỗi trang trắng sau khi lên bản mới: trình duyệt còn giữ tệp của bản cũ lẫn với bản mới; nay luôn lấy bản mới khi có mạng, bản lưu chỉ dùng khi mất mạng",
-    "Nếu vẫn gặp tệp cũ, phần mềm tự dọn bộ nhớ đệm (giữ nguyên dữ liệu, tài khoản) và tải lại; không được thì hiện thông báo kèm nút Tải lại"
+    "Biểu tượng VB hiện đúng khi lưu trang ra màn hình chính điện thoại (iPhone: Thêm vào MH chính; Android: Cài ứng dụng / Thêm vào MH chính)"
   ]
 }
