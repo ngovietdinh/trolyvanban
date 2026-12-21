@@ -30,6 +30,7 @@
       "main.cjs",
       "preload.cjs",
       "updater.cjs",
+      "files.cjs",
       "security-forced.json",
       "build/icon.png",
       "web/**/*",

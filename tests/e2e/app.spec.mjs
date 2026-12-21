@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { trackErrors, mockClaude, freshApp, setApiKey, loginAs, SUPER } from './helpers.mjs';
+import { trackErrors, mockClaude, freshApp, setApiKey, loginAs, SUPER, clickNav } from './helpers.mjs';
 import { docxToText, buildDocx } from '../../assets/js/lib/docx.js';
 import { buildDocument, sampleValues } from '../../assets/js/lib/doc-types.js';
 
@@ -22,7 +22,7 @@ test.describe('Không gian làm việc', () => {
       ['settings', 'Cài đặt'],
       ['dashboard', 'Tổng quan'],
     ]) {
-      await page.locator(`.sidebar [data-nav="${nav}"]`).click();
+      await clickNav(page, nav);
       await expect(page.locator('[data-view-title]')).toHaveText(title);
       await expect(page.locator(`.sidebar [data-nav="${nav}"]`)).toHaveAttribute('aria-current', 'page');
     }
@@ -141,7 +141,7 @@ test.describe('Không gian làm việc', () => {
     await page.locator('[data-sample]').click();
     await page.locator('[data-save]').click();
     for (const v of ['docs', 'dashboard', 'docs', 'templates', 'docs']) {
-      await page.locator(`.sidebar [data-nav="${v}"]`).click();
+      await clickNav(page, v);
     }
     await page.locator('[data-act="dup"]').click();
     await expect(page.locator('.doc-item')).toHaveCount(2);

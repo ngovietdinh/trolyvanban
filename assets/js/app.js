@@ -37,6 +37,7 @@ import * as statements from './views/statements.js';
 import * as security from './views/security.js';
 import * as binhLuan from './views/binh-luan.js';
 import * as boLuat from './views/bo-luat.js';
+import * as taiLieuMay from './views/tai-lieu-may.js';
 import * as traCuu from './views/tra-cuu.js';
 import * as toaAn from './views/toa-an.js';
 import * as coQuan from './views/co-quan.js';
@@ -64,6 +65,7 @@ const ROUTES = {
   forms: { mod: forms, title: 'Biểu mẫu tố tụng', perm: 'legal' },
   'binh-luan': { mod: binhLuan, title: 'Bình luận Bộ luật Hình sự', perm: 'legal' },
   'bo-luat': { mod: boLuat, title: 'Bộ luật Hình sự các thời kỳ', perm: 'legal' },
+  'tai-lieu-may': { mod: taiLieuMay, title: 'Tài liệu trên máy', perm: 'docs' },
   'toa-an': { mod: toaAn, title: 'Tòa án — hồ sơ xét xử', perm: 'legal' },
   kho: { mod: kho, title: 'Kho hồ sơ & Trợ lý AI', perm: 'legal' },
   chat: { mod: chat, title: 'Trợ lý AI', perm: 'docs' },
@@ -292,13 +294,15 @@ function route() {
   document.title = `${r.title} — Trợ Lý Văn Bản AI`;
   $('[data-view-title]').textContent = r.title;
   // Mục con có đường dẫn riêng (vd. toa-an/kho-ban-an); còn lại tô sáng theo tên màn hình.
-  const subKey = params[0] && $(`[data-nav="${name}/${params[0]}"]`) ? `${name}/${params[0]}` : name;
+  // Thông tư liên tịch (#bo-luat/ttlt-…) thuộc mục Văn bản phối hợp VKS.
+  const subKey = name === 'bo-luat' && /^ttlt-/.test(params[0] || '') ? 'bo-luat/vks' : params[0] && $(`[data-nav="${name}/${params[0]}"]`) ? `${name}/${params[0]}` : name;
   $$('[data-nav]').forEach((a) => {
     const active = a.dataset.nav === subKey || (name === 'tpl' && a.dataset.nav === 'templates');
     a.classList.toggle('active', active);
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
+  syncNavGroups(true);
   closeSidebar();
   refreshChrome();
   routeEditionPick($('[data-edition-pick]'), denied || agencyNext != null ? '' : name);
@@ -395,6 +399,9 @@ function refreshChrome() {
     a.hidden = !!(r?.perm && !user.permSet.has(r.perm));
   });
   $$('[data-perm-section]').forEach((el) => (el.hidden = !user.permSet.has(el.dataset.permSection)));
+  $$('[data-desktop-only]').forEach((el) => {
+    if (!isDesktop) el.hidden = true;
+  });
   // Mục riêng của từng cơ quan: chỉ hiện mục của cơ quan đang chọn.
   const ag = user.permSet.has('legal') ? currentAgency() : null;
   $$('.sidebar [data-agency]').forEach((el) => {
@@ -411,6 +418,7 @@ function refreshChrome() {
   document.body.dataset.currentAgency = ag || '';
   document.documentElement.dataset.agency = ag || '';
   $$('[data-need-perm]').forEach((el) => (el.hidden = !user.permSet.has(el.dataset.needPerm)));
+  syncNavGroups(false);
   const st = $('[data-ai-status]');
   const ai = ctx.ai();
   st.classList.toggle('on', !!ai);
@@ -551,6 +559,43 @@ function closeSidebar() {
   sidebar.classList.remove('open');
 }
 $('[data-sidebar-open]').addEventListener('click', () => sidebar.classList.add('open'));
+
+/* ---------- Nhóm thanh menu: bấm tên nhóm để sổ ra / thu lại; nhóm có trang đang mở luôn sổ; ghi nhớ trên máy ---------- */
+const SBG_KEY = 'tlvb:sb-groups';
+const readGroups = () => {
+  try {
+    return JSON.parse(localStorage.getItem(SBG_KEY) || '{}') || {};
+  } catch {
+    return {};
+  }
+};
+function setGroupOpen(g, open) {
+  g.classList.toggle('open', open);
+  $('.sb-group-btn', g).setAttribute('aria-expanded', String(open));
+}
+/** Ẩn nhóm không còn mục nào hiện; `route`: mở nhóm chứa trang đang mở và các nhóm đã ghi nhớ. */
+function syncNavGroups(route) {
+  const saved = readGroups();
+  $$('.sb-group').forEach((g) => {
+    const links = $$('.sb-group-items > a', g);
+    g.hidden = links.every((a) => a.hidden);
+    const active = links.some((a) => a.classList.contains('active') && !a.hidden);
+    g.classList.toggle('has-active', active);
+    if (route) setGroupOpen(g, active || !!saved[g.dataset.sbGroup]);
+  });
+}
+$$('[data-sb-toggle]').forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const g = btn.closest('.sb-group');
+    const open = !g.classList.contains('open');
+    setGroupOpen(g, open);
+    const saved = readGroups();
+    saved[g.dataset.sbGroup] = open;
+    try {
+      localStorage.setItem(SBG_KEY, JSON.stringify(saved));
+    } catch {}
+  }),
+);
 
 /* ---------- Thu gọn thanh menu (máy tính): chỉ còn biểu tượng, rê chuột hiện tên; ghi nhớ trên máy ---------- */
 const SB_KEY = 'tlvb:sb-collapsed';

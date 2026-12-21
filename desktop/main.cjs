@@ -12,6 +12,7 @@ const ORIGIN = `${SCHEME}://${HOST}`;
 const WEB = path.join(__dirname, 'web');
 const { createUpdater, WATCHDOG_MS } = require('./updater.cjs');
 const updater = createUpdater(WEB);
+const { createFiles } = require('./files.cjs');
 
 /* ---------------- Chế độ bảo mật ở tầng ứng dụng ----------------
  * Mã web báo chính sách (lib/security.js → tlvb:security-set); vỏ ứng dụng lưu vào security.json để áp dụng ngay
@@ -452,6 +453,9 @@ if (!app.requestSingleInstanceLock()) {
     guardNetwork(session.defaultSession);
     allowCorsForApp(session.defaultSession);
     bindUpdater();
+    // Tài liệu trên máy: chỉ đọc trong các thư mục người dùng đã chọn (desktop/files.cjs).
+    const files = createFiles({ userData: app.getPath('userData'), dialog, shell, isTrusted: (e) => String(e.senderFrame?.url || '').startsWith(ORIGIN) });
+    for (const [ch, fn] of Object.entries(files.handlers)) ipcMain.handle(ch, fn);
     buildMenu();
     createWindow();
     app.on('activate', () => {

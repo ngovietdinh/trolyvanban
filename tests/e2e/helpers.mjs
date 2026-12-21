@@ -155,3 +155,22 @@ export async function pickAll(page) {
   await b.click();
   await expect(page.locator('[data-pick-all]')).toHaveCount(0);
 }
+
+/** Mục thanh bên được phép hiện theo quyền / cơ quan (không tính nhóm đang thu gọn). */
+export const navAllowed = (page, nav) =>
+  page.evaluate((n) => {
+    const a = document.querySelector(`.sidebar [data-nav="${n}"]`);
+    return !!a && !a.hidden && !a.closest('.sb-group')?.hidden;
+  }, nav);
+export async function expectNav(page, nav, shown) {
+  await expect.poll(() => navAllowed(page, nav), { message: `mục ${nav} ${shown ? 'phải hiện' : 'phải ẩn'}` }).toBe(shown);
+}
+/** Bấm một mục thanh bên: sổ nhóm chứa mục nếu đang thu gọn. */
+export async function clickNav(page, nav, scope = '.sidebar') {
+  const a = page.locator(`${scope} [data-nav="${nav}"]`);
+  const btn = a.locator("xpath=ancestor::div[contains(concat(' ', @class, ' '), ' sb-group ')][1]/button");
+  if ((await btn.count()) && (await btn.getAttribute('aria-expanded')) === 'false') await btn.click();
+  await a.click();
+  // Chờ điều hướng xong (nhóm sổ / thu theo màn hình mới) trước thao tác tiếp theo.
+  await expect(a).toHaveAttribute('aria-current', 'page');
+}

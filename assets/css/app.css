@@ -115,6 +115,34 @@ body.sb-collapsed .sb-grip {
   font-weight: 700;
   color: var(--text-2);
 }
+.sb-group { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.sb-group-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  height: 38px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sb-group-btn span { flex: 1; min-width: 0; }
+.sb-group-btn .sb-chev { width: 16px; height: 16px; color: var(--text-3); }
+.sb-group.open > .sb-group-btn .sb-chev { transform: rotate(180deg); }
+.sb-group-btn:hover { background: rgba(var(--hi), calc(0.6 * var(--gk))); color: var(--text); }
+.sb-group-btn:focus-visible { outline: 2px solid var(--force-red); outline-offset: -2px; }
+.sb-group.has-active > .sb-group-btn { color: var(--text); }
+.sb-group-items { display: none; flex-direction: column; gap: 2px; padding-left: 12px; }
+.sb-group.open > .sb-group-items { display: flex; }
+@media (max-width: 760px) { .sb-group-btn { height: 44px; } }
 .sb-nav a,
 .sb-link {
   position: relative;
@@ -3640,6 +3668,10 @@ mark.err-mark.is-ai {
   body.sb-collapsed .sb-nav {
     gap: 4px;
   }
+  /* Thu gọn: không còn chỗ cho tên nhóm — hiện mọi mục, nhóm chỉ còn vạch ngăn. */
+  body.sb-collapsed .sb-group-btn { display: none; }
+  body.sb-collapsed .sb-group { margin-top: 0; padding-top: 6px; border-top: 1px solid var(--line); }
+  body.sb-collapsed .sb-group-items { display: flex; padding-left: 0; gap: 4px; }
   body.sb-collapsed .sb-nav a.active::before,
   body.sb-collapsed .sb-link.active::before {
     left: 0;
@@ -4127,4 +4159,43 @@ body.agency-picking .view {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+}
+
+/* ================= Tài liệu trên máy (bản cài) ================= */
+.tlm-folders { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tlm-folder { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--text-2); text-decoration: none; font-weight: 500; }
+.tlm-folder[aria-current='page'] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tlm-folder:focus-visible, .tlm-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tlm-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; }
+.tlm-root { font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.tlm-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 12px; }
+.tlm-bar .bl-search .input { width: min(360px, 100%); min-height: 40px; }
+.tlm-case { display: grid; gap: 4px; margin: 0; }
+.tlm-case .input { min-height: 40px; max-width: 280px; }
+.tlm-only { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px; color: var(--text-2); }
+.tlm-count { margin: 0 0 6px; font-size: 13px; color: var(--text-2); }
+.tlm-table { width: 100%; }
+.tlm-table td { vertical-align: top; }
+.tlm-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tlm-name { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.tlm-table small { display: block; margin-top: 2px; font-size: 12px; overflow-wrap: anywhere; }
+.tlm-acts { white-space: nowrap; text-align: right; }
+.tlm-acts .btn { margin-left: 4px; }
+@media (max-width: 760px) {
+  .tlm-table thead { display: none; }
+  .tlm-table, .tlm-table tbody { display: block; }
+  .tlm-table tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tlm-table td { border: 0; padding: 0; }
+  .tlm-table td:first-child, .tlm-table td.tlm-acts { grid-column: 1 / -1; }
+  .tlm-table td:not(:first-child):not(.tlm-acts) { font-size: 12px; color: var(--text-2); text-align: left; }
+  .tlm-name { min-height: 44px; }
+  .tlm-acts { white-space: normal; text-align: left; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tlm-acts .btn { margin: 0; min-height: 44px; }
+  .tlm-folder { min-height: 44px; }
+}
+.doc-meta .tlm-name { display: block; }
+.tlm-bar .seg { max-width: 100%; flex-wrap: wrap; }
+.tlm-bar .seg button { white-space: nowrap; flex: none; }
+@media (max-width: 760px) {
+  .tlm-bar .seg button { height: 40px; padding: 0 12px; }
 }

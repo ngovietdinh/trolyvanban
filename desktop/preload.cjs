@@ -33,6 +33,16 @@ contextBridge.exposeInMainWorld(
       },
       remove: () => ipcRenderer.invoke('tlvb:ocr-remove'),
     }),
+    /** Tài liệu trên máy: chỉ đọc trong thư mục người dùng đã chọn bằng hộp chọn (desktop/files.cjs). */
+    files: Object.freeze({
+      pick: () => ipcRenderer.invoke('tlvb:files-pick'),
+      forget: (root) => ipcRenderer.invoke('tlvb:files-forget', String(root)),
+      granted: () => ipcRenderer.invoke('tlvb:files-granted'),
+      list: (root) => ipcRenderer.invoke('tlvb:files-list', String(root)),
+      open: (root, rel) => ipcRenderer.invoke('tlvb:files-open', String(root), String(rel)),
+      show: (root, rel) => ipcRenderer.invoke('tlvb:files-show', String(root), String(rel)),
+      read: (root, rel) => ipcRenderer.invoke('tlvb:files-read', String(root), String(rel)),
+    }),
     /** Cập nhật tại chỗ: chỉ tải các tệp mã web thay đổi. */
     update: Object.freeze({
       check: () => ipcRenderer.invoke('tlvb:update-check'),

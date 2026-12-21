@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { trackErrors, freshApp } from './helpers.mjs';
+import { trackErrors, freshApp, expectNav } from './helpers.mjs';
 import { docxToText } from '../../assets/js/lib/docx.js';
 
 async function setupCase(page) {
@@ -22,7 +22,7 @@ test.describe('Biểu mẫu tố tụng', () => {
   test('danh mục theo giai đoạn, tìm kiếm, mở mẫu', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#forms');
-    await expect(page.locator('[data-nav="forms"]')).toBeVisible();
+    await expectNav(page, 'forms', true);
     await expect(page.locator('.tt-stage-card')).toHaveCount(15);
     await page.fill('[data-q]', 'kham xet');
     await expect(page.locator('.tt-form-item', { hasText: 'Lệnh khám xét người' })).toBeVisible();

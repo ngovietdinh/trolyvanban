@@ -19,8 +19,10 @@ import { qaToText } from '../legal/record.js';
 import { anLeForDieu, findAnLe } from '../legal/an-le-catalog.js';
 import { loadAnLeData, suggestAnLe } from '../legal/an-le-data.js';
 import { openAnLeView, exportAnLeWord, cap1 } from './an-le-view.js';
+import { desktop, isDesktop } from '../lib/platform.js';
+import { linkedFiles } from './tai-lieu-may.js';
 
-const CASE_TABS = ['persons', 'records', 'plans', 'ldocs', 'an-le', 'cross'];
+const CASE_TABS = ['persons', 'records', 'plans', 'ldocs', 'an-le', 'tep-may', 'cross'];
 const cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, '')}…` : s);
 
 /** Nội dung hồ sơ để so với tình huống án lệ: tên vụ, tóm tắt, tên tội danh, hỏi – đáp của mọi biên bản. */
@@ -220,6 +222,7 @@ export function render(ctx, params = []) {
         <button class="tab" role="tab" data-tab="plans" aria-selected="${tab === 'plans'}">Kế hoạch hỏi (${plans.length})</button>
         <button class="tab" role="tab" data-tab="ldocs" aria-selected="${tab === 'ldocs'}">Văn bản tố tụng (${ldocs.length})</button>
         <button class="tab" role="tab" data-tab="an-le" aria-selected="${tab === 'an-le'}">Án lệ liên quan</button>
+        ${isDesktop ? `<button class="tab" role="tab" data-tab="tep-may" aria-selected="${tab === 'tep-may'}">Tệp trên máy (${linkedFiles(c.id).length})</button>` : ''}
         <button class="tab" role="tab" data-tab="cross" aria-selected="${tab === 'cross'}">Đối chiếu lời khai</button>
       </div>
       <section class="panel" data-body></section>
@@ -263,6 +266,25 @@ export function render(ctx, params = []) {
       body.innerHTML = `<div class="panel-head"><h2>${icon('layers', 'ic-sm')}Kế hoạch hỏi</h2><a class="btn btn-sm" href="#legal${c.toiDanh?.[0] ? '/' + c.toiDanh[0] : ''}">${icon('plus', 'ic-sm')}Lập kế hoạch</a></div>${plans.length ? `<ul class="doc-list">${plans.map(planRow).join('')}</ul>` : `<div class="empty"><p>Chưa có kế hoạch hỏi gắn với hồ sơ này.</p></div>`}`;
     } else if (tab === 'an-le') {
       drawAnLe(body, recs);
+    } else if (tab === 'tep-may') {
+      const fl = linkedFiles(c.id);
+      body.innerHTML = `<div class="panel-head"><h2>${icon('hard-drive', 'ic-sm')}Tệp trên máy</h2><a class="btn btn-sm" href="#tai-lieu-may">${icon('plus', 'ic-sm')}Gắn tệp</a></div>${
+        fl.length
+          ? `<ul class="doc-list">${fl.map((f, i) => `<li class="doc-item" data-tep="${i}"><span class="doc-icon">${escapeHtml((f.name.split('.').pop() || 'T').slice(0, 3).toUpperCase())}</span><div class="doc-meta"><button type="button" class="tlm-name" data-tep-open>${escapeHtml(f.name)}</button><small>${escapeHtml(f.root.includes('\\') ? `${f.root}\\${f.rel.replace(/\//g, '\\')}` : `${f.root}/${f.rel}`)}</small></div><button class="btn btn-ghost btn-sm" type="button" data-tep-show>Hiện trong thư mục</button></li>`).join('')}</ul>`
+          : `<div class="empty"><p>Chưa gắn tệp nào trên máy vào hồ sơ này. Mở Tài liệu trên máy, chọn hồ sơ này rồi bấm “Gắn vào hồ sơ” ở tệp cần gắn.</p><a class="btn btn-primary" href="#tai-lieu-may">${icon('hard-drive', 'ic-sm')}Mở Tài liệu trên máy</a></div>`
+      }`;
+      body.addEventListener('click', async (e) => {
+        const li = e.target.closest('[data-tep]');
+        if (!li) return;
+        const f = fl[+li.dataset.tep];
+        try {
+          if (!desktop.files) throw new Error('cần cài lại ứng dụng bản mới');
+          if (e.target.closest('[data-tep-open]')) await desktop.files.open(f.root, f.rel);
+          else if (e.target.closest('[data-tep-show]')) await desktop.files.show(f.root, f.rel);
+        } catch (err) {
+          toast(`Không mở được “${f.name}”: ${err.message} — tệp có thể đã bị đổi tên hoặc chuyển chỗ.`, { type: 'error', timeout: 6000 });
+        }
+      });
     } else {
       body.innerHTML = `<div class="panel-head"><h2>${icon('alert', 'ic-sm')}Đối chiếu mâu thuẫn giữa các lời khai</h2><button class="btn btn-sm btn-primary" type="button" data-cross>${icon('sparkles', 'ic-sm')}Phân tích</button></div><div class="panel-body" data-cross-out><p class="muted">So sánh số tiền, thời gian, diễn biến giữa ${recs.length} biên bản trong hồ sơ để tìm điểm không thống nhất.</p></div>`;
     }

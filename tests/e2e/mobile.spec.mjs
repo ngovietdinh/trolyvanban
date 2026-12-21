@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { trackErrors, freshApp } from './helpers.mjs';
+import { trackErrors, freshApp, clickNav } from './helpers.mjs';
 
 const noHorizontalScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
@@ -25,7 +25,7 @@ test.describe('Giao diện di động', () => {
     await expect(sidebar).not.toHaveClass(/open/);
     await page.locator('[data-sidebar-open]').click();
     await expect(sidebar).toHaveClass(/open/);
-    await sidebar.locator('[data-nav="number"]').click();
+    await clickNav(page, 'number', '#sidebar');
     await expect(sidebar).not.toHaveClass(/open/);
     await expect(page.locator('[data-view-title]')).toHaveText('Số thành chữ');
     expect(await noHorizontalScroll(page)).toBe(true);

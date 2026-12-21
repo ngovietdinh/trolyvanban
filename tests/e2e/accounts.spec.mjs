@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { freshApp, loginAs, setApiKey, mockClaude, mockProviders, trackErrors, SUPER, pickAgency } from './helpers.mjs';
+import { freshApp, loginAs, setApiKey, mockClaude, mockProviders, trackErrors, SUPER, pickAgency, expectNav } from './helpers.mjs';
 
 async function createUser(page, { name, email, password, role }) {
   await page.goto('/app.html#admin');
@@ -35,7 +35,7 @@ test.describe('Tài khoản và phân quyền', () => {
     await page.click('[data-gate-form] button[type="submit"]');
     await expect(page.locator('.shell')).toBeVisible();
     await pickAgency(page, 'cqdt');
-    for (const nav of ['legal', 'interview', 'cases', 'admin', 'compose', 'spell']) await expect(page.locator(`[data-nav="${nav}"]`)).toBeVisible();
+    for (const nav of ['legal', 'interview', 'cases', 'admin', 'compose', 'spell']) await expectNav(page, nav, true);
     // Mật khẩu không lưu dạng rõ
     const raw = await page.evaluate(() => localStorage.getItem('tlvb:users'));
     expect(raw).not.toContain(SUPER.password);
@@ -50,8 +50,8 @@ test.describe('Tài khoản và phân quyền', () => {
     await page.fill('#g-pass', 'matkhau123');
     await page.click('[data-gate-form] button[type="submit"]');
     await expect(page.locator('.shell')).toBeVisible();
-    await expect(page.locator('[data-nav="admin"]')).toBeHidden();
-    await expect(page.locator('[data-nav="legal"]')).toBeHidden();
+    await expectNav(page, 'admin', false);
+    await expectNav(page, 'legal', false);
     await logout(page);
     await page.click('[data-gate-mode="register"]');
     await page.fill('#g-name', SUPER.name);
@@ -67,7 +67,7 @@ test.describe('Tài khoản và phân quyền', () => {
     await page.locator('.modal button[type="submit"]').click();
     await expect(row.locator('[data-pending]')).toHaveCount(0);
     await loginAs(page, 'nam@donvi.vn', 'matkhau123');
-    await expect(page.locator('[data-nav="legal"]')).toBeVisible();
+    await expectNav(page, 'legal', true);
   });
 
   test('tài khoản tự đăng ký chỉ có quyền Người dùng: không thấy Tố tụng, không vào được bằng đường dẫn', async ({ page }) => {
@@ -79,7 +79,7 @@ test.describe('Tài khoản và phân quyền', () => {
     await page.fill('#g-pass', 'matkhau123');
     await page.click('[data-gate-form] button[type="submit"]');
     await expect(page.locator('.shell')).toBeVisible();
-    for (const nav of ['legal', 'interview', 'cases', 'admin']) await expect(page.locator(`[data-nav="${nav}"]`)).toBeHidden();
+    for (const nav of ['legal', 'interview', 'cases', 'admin']) await expectNav(page, nav, false);
     await expect(page.locator('[data-perm-section="legal"]:visible')).toHaveCount(0);
     await expect(page.locator('.legal-promo')).toHaveCount(0);
     for (const hash of ['#legal/222', '#interview', '#cases', '#admin']) {
@@ -100,8 +100,8 @@ test.describe('Tài khoản và phân quyền', () => {
     await freshApp(page);
     await createUser(page, { name: 'Trần Minh Đức', email: 'duc@ca.vn', password: 'dieutra123', role: 'investigator' });
     await loginAs(page, 'duc@ca.vn', 'dieutra123');
-    await expect(page.locator('[data-nav="legal"]')).toBeVisible();
-    await expect(page.locator('[data-nav="admin"]')).toBeHidden();
+    await expectNav(page, 'legal', true);
+    await expectNav(page, 'admin', false);
     // Có API key cho văn bản nhưng Tố tụng vẫn ngoại tuyến
     await setApiKey(page, 'anthropic', 'sk-ant-good');
     await expect(page.locator('.note', { hasText: 'luôn chạy ngoại tuyến' })).toBeVisible();
