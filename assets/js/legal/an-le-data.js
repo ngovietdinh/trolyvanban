@@ -12,8 +12,11 @@ export function loadAnLeData() {
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => [])
     .then((arr) => {
-      cache = new Map((Array.isArray(arr) ? arr : []).map((a) => [a.so, a]));
-      return cache;
+      const m = new Map((Array.isArray(arr) ? arr : []).map((a) => [a.so, a]));
+      // Lỗi mạng: không giữ kết quả rỗng để lần mở sau (bấm Tải lại) được thử lại.
+      if (m.size) cache = m;
+      else pending = null;
+      return m;
     });
   return pending;
 }

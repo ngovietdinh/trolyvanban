@@ -15,6 +15,34 @@ import { applyPlanOverlay } from '../legal/plan-overlay.js';
 import { attachSuggest, headingSuggestions } from '../lib/suggest.js';
 import { openRecordUpload } from './record-upload.js';
 import { openNextStatement, hasPrevious } from './next-statement.js';
+import { qaToText } from '../legal/record.js';
+import { anLeForDieu, findAnLe } from '../legal/an-le-catalog.js';
+import { loadAnLeData, suggestAnLe } from '../legal/an-le-data.js';
+import { openAnLeView, exportAnLeWord, cap1 } from './an-le-view.js';
+
+const CASE_TABS = ['persons', 'records', 'plans', 'ldocs', 'an-le', 'cross'];
+const cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, '')}…` : s);
+
+/** Nội dung hồ sơ để so với tình huống án lệ: tên vụ, tóm tắt, tên tội danh, hỏi – đáp của mọi biên bản. */
+function caseTextOf(c, recs) {
+  return [c.ten, c.tomTat, ...(c.toiDanh || []).map((d) => findCrime(d)?.ten || ''), ...recs.map(qaToText)].filter(Boolean).join('\n');
+}
+
+/**
+ * Án lệ liên quan của hồ sơ: theo tội danh (án lệ hình sự ghi điều luật đó) và theo nội dung (cụm từ khóa, tình huống
+ * trùng với lời khai). Trả về { byDieu: [{ a, dieu }], byText: [{ a, why, hit }], textLen }.
+ */
+export function relatedAnLe(c, recs, data) {
+  const td = (c.toiDanh || []).map(String);
+  const byDieu = anLeForDieu(td).map((a) => ({ a, dieu: a.dieu.filter((d) => td.includes(d)) }));
+  const seen = new Set(byDieu.map((x) => x.a.so));
+  const text = caseTextOf(c, recs);
+  const byText = suggestAnLe(text, data, { limit: 8, linhVuc: 'hs' })
+    .filter((x) => !seen.has(x.a.so))
+    .map((x) => ({ a: findAnLe(x.a.so), why: x.why, hit: x.hit }))
+    .filter((x) => x.a);
+  return { byDieu, byText, textLen: text.replace(/\s+/g, ' ').trim().length };
+}
 
 function caseForm(ctx, existing, onSaved) {
   const org = ctx.settings().legalOrg || {};
@@ -161,7 +189,7 @@ export function render(ctx, params = []) {
     toast('Không tìm thấy hồ sơ', { type: 'error' });
     return renderList(ctx);
   }
-  let tab = 'persons';
+  let tab = CASE_TABS.includes(params[1]) ? params[1] : 'persons';
 
   function draw() {
     c = casesRepo.get(c.id);
@@ -191,6 +219,7 @@ export function render(ctx, params = []) {
         <button class="tab" role="tab" data-tab="records" aria-selected="${tab === 'records'}">Biên bản (${recs.length})</button>
         <button class="tab" role="tab" data-tab="plans" aria-selected="${tab === 'plans'}">Kế hoạch hỏi (${plans.length})</button>
         <button class="tab" role="tab" data-tab="ldocs" aria-selected="${tab === 'ldocs'}">Văn bản tố tụng (${ldocs.length})</button>
+        <button class="tab" role="tab" data-tab="an-le" aria-selected="${tab === 'an-le'}">Án lệ liên quan</button>
         <button class="tab" role="tab" data-tab="cross" aria-selected="${tab === 'cross'}">Đối chiếu lời khai</button>
       </div>
       <section class="panel" data-body></section>
@@ -232,20 +261,69 @@ export function render(ctx, params = []) {
       }`;
     } else if (tab === 'plans') {
       body.innerHTML = `<div class="panel-head"><h2>${icon('layers', 'ic-sm')}Kế hoạch hỏi</h2><a class="btn btn-sm" href="#legal${c.toiDanh?.[0] ? '/' + c.toiDanh[0] : ''}">${icon('plus', 'ic-sm')}Lập kế hoạch</a></div>${plans.length ? `<ul class="doc-list">${plans.map(planRow).join('')}</ul>` : `<div class="empty"><p>Chưa có kế hoạch hỏi gắn với hồ sơ này.</p></div>`}`;
+    } else if (tab === 'an-le') {
+      drawAnLe(body, recs);
     } else {
       body.innerHTML = `<div class="panel-head"><h2>${icon('alert', 'ic-sm')}Đối chiếu mâu thuẫn giữa các lời khai</h2><button class="btn btn-sm btn-primary" type="button" data-cross>${icon('sparkles', 'ic-sm')}Phân tích</button></div><div class="panel-body" data-cross-out><p class="muted">So sánh số tiền, thời gian, diễn biến giữa ${recs.length} biên bản trong hồ sơ để tìm điểm không thống nhất.</p></div>`;
     }
     bind(recs);
   }
 
+  /** Tab Án lệ liên quan: theo tội danh và theo nội dung biên bản; xem, xuất Word. */
+  async function drawAnLe(body, recs) {
+    const head = (extra = '') => `<div class="panel-head"><h2>${icon('scales', 'ic-sm')}Án lệ liên quan</h2>${extra}</div>`;
+    body.innerHTML = `${head()}<p class="hint" aria-live="polite">Đang đọc 90 án lệ…</p>`;
+    const data = await loadAnLeData();
+    if (!body.isConnected || tab !== 'an-le') return;
+    if (!data.size) {
+      body.innerHTML = `${head()}<div class="empty"><p>Chưa tải được dữ liệu án lệ: kiểm tra kết nối mạng rồi bấm Tải lại.</p><button class="btn btn-sm" type="button" data-al-retry>${icon('refresh', 'ic-sm')}Tải lại</button></div>`;
+      $('[data-al-retry]', body).addEventListener('click', () => drawAnLe(body, recs));
+      return;
+    }
+    const { byDieu, byText, textLen } = relatedAnLe(c, recs, data);
+    const all = [...byDieu.map((x) => x.a), ...byText.map((x) => x.a)];
+    const giaiPhap = (a) => {
+      const d = data.get(a.so);
+      const g = d?.giaiPhap || d?.khaiQuat || '';
+      return g ? `<small class="al-gp">Giải pháp pháp lý: ${escapeHtml(cut(g.replace(/\s+/g, ' '), 240))}</small>` : '';
+    };
+    const row = (a, reason) => `<li class="doc-item al-rel"><span class="doc-icon">AL</span><div class="doc-meta"><strong>Án lệ ${escapeHtml(a.so)} — ${escapeHtml(cap1(a.tenNgan))}</strong><small>${reason}</small>${giaiPhap(a)}</div><div class="doc-actions" style="opacity:1"><button class="btn btn-sm" type="button" data-alr-view="${a.so}" aria-label="Xem án lệ ${escapeHtml(a.so)}">${icon('eye', 'ic-sm')}Xem</button><button class="btn btn-ghost btn-sm btn-icon" type="button" data-alr-word="${a.so}" aria-label="Xuất Word án lệ ${escapeHtml(a.so)}" title="Xuất Word">${icon('file', 'ic-sm')}</button></div></li>`;
+    const dieuList = (c.toiDanh || []).map((d) => `Điều ${edNo(d)}`).join(', ');
+    const secDieu = !c.toiDanh?.length
+      ? `<div class="empty"><p>Hồ sơ chưa ghi tội danh nên chưa tra được án lệ theo điều luật.</p><button class="btn btn-sm" type="button" data-al-edit>${icon('wand', 'ic-sm')}Ghi tội danh</button></div>`
+      : byDieu.length
+        ? `<ul class="doc-list">${byDieu.map(({ a, dieu }) => row(a, `Áp dụng cho ${dieu.map((d) => `Điều ${edNo(d)}`).join(', ')} BLHS, trùng tội danh của hồ sơ`)).join('')}</ul>`
+        : `<p class="hint">Chưa có án lệ hình sự nào ghi ${escapeHtml(dieuList)} BLHS. Xem gợi ý theo nội dung hồ sơ bên dưới.</p>`;
+    const secText =
+      textLen < 40
+        ? `<div class="empty"><p>Chưa đủ nội dung để so với tình huống án lệ: ghi tóm tắt vụ án hoặc thêm biên bản lời khai.</p><button class="btn btn-sm" type="button" data-al-tab="records">${icon('message', 'ic-sm')}Mở tab Biên bản</button></div>`
+        : byText.length
+          ? `<ul class="doc-list">${byText.map(({ a, why, hit }) => row(a, why.length ? `Hồ sơ có cụm từ của án lệ: ${why.map((w) => `“${escapeHtml(w)}”`).join(', ')}` : `Tình huống án lệ trùng ${hit} cặp từ với nội dung hồ sơ`)).join('')}</ul>`
+          : `<p class="hint">Không có án lệ hình sự nào khớp nội dung hồ sơ hiện có. Ghi thêm lời khai hoặc tóm tắt vụ án rồi xem lại.</p>`;
+    body.innerHTML = `${head(all.length ? `<button class="btn btn-sm" type="button" data-alr-word-all>${icon('file', 'ic-sm')}Xuất Word ${all.length} án lệ</button>` : '')}
+      <p class="hint al-rel-note">Phần mềm chỉ gợi ý từ 90 án lệ của Hội đồng Thẩm phán TANDTC (kèm phần mềm, dùng được khi mất mạng). Đối chiếu tình huống án lệ với tình tiết vụ án trước khi viện dẫn.</p>
+      <h3 class="al-rel-h">Theo tội danh${dieuList ? ` (${escapeHtml(dieuList)})` : ''}</h3>${secDieu}
+      <h3 class="al-rel-h">Theo nội dung biên bản, tóm tắt vụ án</h3>${secText}`;
+    body.addEventListener('click', (e) => {
+      const v = e.target.closest('[data-alr-view]');
+      const w = e.target.closest('[data-alr-word]');
+      if (v) openAnLeView(ctx, v.dataset.alrView, data);
+      else if (w) exportAnLeWord([findAnLe(w.dataset.alrWord)], data);
+      else if (e.target.closest('[data-alr-word-all]')) exportAnLeWord(all, data);
+      else if (e.target.closest('[data-al-edit]')) caseForm(ctx, c, () => draw());
+      else if (e.target.closest('[data-al-tab]')) setTab(e.target.closest('[data-al-tab]').dataset.alTab);
+    });
+  }
+
+  function setTab(t) {
+    tab = t;
+    history.replaceState(null, '', `#cases/${c.id}${t === 'persons' ? '' : `/${t}`}`);
+    draw();
+  }
+
   function bind(recs) {
     const v = ctx.view;
-    $$('[data-tab]', v).forEach((b) =>
-      b.addEventListener('click', () => {
-        tab = b.dataset.tab;
-        draw();
-      }),
-    );
+    $$('[data-tab]', v).forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
     $('[data-edit]', v).addEventListener('click', () => caseForm(ctx, c, () => draw()));
     $$('[data-del-rec]', v).forEach((b) => b.addEventListener('click', () => confirmDeleteRecords(ctx, [b.dataset.delRec], () => draw())));
     bindDeletes(ctx, () => draw());

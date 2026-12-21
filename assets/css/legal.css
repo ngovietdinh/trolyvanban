@@ -892,7 +892,18 @@
 }
 .case-tabs {
   margin-bottom: 14px;
-  max-width: 640px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.app .case-tabs .tab {
+  flex: none;
+}
+@media (max-width: 640px) {
+  .app .case-tabs .tab {
+    height: 44px;
+  }
 }
 a.kw:hover {
   border-color: var(--accent);
@@ -5398,6 +5409,15 @@ body.dg-lock { overflow: hidden; }
 .al-meta dt { color: var(--text-3); }
 .al-meta dd { margin: 0; }
 .al-view h3 { font-size: 14px; margin: 14px 0 4px; }
+/* Hồ sơ vụ án → tab Án lệ liên quan: tên án lệ xuống dòng, lý do gợi ý và giải pháp pháp lý dưới tên. */
+.al-rel-note { margin: 0 16px 4px; }
+.al-rel-h { font-size: 14px; font-weight: 600; margin: 16px 16px 2px; }
+.al-rel-h + .hint, .al-rel-h + .empty { margin-left: 16px; margin-right: 16px; }
+.doc-item.al-rel { align-items: flex-start; }
+.al-rel .doc-meta strong { white-space: normal; overflow: visible; }
+.al-rel .doc-meta small { display: block; margin-top: 2px; }
+.al-rel .doc-meta .al-gp { color: var(--text-2); }
+@media (max-width: 640px) { .doc-item.al-rel { flex-wrap: wrap; } .al-rel .doc-actions { width: 100%; justify-content: flex-end; } .al-rel .doc-actions .btn { min-height: 44px; min-width: 44px; } }
 .al-view p { margin: 0 0 6px; font-family: var(--font-serif); font-size: 16px; line-height: 1.6; }
 .al-full { margin-top: 12px; }
 .al-full summary { cursor: pointer; font-weight: 600; }
