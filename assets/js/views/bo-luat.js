@@ -4,7 +4,8 @@
 import { $, $$, icon, toast, escapeHtml, debounce } from '../ui.js';
 import { store } from '../lib/store.js';
 import { foldKeep, tokens, matchAt } from '../lib/universal-search.js';
-import { LAW_VERSIONS, GUIDE_DOCS, DEATH_REMOVED_2026, versionById, versionAt, loadVersion, loadMap, loadGuide, cv732Items, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
+import { isVksRoute, drawVks } from './vks-docs.js';
+import { LAW_VERSIONS, GUIDE_DOCS, VKS_DOCS, DEATH_REMOVED_2026, versionById, versionAt, loadVersion, loadMap, loadGuide, cv732Items, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
 
 export const DATE_KEY = 'bo-luat-ngay-hanh-vi';
 const XX_KEY = 'bo-luat-ngay-giai-quyet';
@@ -64,6 +65,7 @@ export function render(ctx, params = []) {
   };
 
   async function draw() {
+    if (isVksRoute(params[0])) return drawVks(ctx, root, params);
     if (params[0] === 'vb') return drawGuide(GUIDE_DOCS.find((d) => d.id === params[1]) || GUIDE_DOCS[0]);
     const my = ++token;
     const { id, so } = want();
@@ -124,7 +126,7 @@ export function render(ctx, params = []) {
   function guideLinksHtml(cur) {
     return `<nav class="bluat-guides" aria-label="Văn bản thi hành, hướng dẫn"><span class="muted">Văn bản thi hành, hướng dẫn:</span>${GUIDE_DOCS.map(
       (d) => `<a href="#bo-luat/vb/${d.id}" data-bluat-guide="${d.id}"${d.id === cur ? ' aria-current="page"' : ''}>${escapeHtml(d.ngan)}</a>`,
-    ).join('')}</nav>`;
+    ).join('')}<a href="#bo-luat/vks" data-bluat-vks>Phối hợp với Viện kiểm sát (${VKS_DOCS.length} văn bản)</a></nav>`;
   }
 
   /** Điều BLHS 2026 nằm trong danh sách của Công văn 732/TANDTC-PC (áp dụng từ 03/12/2026). */

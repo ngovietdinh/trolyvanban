@@ -4,7 +4,8 @@
 // nguyên văn điều luật và chú thích hợp nhất của Văn phòng Quốc hội; không lấy nội dung biên tập, tóm tắt, bình luận của trang.
 //
 // Cách chạy: node scripts/luat/build.mjs <id> <tệp.html> [<id> <tệp.html> …]
-//   id: blhs-1985 | blhs-1999 | blhs-2015-2017 | blhs-2015 | blhs-2026 (thông tin văn bản ở LAWS bên dưới)
+//   id: blhs-1985 | blhs-1999 | blhs-2015-2017 | blhs-2015 | blhs-2026 | ttlt-… (thông tin văn bản ở LAWS bên dưới)
+// Thông tư liên tịch (loai 'ttlt'): tệp Word chính thức trên Công báo → HTML đơn giản (mỗi đoạn một <p>) rồi chạy như trên.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -68,6 +69,86 @@ export const LAWS = {
     nguon: 'luatvietnam.vn — Công văn số 732/TANDTC-PC',
     loai: 'cong-van',
   },
+  'ttlt-01-2026': {
+    ten: 'Thông tư liên tịch số 01/2026/TTLT-VKSNDTC-BCA-BQP quy định về phối hợp giữa Cơ quan điều tra và Viện kiểm sát trong việc thực hiện một số quy định của Bộ luật Tố tụng hình sự',
+    so: 'Thông tư liên tịch số 01/2026/TTLT-VKSNDTC-BCA-BQP ngày 28/01/2026 của Viện kiểm sát nhân dân tối cao, Bộ Công an, Bộ Quốc phòng',
+    tu: '2026-03-15',
+    den: '',
+    ghiChu: 'Thay thế Thông tư liên tịch số 04/2018/TTLT-VKSNDTC-BCA-BQP ngày 19/10/2018. Hướng dẫn Bộ luật Tố tụng hình sự 2015; từ 01/3/2027 Bộ luật Tố tụng hình sự số 50/2026/QH16 có hiệu lực — khi đó đối chiếu văn bản hướng dẫn mới.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-14-2026': {
+    ten: 'Thông tư liên tịch số 14/2026/TTLT-BCA-BQP-VKSNDTC quy định trình tự, thủ tục tố tụng và quan hệ phối hợp trong giải quyết nguồn tin về tội phạm, khởi tố, điều tra, truy tố các vụ án vi phạm pháp luật về đất đai của tổ chức, cá nhân theo quy định tại Nghị quyết số 29/2026/QH16 của Quốc hội',
+    so: 'Thông tư liên tịch số 14/2026/TTLT-BCA-BQP-VKSNDTC ngày 08/10/2026 của Bộ Công an, Bộ Quốc phòng, Viện kiểm sát nhân dân tối cao',
+    tu: '2026-10-08',
+    den: '',
+    ghiChu: 'Áp dụng cơ chế không khởi tố, tạm hoãn truy cứu trách nhiệm hình sự đối với vi phạm pháp luật về đất đai theo Nghị quyết số 29/2026/QH16; quyết định đã ban hành trước ngày 08/10/2026 tiếp tục thực hiện (Điều 12).',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-02-2026': {
+    ten: 'Thông tư liên tịch số 02/2026/TTLT-BCA-BQP-BTP-VKSNDTC-TANDTC quy định về trưng cầu, yêu cầu giám định và đánh giá, sử dụng kết luận giám định tư pháp trong quá trình giải quyết vụ việc, vụ án hình sự',
+    so: 'Thông tư liên tịch số 02/2026/TTLT-BCA-BQP-BTP-VKSNDTC-TANDTC ngày 01/5/2026 của Bộ Công an, Bộ Quốc phòng, Bộ Tư pháp, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao',
+    tu: '2026-05-01',
+    den: '',
+    ghiChu: 'Hướng dẫn Bộ luật Tố tụng hình sự 2015; từ 01/3/2027 Bộ luật Tố tụng hình sự số 50/2026/QH16 có hiệu lực — khi đó đối chiếu văn bản hướng dẫn mới.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-04-2026': {
+    ten: 'Thông tư liên tịch số 04/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC quy định chi tiết thi hành khoản 5 Điều 131, khoản 3 Điều 132, Điều 141 Bộ luật Tố tụng hình sự (ký số, số hóa hồ sơ vụ án, thông báo văn bản tố tụng điện tử)',
+    so: 'Thông tư liên tịch số 04/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC ngày 15/5/2026 của Bộ Công an, Bộ Quốc phòng, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao',
+    tu: '2026-05-15',
+    den: '',
+    ghiChu: 'Có hiệu lực kể từ ngày ký. Hướng dẫn Bộ luật Tố tụng hình sự 2015; từ 01/3/2027 Bộ luật Tố tụng hình sự số 50/2026/QH16 có hiệu lực — khi đó đối chiếu văn bản hướng dẫn mới.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-05-2026': {
+    ten: 'Thông tư liên tịch số 05/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC quy định việc phối hợp giữa cơ quan quản lý tạm giữ, tạm giam và cấm đi khỏi nơi cư trú, cơ quan thi hành tạm giữ, tạm giam với cơ quan có thẩm quyền tiến hành tố tụng và Viện kiểm sát có thẩm quyền kiểm sát quản lý, thi hành tạm giữ, tạm giam',
+    so: 'Thông tư liên tịch số 05/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC ngày 15/6/2026 của Bộ Công an, Bộ Quốc phòng, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao',
+    tu: '2026-07-01',
+    den: '',
+    ghiChu: 'Thông tư liên tịch số 01/2018/TTLT-BCA-BQP-TANDTC-VKSNDTC ngày 23/01/2018 hết hiệu lực từ 01/7/2026. Căn cứ Luật Thi hành tạm giữ, tạm giam và cấm đi khỏi nơi cư trú số 128/2025/QH15.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-12-2025': {
+    ten: 'Thông tư liên tịch số 12/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP quy định chi tiết việc phối hợp giữa các cơ quan có thẩm quyền trong thực hiện một số điều của Luật Tư pháp người chưa thành niên',
+    so: 'Thông tư liên tịch số 12/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP ngày 18/12/2025 của Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao, Bộ Công an, Bộ Quốc phòng',
+    tu: '2026-01-01',
+    den: '',
+    ghiChu: 'Căn cứ Luật Tư pháp người chưa thành niên số 59/2024/QH15 (sửa đổi bởi Luật số 85/2025/QH15): xử lý chuyển hướng, thời hạn điều tra, tách vụ án có người chưa thành niên.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-05-2025': {
+    ten: 'Thông tư liên tịch số 05/2025/TTLT-BCA-BQP-VKSNDTC-TANDTC quy định về phối hợp giữa các cơ quan tiến hành tố tụng trong điều tra, truy tố, xét xử vắng mặt bị can, bị cáo',
+    so: 'Thông tư liên tịch số 05/2025/TTLT-BCA-BQP-VKSNDTC-TANDTC ngày 01/7/2025 của Bộ Công an, Bộ Quốc phòng, Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao',
+    tu: '2025-07-01',
+    den: '',
+    ghiChu: 'Hướng dẫn Bộ luật Tố tụng hình sự 2015; từ 01/3/2027 Bộ luật Tố tụng hình sự số 50/2026/QH16 có hiệu lực — khi đó đối chiếu văn bản hướng dẫn mới.',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
+  'ttlt-01-2025': {
+    ten: 'Thông tư liên tịch số 01/2025/TTLT-KTNN-VKSNDTC-BCA-BQP quy định về phối hợp giữa Kiểm toán nhà nước, Cơ quan điều tra, Viện kiểm sát trong việc trao đổi, chuyển thông tin và kiến nghị xem xét, khởi tố vụ việc có dấu hiệu tội phạm được phát hiện thông qua hoạt động kiểm toán của Kiểm toán nhà nước',
+    so: 'Thông tư liên tịch số 01/2025/TTLT-KTNN-VKSNDTC-BCA-BQP ngày 20/01/2025 của Kiểm toán nhà nước, Viện kiểm sát nhân dân tối cao, Bộ Công an, Bộ Quốc phòng',
+    tu: '2025-03-06',
+    den: '',
+    ghiChu: 'Có hiệu lực sau 45 ngày kể từ ngày ký (20/01/2025).',
+    nguon: 'Công báo Chính phủ (congbao.chinhphu.vn) — bản Word chính thức',
+    loai: 'ttlt',
+    nhom: 'vks',
+  },
   'blhs-2026': {
     ten: 'Bộ luật Hình sự năm 2026',
     so: 'Bộ luật Hình sự số 36/2026/QH16, Quốc hội thông qua ngày 20/11/2026',
@@ -130,7 +211,7 @@ const RE_PHAN = /^PH[ẦA]N\s+(?:TH[ỨU]\s+(NHẤT|HAI|BA)|(CHUNG|CÁC TỘI PH
 const RE_CHUONG = new RegExp(`^CH[ƯU]ƠNG\\s+(${ROMAN})\\b\\.?\\s*(.*)$`, 'iu');
 const RE_MUC = /^M[ỤU]C\s+(\d+)\b\.?\s*(.*)$/iu;
 const RE_DIEU = /^Điều\s+(\d{1,3}[a-zđ]?)((?:\s*\[\d+\])*)\s*[.:]\s*(.*)$/u; // "Điều 317.[310] Tội…" / "Điều 317 [310]. Tội…"
-const END = /^(?:Bộ luật này (?:đã )?được Quốc hội|Luật này (?:đã )?được Quốc hội|Nghị quyết này (?:đã )?được Quốc hội|Quy định về việc thi hành|Điều \d+ của Luật số|VĂN PHÒNG QUỐC HỘI$|Số:\s*\d+\/VBHN|CHỦ TỊCH QUỐC HỘI|XÁC THỰC VĂN BẢN HỢP NHẤT|CHỦ NHIỆM|KT\. CHỦ NHIỆM|Nơi nhận|-{5,}|_{5,})/u;
+const END = /^(?:(?:KT|TM)\.\s+\p{Lu}|Bộ luật này (?:đã )?được Quốc hội|Luật này (?:đã )?được Quốc hội|Nghị quyết này (?:đã )?được Quốc hội|Quy định về việc thi hành|Điều \d+ của Luật số|VĂN PHÒNG QUỐC HỘI$|Số:\s*\d+\/VBHN|CHỦ TỊCH QUỐC HỘI|XÁC THỰC VĂN BẢN HỢP NHẤT|CHỦ NHIỆM|KT\. CHỦ NHIỆM|Nơi nhận|-{5,}|_{5,})/u;
 
 /** Dòng văn bản → điều luật. Chỉ nhận dãy số điều tăng dần của chính bộ luật (bỏ điều khoản thi hành của luật sửa đổi phía sau). */
 export function linesToArticles(lines, notes = {}) {

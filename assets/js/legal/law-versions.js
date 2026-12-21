@@ -23,6 +23,17 @@ export const GUIDE_DOCS = [
   { id: 'cv-732-2026', ngan: 'Công văn 732/TANDTC-PC', moTa: 'Áp dụng BLHS 2026, BLTTHS 2026 từ 03/12/2026' },
   { id: 'nq-37-2026', ngan: 'Nghị quyết 37/2026/QH16', moTa: 'Xử lý vi phạm liên quan đến kinh tế vì lợi ích chung' },
 ];
+/** Thông tư liên tịch về phối hợp giữa Cơ quan điều tra và Viện kiểm sát (nguyên văn từ Công báo) — #bo-luat/vks. */
+export const VKS_DOCS = [
+  { id: 'ttlt-01-2026', ngan: 'TTLT 01/2026/TTLT-VKSNDTC-BCA-BQP', moTa: 'Phối hợp giữa Cơ quan điều tra và Viện kiểm sát khi thực hiện BLTTHS', ky: '2026-01-28', tu: '2026-03-15', soDieu: 39, thayThe: 'TTLT 04/2018' },
+  { id: 'ttlt-14-2026', ngan: 'TTLT 14/2026/TTLT-BCA-BQP-VKSNDTC', moTa: 'Nguồn tin, khởi tố, điều tra, truy tố vụ án vi phạm pháp luật về đất đai theo Nghị quyết 29/2026/QH16', ky: '2026-10-08', tu: '2026-10-08', soDieu: 13 },
+  { id: 'ttlt-02-2026', ngan: 'TTLT 02/2026/TTLT-BCA-BQP-BTP-VKSNDTC-TANDTC', moTa: 'Trưng cầu, yêu cầu giám định; đánh giá, sử dụng kết luận giám định tư pháp', ky: '2026-05-01', tu: '2026-05-01', soDieu: 23 },
+  { id: 'ttlt-04-2026', ngan: 'TTLT 04/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC', moTa: 'Ký số, số hóa hồ sơ vụ án, thông báo văn bản tố tụng điện tử (khoản 5 Điều 131, khoản 3 Điều 132, Điều 141 BLTTHS)', ky: '2026-05-15', tu: '2026-05-15', soDieu: 23 },
+  { id: 'ttlt-05-2026', ngan: 'TTLT 05/2026/TTLT-BCA-BQP-VKSNDTC-TANDTC', moTa: 'Phối hợp giữa cơ sở giam giữ với cơ quan tiến hành tố tụng và Viện kiểm sát trong tạm giữ, tạm giam', ky: '2026-06-15', tu: '2026-07-01', soDieu: 17, thayThe: 'TTLT 01/2018' },
+  { id: 'ttlt-12-2025', ngan: 'TTLT 12/2025/TTLT-VKSNDTC-TANDTC-BCA-BQP', moTa: 'Phối hợp thực hiện Luật Tư pháp người chưa thành niên: xử lý chuyển hướng, thời hạn, tách vụ án', ky: '2025-12-18', tu: '2026-01-01', soDieu: 12 },
+  { id: 'ttlt-05-2025', ngan: 'TTLT 05/2025/TTLT-BCA-BQP-VKSNDTC-TANDTC', moTa: 'Điều tra, truy tố, xét xử vắng mặt bị can, bị cáo', ky: '2025-07-01', tu: '2025-07-01', soDieu: 10 },
+  { id: 'ttlt-01-2025', ngan: 'TTLT 01/2025/TTLT-KTNN-VKSNDTC-BCA-BQP', moTa: 'Chuyển thông tin, kiến nghị khởi tố vụ việc có dấu hiệu tội phạm phát hiện qua kiểm toán', ky: '2025-01-20', tu: '2025-03-06', soDieu: 9 },
+];
 /** Công văn 732/TANDTC-PC (03/12/2026): áp dụng từ ngày công bố BLHS 2026. */
 export const CV732_FROM = '2026-12-03';
 /** 05 tội BLHS 2026 bỏ hình phạt tử hình (số điều BLHS 2026; mục I.1 Công văn 732). */

@@ -49,6 +49,7 @@ export const AGENCIES = {
       ['so-do', 'chart', 'Sơ đồ vụ việc', 'Quan hệ người, sự kiện, vật chứng'],
       ['forms', 'clipboard', 'Biểu mẫu tố tụng', 'Mẫu theo giai đoạn điều tra'],
       ['bo-luat', 'scales', 'BLHS các thời kỳ', '1985, 1999, 2015, 2026 — theo ngày thực hiện hành vi'],
+      ['bo-luat/vks', 'file', 'Văn bản phối hợp VKS', 'Thông tư liên tịch về khởi tố, điều tra, truy tố'],
       ['legal', 'layers', 'Cây hỏi đáp pháp luật', 'Tội danh, cấu thành, vấn đề cần làm rõ'],
     ],
     bottom: [

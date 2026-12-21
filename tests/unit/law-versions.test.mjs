@@ -190,3 +190,26 @@ test('Công văn 732: tội bỏ tử hình, tội bị bãi bỏ, thay đổi c
   assert.doesNotMatch(t(await L.favorableNotes('134', '2026-02-01', opt)), /Nghị quyết 37/);
   assert.deepEqual((await L.cv732Items('156')).map((x) => [x.pl, x.stt]), [['II', 3]]);
 });
+
+test('văn bản phối hợp với Viện kiểm sát: đủ điều, ngày hiệu lực khớp danh sách, không lẫn phần ký tên', () => {
+  assert.equal(L.VKS_DOCS.length, 8);
+  for (const d of L.VKS_DOCS) {
+    const law = load(d.id);
+    assert.equal(law.loai, 'ttlt', d.id);
+    assert.equal(law.articles.length, d.soDieu, d.id);
+    assert.equal(law.tu, d.tu, d.id);
+    assert.deepEqual(law.articles.map((a) => a.so), Array.from({ length: d.soDieu }, (_, i) => String(i + 1)), `${d.id}: số điều liên tục`);
+    assert.ok(law.articles.every((a) => a.ten && a.vb.length), `${d.id}: điều rỗng`);
+    const last = law.articles.at(-1).vb;
+    assert.ok(!last.some((l) => /^(KT|TM)\.|^(BỘ TRƯỞNG|THỨ TRƯỞNG|PHÓ VIỆN TRƯỞNG|PHÓ CHÁNH ÁN)$/.test(l)), `${d.id}: còn phần ký tên`);
+    assert.match(law.nguon, /Công báo/);
+  }
+  assert.match(load('ttlt-01-2026').articles[37].vb[0], /thay thế Thông tư liên tịch số 04\/2018\/TTLT-VKSNDTC-BCA-BQP/);
+});
+
+test('bộ tách văn bản: dừng ở phần ký tên của thông tư liên tịch', () => {
+  const html = '<p>Điều 1. Phạm vi</p><p>Nội dung.</p><p>Điều 2. Hiệu lực thi hành</p><p>Có hiệu lực kể từ ngày ký./.</p><p>KT. BỘ TRƯỞNG</p><p>BỘ CÔNG AN</p><p>THỨ TRƯỞNG</p>';
+  const { lines, notes } = htmlToLines(html);
+  const a = linesToArticles(lines, notes);
+  assert.deepEqual(a.map((x) => x.vb), [['Nội dung.'], ['Có hiệu lực kể từ ngày ký./.']]);
+});
