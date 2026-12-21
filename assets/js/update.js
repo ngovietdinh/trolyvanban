@@ -3,11 +3,11 @@ import { APP_VERSION } from './version.js';
 import { icon, escapeHtml, toast } from './ui.js';
 import { isDesktop, desktop } from './lib/platform.js';
 import { secureOn } from './lib/security.js';
+import { directInstallers } from './download-app.js';
 
 // Bản cài đặt trên máy: cập nhật tại chỗ (chỉ tải tệp mã web thay đổi) qua vỏ ứng dụng; vỏ cũ hoặc bản mới cần vỏ
 // mới thì mở trang tải bộ cài. Vỏ cũ (trước v2.16) không có desktop.update → so với version.json trên main.
 const DESKTOP_VERSION_URL = 'https://raw.githubusercontent.com/ngovietdinh/trolyvanban/main/version.json';
-export const DESKTOP_DOWNLOAD_URL = 'https://github.com/ngovietdinh/trolyvanban/releases/latest';
 
 let registration = null;
 
@@ -43,7 +43,7 @@ let needInstaller = false;
  */
 function openInstaller(reason) {
   const go = window.dispatchEvent(new CustomEvent('tlvb:need-installer', { detail: { reason }, cancelable: true }));
-  if (go) window.open(DESKTOP_DOWNLOAD_URL, '_blank');
+  if (go) window.open(directInstallers().url, '_blank');
 }
 const INSTALLER_REASON = () => (inPlace() ? 'Bản mới thay đổi phần lõi của ứng dụng nên cần cài bộ cài mới một lần (cài đè, dữ liệu giữ nguyên). Sau đó các bản tiếp theo lại cập nhật tại chỗ.' : 'Bộ cài trên máy là bản cũ (trước v2.16) chưa có chức năng cập nhật tại chỗ. Cài bộ cài mới một lần (cài đè, dữ liệu giữ nguyên) — từ đó về sau bấm “Cập nhật ngay” là xong, không cần tải lại.');
 

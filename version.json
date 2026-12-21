@@ -1,7 +1,8 @@
 {
-  "version": "2.56.2",
-  "date": "2026-12-19",
+  "version": "2.56.3",
+  "date": "2026-12-21",
   "notes": [
-    "Biểu tượng VB hiện đúng khi lưu trang ra màn hình chính điện thoại (iPhone: Thêm vào MH chính; Android: Cài ứng dụng / Thêm vào MH chính)"
+    "Tải ứng dụng máy tính: nút Windows tải đúng bản thường (trước đây lấy nhầm bản bảo mật); bản bảo mật có link riêng",
+    "Tải bộ cài không cần đăng nhập GitHub: dùng link tải thẳng, không phụ thuộc giới hạn GitHub API"
   ]
 }

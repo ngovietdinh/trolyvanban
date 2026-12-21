@@ -48,3 +48,39 @@ test('biểu tượng màn hình chính: ảnh PNG cho iPhone (apple-touch-icon)
   expect(sizes).toEqual(expect.arrayContaining(['192x192:any', '512x512:any', '512x512:maskable']));
   for (const i of man.icons) expect((await request.get('/' + i.src)).ok()).toBe(true);
 });
+
+test.describe('v2.56.3 — tải bộ cài máy tính', () => {
+  const REL = 'https://api.github.com/repos/ngovietdinh/trolyvanban/releases/latest';
+  const openDl = async (page) => {
+    await freshApp(page);
+    await page.locator('.sidebar [data-download-app], [data-download-app]').first().click();
+    return page.locator('.dl-modal');
+  };
+
+  test('nút Windows tải bản thường, không lấy nhầm bản bảo mật đứng trước trong danh sách', async ({ page }) => {
+    await page.route(REL, (r) =>
+      r.fulfill({
+        status: 200,
+        headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
+        body: JSON.stringify({
+          tag_name: 'v9.2.0',
+          assets: ['bao-mat-win-x64.exe', 'mac-arm64.dmg', 'mac-x64.dmg', 'win-x64.exe'].map((x) => ({ name: `TroLyVanBan-9.2.0-${x}`, size: 262144000, browser_download_url: `https://github.com/ngovietdinh/trolyvanban/releases/download/v9.2.0/TroLyVanBan-9.2.0-${x}` })),
+        }),
+      }),
+    );
+    const dlg = await openDl(page);
+    await expect(dlg.locator('.dl-card[data-dl="win"]')).toHaveAttribute('href', /\/TroLyVanBan-9\.2\.0-win-x64\.exe$/);
+    await expect(dlg.locator('[data-dl="winSecure"]')).toHaveAttribute('href', /-bao-mat-win-x64\.exe$/);
+  });
+
+  test('GitHub API hết lượt (403): vẫn tải thẳng bộ cài, không mở trang GitHub', async ({ page }) => {
+    await page.route(REL, (r) => r.fulfill({ status: 403, headers: { 'access-control-allow-origin': '*' }, body: '{}' }));
+    const dlg = await openDl(page);
+    const v = await page.evaluate(async () => (await import('/assets/js/version.js')).APP_VERSION);
+    const esc = v.replace(/\./g, '\\.');
+    await expect(dlg.locator('.dl-card[data-dl="win"]')).toHaveAttribute('href', new RegExp(`/releases/download/v${esc}/TroLyVanBan-${esc}-win-x64\\.exe$`));
+    await expect(dlg.locator('.dl-card[data-dl="macArm"]')).toHaveAttribute('href', new RegExp(`TroLyVanBan-${esc}-mac-arm64\\.dmg$`));
+    await expect(dlg.locator('a[target="_blank"]')).toHaveCount(0);
+    await expect(dlg).toContainText(`v${v}`);
+  });
+});

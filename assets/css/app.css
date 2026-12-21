@@ -3408,6 +3408,12 @@ mark.err-mark.is-ai {
   border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
   background: var(--accent-soft);
 }
+.dl-modal .hint a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .dl-help summary {
   cursor: pointer;
   font-weight: 600;
