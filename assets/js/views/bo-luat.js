@@ -80,6 +80,7 @@ export function render(ctx, params = []) {
         <p class="page-sub">Nguyên văn BLHS 1985, 1999, 2015 và BLHS 2026 — nhập ngày thực hiện hành vi để mở đúng bộ luật có hiệu lực và điều tương ứng.</p></div>
       </div>
       ${searchBarHtml({ placeholder: `Tìm trong ${v.ngan}: số điều, khoản hoặc nội dung…`, value: q0, label: `Tìm trong ${v.ngan}` })}
+      <div class="ls-res-box" data-bluat-res></div>
       <form class="bluat-bar panel" data-bluat-form onsubmit="return false">
         <label class="field"><span class="label">Ngày thực hiện hành vi</span><input class="input" type="date" data-bluat-date value="${date}" min="1986-01-01" /></label>
         <label class="field"><span class="label">Ngày giải quyết (để trống: hôm nay)</span><input class="input" type="date" data-bluat-xx value="${xetXu}" /></label>
@@ -158,8 +159,8 @@ export function render(ctx, params = []) {
       <div class="page-head"><div><h1 class="page-title">${escapeHtml(doc.ngan)}</h1><p class="page-sub">${escapeHtml(doc.moTa)}.</p></div>
         <a class="btn" href="#bo-luat">${icon('chevron-left', 'ic-sm')}BLHS các thời kỳ</a></div>
       ${searchBarHtml({ placeholder: `Tìm trong ${doc.ngan}: số điều hoặc nội dung…`, value: hashQuery().get('q') || '', label: `Tìm trong ${doc.ngan}` })}
+      <div class="ls-res-box" data-bluat-res></div>
       ${guideLinksHtml(doc.id)}
-      <div data-bluat-res></div>
       <div class="bluat-doc" data-bluat-doc><p class="hint">Đang tải ${escapeHtml(doc.ngan)}…</p></div>
     </div>`;
     let d;
@@ -312,11 +313,15 @@ export function render(ctx, params = []) {
   /** Tìm trong bộ luật đang xem: số điều / khoản → mở thẳng; chữ → danh sách điều xếp theo mức liên quan. */
   function search(law, q, { submit = false } = {}) {
     const main = $('[data-bluat-main]', root);
+    // Kết quả nằm ngay dưới ô tìm (trên điện thoại không phải cuộn qua ô ngày, hàng bộ luật).
+    const out = $('[data-bluat-res]', root);
+    const idle = () => `${lawInfoHtml(law)}<p class="hint">Chọn một điều trong mục lục, hoặc gõ số điều vào ô tìm.</p>`;
     const t = (q || '').trim();
     if (!t) {
+      out.innerHTML = '';
       setHashQuery('');
       if (params[1]) return ctx.navigate(verHref(law.id, params[1]));
-      main.innerHTML = `${lawInfoHtml(law)}<p class="hint">Chọn một điều trong mục lục, hoặc gõ số điều vào ô tìm.</p>`;
+      main.innerHTML = idle();
       return;
     }
     const res = searchArticles(law.articles, t);
@@ -326,10 +331,10 @@ export function render(ctx, params = []) {
       if (a && submit) return ctx.navigate(to);
       // Đang gõ: chỉ gợi ý, Enter mới mở (gõ "17" chưa xong "173" thì không nhảy trang).
       if (a) {
-        main.innerHTML = resultsHtml(res, t, { scope: versionById(law.id).ngan, hrefOf: () => to, labelOf: () => `Điều ${a.so}${res.ref.khoan ? ` khoản ${res.ref.khoan}` : ''}${res.ref.diem ? ` điểm ${res.ref.diem}` : ''}.` });
+        out.innerHTML = resultsHtml(res, t, { scope: versionById(law.id).ngan, hrefOf: () => to, labelOf: () => `Điều ${a.so}${res.ref.khoan ? ` khoản ${res.ref.khoan}` : ''}${res.ref.diem ? ` điểm ${res.ref.diem}` : ''}.` });
         return;
       }
-      if (submit || t.length > 2) main.innerHTML = `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(versionById(law.id).ngan)} không có Điều ${escapeHtml(res.ref.so)}${law.baiBo?.length ? ' (có thể thuộc chương đã bị bãi bỏ)' : ''}.</span></p>`;
+      if (submit || t.length > 2) out.innerHTML = `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(versionById(law.id).ngan)} không có Điều ${escapeHtml(res.ref.so)}${law.baiBo?.length ? ' (có thể thuộc chương đã bị bãi bỏ)' : ''}.</span></p>`;
       return;
     }
     if (t.length < 2) return;
@@ -338,8 +343,9 @@ export function render(ctx, params = []) {
       history.pushState(history.state, '', withQuery(verHref(law.id, ''), t));
       params = [law.id];
     } else setHashQuery(t);
+    if (!main.querySelector('.bluat-info')) main.innerHTML = idle();
     const others = LAW_VERSIONS.filter((x) => x.id !== law.id).map((x) => `<a href="${withQuery(verHref(x.id, ''), t)}">${escapeHtml(x.ngan)}</a>`).join('');
-    main.innerHTML = resultsHtml(res, t, {
+    out.innerHTML = resultsHtml(res, t, {
       scope: versionById(law.id).ngan,
       hrefOf: (r) => withQuery(verHref(law.id, r.a.so), t),
       more: `<p class="ls-other"><span>Tìm ở bộ luật khác:</span>${others}</p>`,

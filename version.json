@@ -1,10 +1,8 @@
 {
-  "version": "2.57.0",
+  "version": "2.58.0",
   "date": "2026-12-22",
   "notes": [
-    "Menu gộp thành nhóm sổ ra: Vụ án, Văn bản & tài liệu, Pháp luật, Công cụ",
-    "Tài liệu trên máy (bản cài, chỉ đọc): chọn thư mục, tìm, mở tệp, gắn tệp vào hồ sơ vụ án — cần cài lại bộ cài mới",
-    "Văn bản phối hợp với Viện kiểm sát: nguyên văn 8 thông tư liên tịch",
-    "Hồ sơ vụ án: tab Án lệ liên quan và tab Tệp trên máy"
+    "Ô tìm thông minh ở mỗi mục Pháp luật (BLHS các thời kỳ, NQ54, CV732, NQ37, văn bản phối hợp VKS, Cây hỏi đáp, Án lệ): gõ số điều, khoản (k2 đ134) hoặc lời thường (ăn trộm xe máy), không dấu được; kết quả hiện ngay dưới ô tìm",
+    "Án lệ có sẵn trong phần mềm, tự hiện theo tội danh ở Cây hỏi đáp và trang điều BLHS; bỏ các nút nạp án lệ vào kho, thẩm tra tự dùng 90 án lệ"
   ]
 }

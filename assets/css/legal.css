@@ -5619,3 +5619,7 @@ body.dg-lock { overflow: hidden; }
 }
 .al-rel-table td small { display: block; font-size: 12px; color: var(--text-2); }
 .al-gist p { margin: 4px 0 0; }
+/* Kết quả tìm nằm ngay dưới ô tìm. */
+.ls-res-box:empty { display: none; }
+.ls-res-box { margin: 4px 0 16px; }
+.ls-res-box > .note { margin: 0; max-width: 760px; }

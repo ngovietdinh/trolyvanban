@@ -87,5 +87,8 @@ test.describe('Tìm thông minh trong Pháp luật', () => {
     expect(sw).toBeLessThanOrEqual(375);
     const h = await page.locator('[data-ls-q]').evaluate((el) => el.getBoundingClientRect().height);
     expect(h).toBeGreaterThanOrEqual(44);
+    // Kết quả nằm ngay dưới ô tìm, thấy được không cần cuộn.
+    const top = await page.locator('.ls-results').evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeLessThan(800);
   });
 });
