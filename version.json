@@ -1,8 +1,10 @@
 {
-  "version": "2.56.3",
-  "date": "2026-12-21",
+  "version": "2.57.0",
+  "date": "2026-12-22",
   "notes": [
-    "Tải ứng dụng máy tính: nút Windows tải đúng bản thường (trước đây lấy nhầm bản bảo mật); bản bảo mật có link riêng",
-    "Tải bộ cài không cần đăng nhập GitHub: dùng link tải thẳng, không phụ thuộc giới hạn GitHub API"
+    "Menu gộp thành nhóm sổ ra: Vụ án, Văn bản & tài liệu, Pháp luật, Công cụ",
+    "Tài liệu trên máy (bản cài, chỉ đọc): chọn thư mục, tìm, mở tệp, gắn tệp vào hồ sơ vụ án — cần cài lại bộ cài mới",
+    "Văn bản phối hợp với Viện kiểm sát: nguyên văn 8 thông tư liên tịch",
+    "Hồ sơ vụ án: tab Án lệ liên quan và tab Tệp trên máy"
   ]
 }
