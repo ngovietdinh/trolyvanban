@@ -52,6 +52,7 @@
   --accent: var(--force-red);
   --accent-hover: var(--force-red-deep);
   --accent-soft: var(--force-red-soft);
+  --mark: #ffe7a3;
   --accent-ink: #ffffff;
   --brand: var(--ink-900);
   --focus: #2f6fed;
@@ -101,6 +102,7 @@
     --accent: var(--force-red);
     --accent-hover: var(--force-red-deep);
     --accent-soft: var(--force-red-soft);
+    --mark: #6b5517;
     --brand: #edf0f6;
     --success: #4cc79a;
     --success-soft: rgba(76, 199, 154, 0.12);
@@ -136,6 +138,7 @@
   --accent: var(--force-red);
   --accent-hover: var(--force-red-deep);
   --accent-soft: var(--force-red-soft);
+  --mark: #6b5517;
   --brand: #edf0f6;
   --success: #4cc79a;
   --success-soft: rgba(76, 199, 154, 0.12);

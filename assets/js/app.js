@@ -256,7 +256,8 @@ matchMedia(PHONE_QUERY).addEventListener?.('change', () => {
 });
 
 function parseHash() {
-  const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  // Phần "?q=…" sau đường dẫn là trạng thái tìm của trang (law-search.js), không phải tham số đường dẫn.
+  const raw = decodeURIComponent(location.hash.replace(/^#\/?/, '').split('?')[0]);
   const [name, ...rest] = raw.split('/');
   return { name: name || (isPhone() ? 'tra-cuu' : 'dashboard'), params: rest };
 }

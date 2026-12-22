@@ -2,8 +2,6 @@
 // cáo thẩm tra (Word), sổ Excel; "Chứng cứ, bút lục" — rà soát chứng cứ, bảng đối chiếu theo bút lục; "Bản án tương tự,
 // án lệ" — so sánh với kho bản án, án lệ của người dùng.
 import { anLeForDieu } from '../legal/an-le-catalog.js';
-import { khoDocFromData } from '../legal/an-le-data.js';
-import { courtBaDb } from '../legal/court-ba-db.js';
 import { icon, toast, escapeHtml, downloadBlob, warnMissing } from '../ui.js';
 import { thamTra, MUC, LOAI_THAM_TRA, loaiThamTra, buildThamTraReport, thamTraWorkbook } from '../legal/court-review.js';
 import { evidenceRows, typeLabel } from '../legal/court-evidence.js';
@@ -66,12 +64,12 @@ function catalogHint(c) {
   const list = anLeForDieu(dieus).filter((a) => !inKho.has(a.so));
   if (!list.length) return '';
   const data = c.anLe;
-  return `<p class="hint">${list.length} án lệ hình sự liên quan Điều ${dieus.join(', ')} chưa nạp vào kho (toàn văn kèm phần mềm):</p><ul class="ct-els">${list
+  return `<p class="hint">${list.length} án lệ hình sự liên quan Điều ${dieus.join(', ')} (đang tải toàn văn án lệ):</p><ul class="ct-els">${list
     .map((a) => {
       const d = data?.get?.(a.so);
       return `<li>${icon('layers', 'ic-sm')}<span><b>${escapeHtml(a.so)}</b> ${escapeHtml(a.tenNgan[0].toUpperCase() + a.tenNgan.slice(1))} <small>(Điều ${a.dieu.join(', ')} BLHS · áp dụng từ ${escapeHtml(a.apDung || '—')})</small>${d?.tinhHuong ? `<blockquote class="ct-law">Tình huống: ${escapeHtml(d.tinhHuong)}</blockquote>` : d?.khaiQuat ? `<blockquote class="ct-law">${escapeHtml(d.khaiQuat)}</blockquote>` : ''}${d?.giaiPhap ? `<blockquote class="ct-fact">Giải pháp pháp lý: ${escapeHtml(d.giaiPhap)}</blockquote>` : ''}</span></li>`;
     })
-    .join('')}</ul><p class="hint"><a href="#toa-an/an-le/hs">${icon('download', 'ic-sm')}Nạp vào kho ở trang Án lệ</a> để đưa án lệ vào báo cáo thẩm tra và sổ Excel.</p>`;
+    .join('')}</ul>`;
 }
 
 /** Khối án lệ cho lời nhắc AI: án lệ trong kho theo điều luật + án lệ gợi ý theo nội dung (chỉ được dẫn những án lệ này). */
@@ -93,9 +91,10 @@ function anLeBlock(R, c) {
 /** Tab "Bản án tương tự, án lệ". */
 export function tuongTuHtml(c) {
   const R = thamTra(c.rec, c);
-  const n = (c.docs || []).length;
+  const nBa = (c.docs || []).filter((d) => d.loai === 'ban-an').length;
+  const nAl = (c.docs || []).filter((d) => d.loai === 'an-le').length;
   return `<div class="tt-wrap">
-    <p class="hint">${n ? `Kho có ${(c.docs || []).filter((d) => d.loai === 'ban-an').length} bản án, ${(c.docs || []).filter((d) => d.loai === 'an-le').length} án lệ (của tài khoản này).` : 'Kho bản án, án lệ của bạn đang trống.'} <a href="#toa-an/kho-ban-an">${icon('book', 'ic-sm')}Kho bản án, án lệ</a> — chỉ so sánh với văn bản có trong kho, không tự tạo bản án.</p>
+    <p class="hint">${nBa ? `Kho có ${nBa} bản án (của tài khoản này)` : 'Kho bản án của bạn đang trống'}; ${nAl} án lệ có sẵn trong phần mềm được dùng tự động. <a href="#toa-an/kho-ban-an">${icon('book', 'ic-sm')}Kho bản án, án lệ</a> — chỉ so sánh với văn bản có trong kho, không tự tạo bản án.</p>
     ${R.similar
       .map((s) => `<section class="panel ct-sec"><h2>${icon('gavel', 'ic-sm')}Bản án tương tự — ${escapeHtml(s.d.hoTen || 'bị cáo')}</h2>
         ${s.stats ? `<p class="ct-range"><b>${s.stats.n} bản án cùng ${s.stats.pham === 'khoan' ? 'điều, khoản' : `Điều ${escapeHtml(s.d.toiDanh?.[0]?.dieu || '')} (khác khoản)`}:</b> ${s.stats.min != null ? `mức tù từ ${fmtMonths(s.stats.min)} đến ${fmtMonths(s.stats.max)}, trung vị ${fmtMonths(s.stats.median)}` : 'không có mức tù'}; ${s.stats.anTreo} bản án cho hưởng án treo.</p>` : '<p class="hint">Chưa có bản án cùng điều luật trong kho.</p>'}
@@ -112,13 +111,12 @@ export function tuongTuHtml(c) {
 function goiYHtml(R, c) {
   const list = R.anLeGoiY || [];
   const hasSrc = (c.rec.sources || []).some((s) => (s.text || '').length > 40);
-  const inKho = new Set((c.docs || []).filter((d) => d.loai === 'an-le').map((d) => String(d.so || '').toUpperCase()));
   return `<section class="panel ct-sec"><h2>${icon('sparkles', 'ic-sm')}Án lệ gợi ý theo nội dung vụ án</h2>
     ${!hasSrc ? '<p class="hint">Tải tài liệu (cáo trạng, bản án, lời khai) ở tab Tài liệu để phần mềm so nội dung vụ án với tình huống, từ khóa của 90 án lệ.</p>' : !c.anLe ? '<p class="hint">Đang tải dữ liệu án lệ…</p>' : !list.length ? '<p class="hint">Không có án lệ nào có từ khóa hoặc tình huống khớp với tài liệu đã nạp.</p>' : `<ul class="ct-els">${list
       .map((g) => `<li class="${g.score >= 8 ? 'ok' : ''}"><span><b>Án lệ ${escapeHtml(g.a.so)}</b> ${escapeHtml(g.a.ten)} <small>(${LV[g.a.linhVuc] || ''}${g.a.dieu?.length ? ` · Điều ${g.a.dieu.join(', ')} BLHS` : ''} · áp dụng từ ${escapeHtml(g.a.apDung || '—')})</small>
         ${g.why.length ? `<small class="ct-dl-note">Khớp từ khóa: ${g.why.map((w) => `“${escapeHtml(w)}”`).join(', ')}</small>` : `<small class="ct-dl-note">Tình huống án lệ có ${g.hit} cụm từ trùng với tài liệu</small>`}
         ${g.a.tinhHuong ? `<blockquote class="ct-law">Tình huống: ${escapeHtml(g.a.tinhHuong)}</blockquote>` : g.a.khaiQuat ? `<blockquote class="ct-law">${escapeHtml(g.a.khaiQuat)}</blockquote>` : ''}${g.a.giaiPhap ? `<blockquote class="ct-fact">Giải pháp pháp lý: ${escapeHtml(g.a.giaiPhap)}</blockquote>` : ''}
-        <span class="inline">${inKho.has(g.a.so) ? '<span class="badge badge-success">Trong kho</span>' : `<button class="btn btn-sm" type="button" data-al-kho="${escapeHtml(g.a.so)}">${icon('download', 'ic-sm')}Nạp vào kho</button>`}<a class="btn btn-sm btn-ghost" href="#toa-an/an-le">${icon('eye', 'ic-sm')}Xem ở trang Án lệ</a></span></span></li>`)
+        <span class="inline"><a class="btn btn-sm btn-ghost" href="#toa-an/an-le">${icon('eye', 'ic-sm')}Xem ở trang Án lệ</a></span></span></li>`)
       .join('')}</ul>`}
   </section>`;
 }
@@ -138,16 +136,6 @@ export function bindThamTra(out, { ctx, getRec, getCtx, save, update }) {
   });
   out.addEventListener('click', async (e) => {
     const rec = getRec();
-    const kho = e.target.closest('[data-al-kho]');
-    if (kho) {
-      const a = getCtx().anLe?.get(kho.dataset.alKho);
-      if (!a) return;
-      kho.disabled = true;
-      await courtBaDb.put(khoDocFromData(a));
-      toast(`Đã nạp án lệ ${a.so} vào kho`);
-      document.dispatchEvent(new CustomEvent('kho-changed'));
-      return;
-    }
     if (e.target.closest('[data-tt-report]')) {
       const doc = report();
       downloadBlob(buildDocx(doc, doc.title.name), safeFileName(`Bao-cao-tham-tra-${rec.ten || ''}`), DOCX_MIME);

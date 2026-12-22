@@ -5569,3 +5569,53 @@ body.dg-lock { overflow: hidden; }
 .wz-law-time { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
 .wz-law-time > p { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 6px; line-height: 1.5; }
 .wz-law-time > p > .ic { flex: none; margin-top: 3px; color: var(--text-3); }
+
+/* ================= Ô tìm dùng chung của nhóm Pháp luật (law-search-bar.js) ================= */
+.ls-bar { display: flex; gap: 8px; align-items: stretch; max-width: 760px; margin: 0 0 4px; }
+.ls-field { position: relative; flex: 1; display: flex; align-items: center; min-width: 0; }
+.ls-field .ic { position: absolute; left: 12px; color: var(--text-3); pointer-events: none; }
+.ls-field .input { width: 100%; min-height: 44px; padding-left: 36px; font-size: 15px; }
+.ls-bar .btn { min-height: 44px; }
+.ls-bar .input:focus-visible, .ls-bar .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ls-hint { margin: 0 0 14px; font-size: 12px; color: var(--text-2); }
+.ls-also { margin: -4px 0 10px; font-size: 13px; color: var(--text-2); }
+.ls-also b { color: var(--text); font-weight: 600; }
+.ls-results { max-width: 80ch; margin: 0 0 16px; }
+.ls-results ul { gap: 0; }
+.ls-results li { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 10px 2px; }
+.ls-results li:first-child { border-top: 1px solid var(--line); }
+.ls-results li a { color: var(--accent); }
+.ls-results li small { display: block; margin-top: 2px; font-size: 12px; }
+.ls-results li p { font-size: 15px; }
+.ls-results mark, .bl-vb mark, .bl-title mark, .lg-hits mark, .al-table mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+.ls-other { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 10px; font-size: 13px; color: var(--text-2); }
+.bl-vb p.bl-hit { background: var(--accent-soft); border-radius: 4px; }
+.ls-back { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font-size: 13px; }
+@media (max-width: 760px) {
+  .ls-bar .btn { padding: 0 14px; }
+}
+
+/* v2.58 — Án lệ liên quan theo tội danh (Cây hỏi đáp, trang điều BLHS). Án lệ có sẵn, không cần nạp kho. */
+.al-rel-sec { margin: 20px 0 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+.al-rel-sec h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.al-rel-sec h2 .ic-sm { flex: none; color: var(--text-2); }
+.al-rel-sec h2 small { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.al-rel-sec > .hint { margin: 0 0 10px; }
+.al-rel-table td { vertical-align: top; }
+.al-rel-table td:first-child { white-space: nowrap; font-weight: 600; }
+.al-rel-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.al-rel-table details { margin-top: 4px; }
+.al-rel-table summary { cursor: pointer; display: list-item; padding: 4px 0; min-height: 28px; box-sizing: border-box; font-weight: 500; }
+.al-rel-table summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.al-gist { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); max-width: 70ch; }
+.lg-anle:empty, [data-bluat-anle]:empty { display: none; }
+@media (max-width: 640px) {
+  .al-rel-table thead { display: none; }
+  .al-rel-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .al-rel-table td { border: 0; padding: 0; }
+  .al-rel-table td:nth-child(2) { grid-column: 1 / -1; }
+  .al-rel-table .num { text-align: left; }
+  .al-rel-table .btn, .al-rel-table summary { min-height: 44px; }
+}
+.al-rel-table td small { display: block; font-size: 12px; color: var(--text-2); }
+.al-gist p { margin: 4px 0 0; }

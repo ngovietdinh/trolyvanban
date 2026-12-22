@@ -24,12 +24,12 @@ async function setup(page) {
   await page.goto('/app.html#toa-an/kho-ban-an');
   await page.fill('[data-kho-paste]', BAN_AN.replace('25/2026', '11/2025').replace('08 (tám) năm', '03 (ba) năm').replace('khoản 3 Điều 174;', 'khoản 2 Điều 174;'));
   await page.click('[data-kho-add]');
-  await expect(page.locator('[data-kho-count]')).toHaveText('1 bản án · 0 án lệ');
+  await expect(page.locator('[data-kho-count]')).toContainText('1 bản án, 0 án lệ bạn nạp');
   await page.fill('[data-kho-paste]', BAN_AN.replace('25/2026', '12/2025').replace('08 (tám) năm', '04 (bốn) năm').replace('khoản 3 Điều 174;', 'khoản 2 Điều 174;'));
   await page.click('[data-kho-add]');
   await page.fill('[data-kho-paste]', AN_LE);
   await page.click('[data-kho-add]');
-  await expect(page.locator('[data-kho-count]')).toHaveText('2 bản án · 1 án lệ');
+  await expect(page.locator('[data-kho-count]')).toContainText('2 bản án, 1 án lệ bạn nạp');
   await expect(page.locator('[data-kho-list]')).toContainText('Nguyễn Văn An: khoản 2 Điều 174 — 3 năm tù');
   await page.fill('[data-kho-q]', '99/2026');
   await expect(page.locator('[data-kho-row]')).toHaveCount(1);

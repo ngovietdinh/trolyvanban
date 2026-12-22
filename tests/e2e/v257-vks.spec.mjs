@@ -8,10 +8,10 @@ test.describe('Văn bản phối hợp với Viện kiểm sát', () => {
     await freshApp(page, '#bo-luat/vks');
     await expect(page.locator('.page-title')).toHaveText('Văn bản phối hợp với Viện kiểm sát');
     await expect(page.locator('.vks-table tbody tr')).toHaveCount(8);
-    await page.fill('[data-vks-q]', 'bao linh');
-    await expect(page.locator('.vks-results h2')).toContainText('điều có');
+    await page.fill('[data-ls-q]', 'bao linh');
+    await expect(page.locator('.vks-results h2')).toContainText('kết quả cho');
     await page.locator('.vks-results a', { hasText: 'Áp dụng biện pháp bảo lĩnh' }).first().click();
-    await expect(page).toHaveURL(/#bo-luat\/ttlt-01-2026\/21$/);
+    await expect(page).toHaveURL(/#bo-luat\/ttlt-01-2026\/21\?q=bao/);
     await expect(page.locator('[data-bluat-article="21"] .bl-title')).toHaveText('Điều 21. Áp dụng biện pháp bảo lĩnh');
     await expect(page.locator('.vks-toc [aria-current="true"]')).toContainText('Điều 21.');
     await page.getByRole('link', { name: 'Điều 22' }).first().click();

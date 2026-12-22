@@ -22,7 +22,8 @@ import { thamTraHtml, chungCuHtml, tuongTuHtml, bindThamTra, thamTraAiPrompt } f
 import { buildReplyLetter } from '../legal/court-review.js';
 import { renderKho } from './toa-an-kho.js';
 import { renderAnLe } from './toa-an-an-le.js';
-import { loadAnLeData } from '../legal/an-le-data.js';
+import { loadAnLeData, withBuiltinAnLe } from '../legal/an-le-data.js';
+import { findAnLe } from '../legal/an-le-catalog.js';
 import { loadBook } from '../legal/binh-luan-store.js';
 import { dropzoneHtml, bindDropzone, readAll } from './acts-review.js';
 import { buildDocx, safeFileName } from '../lib/docx.js';
@@ -164,6 +165,8 @@ export function render(ctx, params = []) {
   const panes = {};
   let khoDocs = [];
   let anLeData = null;
+  // Kho bản án của tài khoản + án lệ có sẵn trong phần mềm (không cần nạp vào kho).
+  const allKho = () => withBuiltinAnLe(khoDocs, anLeData, (so) => findAnLe(so)?.dieu || []);
   loadAnLeData().then((d) => {
     anLeData = d;
     if (root.isConnected && tab === 'tuong-tu') update();
@@ -445,7 +448,7 @@ export function render(ctx, params = []) {
     else if (tab === 'hinh-phat') panes['hinh-phat'] ? panes['hinh-phat'].refresh() : (panes['hinh-phat'] = mountPenaltyPane($('[data-pane="hinh-phat"]', root), { rec, save, getBook: () => book }));
     else if (tab === 'bieu-mau') panes['bieu-mau'] ? panes['bieu-mau'].refresh() : (panes['bieu-mau'] = mountFormsPane($('[data-pane="bieu-mau"]', root), { ctx, rec, save }));
     if (!inOut) return;
-    const tctx = { rec, book, laws: laws(), docs: khoDocs, anLe: anLeData, aiText: aiText['tham-tra'], aiBusy };
+    const tctx = { rec, book, laws: laws(), docs: allKho(), anLe: anLeData, aiText: aiText['tham-tra'], aiBusy };
     out.innerHTML = tab === 'phan-tich' ? analysisHtml() : tab === 'kiem-tra' ? checkHtml() : tab === 'tham-tra' ? thamTraHtml(tctx) : tab === 'chung-cu' ? chungCuHtml(tctx) : tab === 'tuong-tu' ? tuongTuHtml(tctx) : reviewHtml();
   }, 120);
 
@@ -686,7 +689,7 @@ export function render(ctx, params = []) {
       }),
     );
     const out = $('[data-ct-out]', root);
-    bindThamTra(out, { ctx, getRec: () => rec, getCtx: () => ({ book, laws: laws(), docs: khoDocs, anLe: anLeData }), save, update });
+    bindThamTra(out, { ctx, getRec: () => rec, getCtx: () => ({ book, laws: laws(), docs: allKho(), anLe: anLeData }), save, update });
     out.addEventListener('click', (e) => {
       if (e.target.closest('[data-don-export]')) {
         const doc = reviewDoc();
@@ -724,7 +727,7 @@ export function render(ctx, params = []) {
     let system;
     let content;
     if (kind === 'tham-tra') {
-      ({ system, content } = thamTraAiPrompt({ rec, book, laws: laws(), docs: khoDocs, anLe: anLeData }));
+      ({ system, content } = thamTraAiPrompt({ rec, book, laws: laws(), docs: allKho(), anLe: anLeData }));
     } else if (don) {
       const r = assess(don);
       const sum = r.items.map((it) => `- ${it.label}: ${KET_LUAN[it.kl]}`).join('\n');

@@ -37,7 +37,7 @@ export async function renderKho(ctx) {
   const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   function drawList() {
     const list = docs.filter((d) => (!filter.loai || d.loai === filter.loai) && (!filter.q || fold([d.so, d.ten, d.toa, ...(d.bc || []).map((b) => `${b.hoTen} dieu ${b.dieu}`), ...(d.dieu || []).map((x) => `dieu ${x}`)].join(' ')).includes(fold(filter.q))));
-    $('[data-kho-count]', page).textContent = `${docs.filter((d) => d.loai === 'ban-an').length} bản án · ${docs.filter((d) => d.loai === 'an-le').length} án lệ`;
+    $('[data-kho-count]', page).textContent = `${docs.filter((d) => d.loai === 'ban-an').length} bản án, ${docs.filter((d) => d.loai === 'an-le').length} án lệ bạn nạp; 90 án lệ có sẵn trong phần mềm, không cần nạp`;
     $('[data-kho-list]', page).innerHTML = list.length
       ? `<div class="tt-table-wrap"><table class="cf-table tt-table"><thead><tr><th>Văn bản</th><th>Nội dung đọc được</th><th></th></tr></thead><tbody>${list
           .map((d) => `<tr data-kho-row="${d.id}"><td><span class="badge">${d.loai === 'an-le' ? 'Án lệ' : 'Bản án'}</span> <strong>${escapeHtml(d.so || d.ten)}</strong><small>${escapeHtml([d.toa, d.ngay, d.name].filter(Boolean).join(' · '))}</small></td><td>${

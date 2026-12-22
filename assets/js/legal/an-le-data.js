@@ -40,6 +40,20 @@ export function khoDocFromData(a, dieu = []) {
   };
 }
 
+/**
+ * Kho bản án của tài khoản + 90 án lệ kèm phần mềm (dữ liệu hệ thống, không cần nạp vào kho). Án lệ đã có trong kho
+ * (người dùng nạp bản riêng) thì giữ bản trong kho. Bản dựng từ dữ liệu hệ thống có builtin: true.
+ * catalogDieu(so) → điều luật án lệ viện dẫn theo danh mục (an-le-catalog.js).
+ */
+export function withBuiltinAnLe(docs = [], data = null, catalogDieu = () => []) {
+  if (!data?.size) return docs;
+  const norm = (s) => String(s || '').toUpperCase().replace(/\s+/g, '');
+  const have = new Set(docs.filter((d) => d.loai === 'an-le').map((d) => norm(d.so)));
+  const add = [];
+  for (const a of data.values()) if (!have.has(norm(a.so))) add.push({ ...khoDocFromData(a, catalogDieu(a.so)), builtin: true, id: `builtin-${a.so}` });
+  return [...docs, ...add];
+}
+
 /* ---------------- Cấu trúc án lệ, xuất Word ---------------- */
 const SEC_RE = [
   ['nguon', /^Nguồn án lệ\s*:?\s*$/i],

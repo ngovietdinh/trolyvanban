@@ -40,22 +40,23 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     t.assertClean();
   });
 
-  test('án lệ: 90 án lệ kèm toàn văn, lọc hình sự, tìm theo điều luật, xem, nạp tất cả vào kho, gợi ý khi thẩm tra', async ({ page }) => {
+  test('án lệ: 90 án lệ kèm toàn văn có sẵn (không cần nạp kho), lọc hình sự, tìm theo điều luật, xem, tự gợi ý khi thẩm tra', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#toa-an/an-le', { agency: 'toa-an' });
     await expect(page.locator('.al-table tbody tr')).toHaveCount(90);
     await expect(page.locator('.page-sub')).toContainText('90 án lệ có toàn văn kèm phần mềm');
-    await expect(page.locator('[data-al-count]')).toContainText('90/90 án lệ · 0 đã nạp vào kho');
-    await expect(page.locator('[data-al-row="47/2021/AL"]')).toContainText('Kèm phần mềm');
+    await expect(page.locator('[data-al-count]')).toContainText('90/90 án lệ');
+    await expect(page.locator('[data-al-row="47/2021/AL"]')).toContainText('Có sẵn');
+    await expect(page.locator('[data-al-add], [data-al-add-all], [data-al-thieu]')).toHaveCount(0);
     await page.selectOption('[data-al-lv]', 'hs');
     await expect(page.locator('.al-table tbody tr')).toHaveCount(21);
     await expect(page).toHaveURL(/#toa-an\/an-le\/hs$/);
-    await page.fill('[data-al-q]', '174');
+    await page.fill('[data-ls-q]', '174');
     await expect(page.locator('.al-table tbody tr')).toHaveCount(1);
     await expect(page.locator('.al-table tbody tr').first()).toContainText('75/2025/AL');
-    await page.fill('[data-al-q]', 'hung khi nguy hiem');
+    await page.fill('[data-ls-q]', 'hung khi nguy hiem');
     await expect(page.locator('[data-al-row="47/2021/AL"]')).toBeVisible();
-    await page.fill('[data-al-q]', '');
+    await page.fill('[data-ls-q]', '');
     // Hộp xem: tình huống, giải pháp, quy định, toàn văn.
     await page.locator('[data-al-view="47/2021/AL"]').click();
     await expect(page.locator('.modal .al-view')).toContainText('Tình huống án lệ');
@@ -63,20 +64,11 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     await expect(page.locator('.modal .al-view')).toContainText('Giải pháp pháp lý');
     await expect(page.locator('.modal .al-meta')).toContainText('594/QĐ-CA');
     await page.locator('.modal [data-close]').last().click();
-    // Nạp một án lệ, rồi nạp tất cả.
-    await page.locator('[data-al-add="47/2021/AL"]').click();
-    await expect(page.locator('[data-al-row="47/2021/AL"]')).toContainText('Trong kho');
-    await page.selectOption('[data-al-lv]', '');
-    await page.locator('[data-al-add-all]').click();
-    await expect(page.locator('.toast').last()).toContainText('Đã nạp 89 án lệ');
-    await expect(page.locator('[data-al-count]')).toContainText('90 đã nạp vào kho');
-    await page.check('[data-al-thieu]');
-    await expect(page.locator('.al-table tbody tr')).toHaveCount(0);
-    // Kho ghi nhận; trang kho có khối tìm trên mạng.
+    // Án lệ có sẵn: trang kho ghi rõ, không cần nạp; trang kho có khối tìm trên mạng.
     await page.goto('/app.html#toa-an/kho-ban-an');
-    await expect(page.locator('[data-kho-count]')).toContainText('90 án lệ');
+    await expect(page.locator('[data-kho-count]')).toContainText('90 án lệ có sẵn trong phần mềm');
     await expect(page.locator('[data-kho-net]')).toBeVisible();
-    // Vụ án Điều 123: án lệ trong kho hiện với khái quát nội dung.
+    // Vụ án Điều 123: án lệ có sẵn tự hiện với khái quát nội dung (không nạp kho).
     await page.goto('/app.html#toa-an');
     await page.click('[data-new="so-tham"]');
     await page.click('[data-ct-save]'); // hồ sơ mới là bản nháp — lưu vào sổ
@@ -104,7 +96,7 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     const d1 = await dl1;
     expect(d1.suggestedFilename()).toBe('an-le-47-2021-al.docx');
     await expect(page.locator('.toast').last()).toContainText('đúng cấu trúc');
-    await page.fill('[data-al-q]', 'giet nguoi');
+    await page.fill('[data-ls-q]', 'giet nguoi');
     // Tìm cả trong từ khóa / tình huống nên số dòng phụ thuộc gói dữ liệu: chỉ cần ít hơn 21 và tên tệp khớp số dòng.
     await expect.poll(() => page.locator('.al-table tbody tr').count()).toBeLessThan(21);
     const n = await page.locator('.al-table tbody tr').count();
@@ -114,7 +106,7 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     const d2 = await dl2;
     expect(d2.suggestedFilename()).toBe(`tuyen-tap-${n}-an-le.docx`);
     // Từ hộp xem (xóa bộ lọc để thấy lại 75/2025/AL).
-    await page.fill('[data-al-q]', '');
+    await page.fill('[data-ls-q]', '');
     await expect(page.locator('.al-table tbody tr')).toHaveCount(21);
     await page.locator('[data-al-view="75/2025/AL"]').click();
     const dl3 = page.waitForEvent('download');
@@ -123,7 +115,7 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     t.assertClean();
   });
 
-  test('gợi ý án lệ theo nội dung tài liệu vụ án (từ khóa, tình huống), nạp vào kho ngay tại tab, AI nhận khối án lệ', async ({ page }) => {
+  test('gợi ý án lệ theo nội dung tài liệu vụ án (từ khóa, tình huống), không còn nút nạp kho, AI nhận khối án lệ', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#toa-an', { agency: 'toa-an' });
     await page.click('[data-new="so-tham"]');
@@ -143,9 +135,7 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     await expect(box).toContainText('Án lệ 47/2021/AL');
     await expect(box).toContainText('Khớp từ khóa: “Hung khí nguy hiểm”');
     await expect(box).toContainText('Giải pháp pháp lý: Trường hợp này, Tòa án phải xác định bị cáo chịu trách nhiệm hình sự về tội “Giết người”');
-    await page.locator('[data-al-kho="47/2021/AL"]').click();
-    await expect(page.locator('.toast').last()).toContainText('Đã nạp án lệ 47/2021/AL');
-    await expect(box).toContainText('Trong kho');
+    await expect(page.locator('[data-al-kho]')).toHaveCount(0);
     // Khối án lệ trong lời nhắc AI.
     const prompt = await page.evaluate(async () => {
       const { thamTraAiPrompt } = await import('/assets/js/views/toa-an-tham-tra.js');
@@ -158,7 +148,7 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     t.assertClean();
   });
 
-  test('án lệ chưa nạp: tab Bản án tương tự vẫn gợi ý tình huống, giải pháp từ gói kèm phần mềm', async ({ page }) => {
+  test('kho trống: tab Bản án tương tự tự dùng án lệ có sẵn (tình huống, giải pháp) — không cần nạp kho', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#toa-an', { agency: 'toa-an' });
     await page.click('[data-new="so-tham"]');
@@ -172,9 +162,9 @@ test.describe('v2.45 — Giám đốc thẩm, danh mục án lệ, tải bản �
     });
     await page.reload();
     await page.locator('[data-ct-tab="tuong-tu"]').click();
-    await expect(page.locator('.tt-wrap')).toContainText('chưa nạp vào kho');
-    await expect(page.locator('.tt-wrap')).toContainText('75/2025/AL');
-    await expect(page.locator('.tt-wrap')).toContainText('Tình huống:');
+    await expect(page.locator('.tt-wrap')).toContainText('án lệ có sẵn trong phần mềm được dùng tự động');
+    await expect(page.locator('.tt-wrap')).toContainText('Án lệ 75/2025/AL');
+    await expect(page.locator('.tt-wrap')).toContainText('Tình huống');
     await expect(page.locator('.tt-wrap')).toContainText('Trộm cắp tài sản');
     t.assertClean();
   });

@@ -3,7 +3,9 @@
 // Nghị quyết 54/2026/QH16. Trạng thái trên URL: #bo-luat/<văn bản>/<số điều>; ngày lưu theo tài khoản.
 import { $, $$, icon, toast, escapeHtml, debounce } from '../ui.js';
 import { store } from '../lib/store.js';
-import { foldKeep, tokens, matchAt } from '../lib/universal-search.js';
+import { searchArticles, hashQuery, setHashQuery, withQuery, lineOfRef } from '../legal/law-search.js';
+import { searchBarHtml, bindSearchBar, resultsHtml, markIn } from './law-search-bar.js';
+import { anLeForArticle } from './an-le-related.js';
 import { isVksRoute, drawVks } from './vks-docs.js';
 import { LAW_VERSIONS, GUIDE_DOCS, VKS_DOCS, DEATH_REMOVED_2026, versionById, versionAt, loadVersion, loadMap, loadGuide, cv732Items, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
 
@@ -40,14 +42,14 @@ function tocHtml(law, cur) {
     .join('');
 }
 
-function articleHtml(law, a) {
+function articleHtml(law, a, hit = -1) {
   const crumbs = [a.phan, a.chuong ? `Chương ${a.chuong}. ${a.chuongTen}` : '', a.muc].filter(Boolean);
   const sd = (a.suaDoi || []).map((x) => `<span class="badge badge-warning">Sửa đổi bởi ${escapeHtml(x.luat)} (hiệu lực ${fmtIso(x.tu)})</span>`).join(' ');
   return `<article class="bl-article bluat-article" data-bluat-article="${escapeHtml(a.so)}">
     ${crumbs.length ? `<p class="bl-crumbs">${crumbs.map((c) => `<span>${escapeHtml(c)}</span>`).join('<span aria-hidden="true">›</span>')}</p>` : ''}
     <h2 class="bl-title" data-no-law-link>Điều ${escapeHtml(a.so)}. ${escapeHtml(a.ten)}</h2>
     ${sd ? `<p class="bluat-badges">${sd}</p>` : ''}
-    <section class="bl-vb" aria-label="Nội dung điều luật">${a.vb.map((l) => `<p${lineClass(l) ? ` class="${lineClass(l)}"` : ''}>${escapeHtml(l)}</p>`).join('') || '<p class="bl-none">(Không có nội dung)</p>'}</section>
+    <section class="bl-vb" aria-label="Nội dung điều luật">${a.vb.map((l, i) => { const c = [lineClass(l), i === hit ? 'bl-hit' : ''].filter(Boolean).join(' '); return `<p${c ? ` class="${c}"` : ''}>${escapeHtml(l)}</p>`; }).join('') || '<p class="bl-none">(Không có nội dung)</p>'}</section>
     ${a.chuThich?.length ? `<details class="bluat-notes"><summary>Chú thích hợp nhất (${a.chuThich.length})</summary><ol>${a.chuThich.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ol></details>` : ''}
   </article>`;
 }
@@ -70,11 +72,14 @@ export function render(ctx, params = []) {
     const my = ++token;
     const { id, so } = want();
     const v = versionById(id);
+    const hq = hashQuery();
+    const q0 = hq.get('q') || '';
     const applied = date ? versionAt(date) : null;
     root.innerHTML = `<div class="page bl-page bluat-page">
       <div class="page-head"><div><h1 class="page-title">Bộ luật Hình sự <em>các thời kỳ</em></h1>
         <p class="page-sub">Nguyên văn BLHS 1985, 1999, 2015 và BLHS 2026 — nhập ngày thực hiện hành vi để mở đúng bộ luật có hiệu lực và điều tương ứng.</p></div>
       </div>
+      ${searchBarHtml({ placeholder: `Tìm trong ${v.ngan}: số điều, khoản hoặc nội dung…`, value: q0, label: `Tìm trong ${v.ngan}` })}
       <form class="bluat-bar panel" data-bluat-form onsubmit="return false">
         <label class="field"><span class="label">Ngày thực hiện hành vi</span><input class="input" type="date" data-bluat-date value="${date}" min="1986-01-01" /></label>
         <label class="field"><span class="label">Ngày giải quyết (để trống: hôm nay)</span><input class="input" type="date" data-bluat-xx value="${xetXu}" /></label>
@@ -92,7 +97,6 @@ export function render(ctx, params = []) {
       ${guideLinksHtml('')}
       <div class="bl-layout">
         <details class="bl-toc-wrap" ${matchMedia('(max-width: 900px)').matches && so ? '' : 'open'}><summary class="bl-toc-head">${icon('layers', 'ic-sm')}Mục lục ${escapeHtml(v.ngan)}</summary>
-          <label class="bl-search">${icon('search', 'ic-sm')}<input class="input input-sm" type="search" placeholder="Số điều hoặc từ khóa (không dấu được)…" data-bluat-q aria-label="Tìm trong ${escapeHtml(v.ngan)}" /></label>
           <nav class="bl-toc" aria-label="Mục lục" data-bluat-toc><p class="hint">Đang tải ${escapeHtml(v.ngan)}…</p></nav>
         </details>
         <div class="bl-main" data-bluat-main><p class="hint">Đang tải nguyên văn ${escapeHtml(v.ten)}…</p></div>
@@ -111,13 +115,19 @@ export function render(ctx, params = []) {
     const art = law.articles.find((a) => a.so === so) || null;
     $('[data-bluat-toc]', root).innerHTML = tocHtml(law, art?.so);
     const main = $('[data-bluat-main]', root);
+    if (!art && q0) return search(law, q0);
     if (!art) {
       main.innerHTML = `${lawInfoHtml(law)}${so ? `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(v.ngan)} không có Điều ${escapeHtml(so)}${law.baiBo?.length ? ' (có thể thuộc chương đã bị bãi bỏ)' : ''} — chọn điều trong mục lục.</span></p>` : '<p class="hint">Chọn một điều trong mục lục, hoặc gõ số điều vào ô tìm.</p>'}`;
       return;
     }
     store.set(LAST_KEY, { id, so: art.so });
-    main.innerHTML = `${navHtml(law, art)}${articleHtml(law, art)}<div data-bluat-cv></div><div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
+    const hit = hq.get('k') ? lineOfRef(art.vb, hq.get('k'), hq.get('d') || '') : -1;
+    const back = q0 ? `<a class="ls-back" href="${withQuery(verHref(id, ''), q0)}">${icon('chevron-left', 'ic-sm')}Kết quả tìm “${escapeHtml(q0)}”</a>` : '';
+    main.innerHTML = `${back}${navHtml(law, art)}${articleHtml(law, art, hit)}<div data-bluat-anle></div><div data-bluat-cv></div><div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
     $('[data-bluat-toc] [aria-current="true"]', root)?.scrollIntoView({ block: 'center' });
+    if (q0) markIn($('.bl-article', main), q0);
+    ($('.bl-vb .bl-hit', main) || (q0 ? $('.bl-vb mark', main) : null))?.scrollIntoView({ block: 'center' });
+    anLeForArticle(ctx, $('[data-bluat-anle]', main), law.id, art.so, () => my === token);
     if (law.id === 'blhs-2026') fillCv(art, my);
     fillTime(law, art, my);
     fillMap(law, art, my);
@@ -147,7 +157,9 @@ export function render(ctx, params = []) {
     root.innerHTML = `<div class="page bl-page bluat-page">
       <div class="page-head"><div><h1 class="page-title">${escapeHtml(doc.ngan)}</h1><p class="page-sub">${escapeHtml(doc.moTa)}.</p></div>
         <a class="btn" href="#bo-luat">${icon('chevron-left', 'ic-sm')}BLHS các thời kỳ</a></div>
+      ${searchBarHtml({ placeholder: `Tìm trong ${doc.ngan}: số điều hoặc nội dung…`, value: hashQuery().get('q') || '', label: `Tìm trong ${doc.ngan}` })}
       ${guideLinksHtml(doc.id)}
+      <div data-bluat-res></div>
       <div class="bluat-doc" data-bluat-doc><p class="hint">Đang tải ${escapeHtml(doc.ngan)}…</p></div>
     </div>`;
     let d;
@@ -163,18 +175,66 @@ export function render(ctx, params = []) {
     const linkCite = (t) => escapeHtml(t).replace(/(Điều\s+)(\d{1,3})/gu, (m, a, n) => `${a}<a href="${verHref('blhs-2026', n)}">${n}</a>`);
     let body;
     if (d.loai === 'cong-van') {
-      body = `<article class="bl-article bluat-article"><section class="bl-vb">${d.vb.map((l) => `<p${lineClass(l) ? ` class="${lineClass(l)}"` : ''}>${escapeHtml(l)}</p>`).join('')}</section>
+      body = `<article class="bl-article bluat-article" data-ls-id="cv"><section class="bl-vb">${d.vb.map((l) => `<p${lineClass(l) ? ` class="${lineClass(l)}"` : ''}>${escapeHtml(l)}</p>`).join('')}</section>
         <p class="bluat-sign">${d.ky.map(escapeHtml).join('<br>')}</p></article>
         ${d.phuLuc
           .map(
             (p, i) => `<section class="bluat-map bluat-pl"><h3>Phụ lục ${i ? 'II' : 'I'}. ${escapeHtml((p.ten.charAt(0) + p.ten.slice(1).toLowerCase()).replace(/bộ luật hình sự/g, 'Bộ luật Hình sự'))}</h3><p class="hint">${escapeHtml(p.moTa.replace(/TỐI CAO/g, 'tối cao'))} — ${p.items.length} mục.</p>
             <div class="tt-table-wrap"><table class="cf-table"><thead><tr><th class="num">Số</th><th>Tội danh, quy định</th><th>Điều BLHS 2026</th><th>Nội dung</th></tr></thead><tbody>${p.items
-              .map((it) => `<tr><td class="num">${it.stt}</td><td>${escapeHtml(it.ten)}</td><td>${linkCite(it.dan)}${it.dieu.length > 1 ? ` <span class="muted">(${it.dieu.map(art2026).join(', ')})</span>` : ''}</td><td><details><summary>Xem trích dẫn</summary>${it.trich.map((t) => `<p>${escapeHtml(t)}</p>`).join('')}</details></td></tr>`)
+              .map((it) => `<tr data-ls-id="pl${i}-${it.stt}"><td class="num">${it.stt}</td><td>${escapeHtml(it.ten)}</td><td>${linkCite(it.dan)}${it.dieu.length > 1 ? ` <span class="muted">(${it.dieu.map(art2026).join(', ')})</span>` : ''}</td><td><details><summary>Xem trích dẫn</summary>${it.trich.map((t) => `<p>${escapeHtml(t)}</p>`).join('')}</details></td></tr>`)
               .join('')}</tbody></table></div></section>`,
           )
           .join('')}`;
     } else body = d.articles.map((a) => articleHtml(d, a)).join('');
     $('[data-bluat-doc]', root).innerHTML = head + body;
+    bindGuideSearch(doc, d);
+  }
+
+  /** Ô tìm trong nghị quyết, công văn: kết quả ở đầu trang, bấm kết quả → tới đúng điều / mục phụ lục (giữ trên URL). */
+  function bindGuideSearch(doc, d) {
+    const base = `#bo-luat/vb/${doc.id}`;
+    const items =
+      d.loai === 'cong-van'
+        ? [{ so: 'cv', ten: 'Nội dung công văn', vb: d.vb }, ...d.phuLuc.flatMap((p, i) => p.items.map((it) => ({ so: `pl${i}-${it.stt}`, ten: `Phụ lục ${i ? 'II' : 'I'}, mục ${it.stt}: ${it.ten}`, vb: [it.dan, ...it.trich] })))]
+        : d.articles;
+    d._ls ||= items;
+    const out = $('[data-bluat-res]', root);
+    const label = (r) => (d.loai === 'cong-van' ? '' : `Điều ${r.a.so}.`);
+    const go = (id, k = '', dd = '') => {
+      const el = root.querySelector(`[data-ls-id="${CSS.escape(id)}"], [data-bluat-article="${CSS.escape(id)}"]`);
+      if (!el) return;
+      el.querySelectorAll('details').forEach((x) => (x.open = true));
+      const a = d._ls.find((x) => x.so === id);
+      const li = k && a ? lineOfRef(a.vb, k, dd) : -1;
+      const p = li >= 0 ? el.querySelectorAll('.bl-vb p')[li] : null;
+      p?.classList.add('bl-hit');
+      (p || el).scrollIntoView({ block: p ? 'center' : 'start' });
+    };
+    const run = (q, { submit = false, load = false } = {}) => {
+      if (!q) {
+        out.innerHTML = '';
+        setHashQuery('');
+        return;
+      }
+      const res = searchArticles(d._ls, q);
+      if (res.ref) {
+        const a = res.results[0]?.a;
+        if (a && submit) return ctx.navigate(withQuery(base, '', { a: a.so, k: res.ref.khoan, d: res.ref.diem }));
+        out.innerHTML = a ? resultsHtml(res, q, { scope: doc.ngan, hrefOf: () => withQuery(base, '', { a: a.so, k: res.ref.khoan, d: res.ref.diem }), labelOf: label }) : `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(doc.ngan)} không có Điều ${escapeHtml(res.ref.so)}.</span></p>`;
+        return;
+      }
+      if (q.length < 2) return;
+      if (!load) setHashQuery(q);
+      out.innerHTML = resultsHtml(res, q, { scope: doc.ngan, hrefOf: (r) => withQuery(base, q, { a: r.a.so }), labelOf: label });
+    };
+    bindSearchBar(root, (q, o) => run(q, o));
+    const hq = hashQuery();
+    const q0 = hq.get('q') || '';
+    if (q0) {
+      run(q0, { load: true });
+      markIn($('[data-bluat-doc]', root), q0);
+    }
+    if (hq.get('a')) go(hq.get('a'), hq.get('k') || '', hq.get('d') || '');
   }
 
   function lawInfoHtml(law) {
@@ -249,27 +309,42 @@ export function render(ctx, params = []) {
     }
   }
 
-  function search(law, q) {
+  /** Tìm trong bộ luật đang xem: số điều / khoản → mở thẳng; chữ → danh sách điều xếp theo mức liên quan. */
+  function search(law, q, { submit = false } = {}) {
     const main = $('[data-bluat-main]', root);
-    const t = q.trim();
-    if (!t) return draw();
-    const num = /^(?:điều\s*)?(\d{1,3}[a-zđ]?)$/iu.exec(t);
-    if (num) {
-      const a = law.articles.find((x) => x.so === num[1].toLowerCase());
-      if (a) return ctx.navigate(verHref(law.id, a.so));
+    const t = (q || '').trim();
+    if (!t) {
+      setHashQuery('');
+      if (params[1]) return ctx.navigate(verHref(law.id, params[1]));
+      main.innerHTML = `${lawInfoHtml(law)}<p class="hint">Chọn một điều trong mục lục, hoặc gõ số điều vào ô tìm.</p>`;
+      return;
     }
-    const toks = tokens(t);
-    const res = [];
-    for (const a of law.articles) {
-      const ft = foldKeep(a.ten);
-      const inName = toks.every((k) => matchAt(ft, k).length);
-      const line = inName ? '' : a.vb.find((l) => toks.every((k) => matchAt(foldKeep(l), k).length));
-      if (inName || line) res.push({ a, line, rank: inName ? 0 : 1 });
-      if (res.length >= 120) break;
+    const res = searchArticles(law.articles, t);
+    if (res.ref) {
+      const a = res.results[0]?.a;
+      const to = a && withQuery(verHref(law.id, a.so), '', { k: res.ref.khoan, d: res.ref.diem });
+      if (a && submit) return ctx.navigate(to);
+      // Đang gõ: chỉ gợi ý, Enter mới mở (gõ "17" chưa xong "173" thì không nhảy trang).
+      if (a) {
+        main.innerHTML = resultsHtml(res, t, { scope: versionById(law.id).ngan, hrefOf: () => to, labelOf: () => `Điều ${a.so}${res.ref.khoan ? ` khoản ${res.ref.khoan}` : ''}${res.ref.diem ? ` điểm ${res.ref.diem}` : ''}.` });
+        return;
+      }
+      if (submit || t.length > 2) main.innerHTML = `<p class="note warn">${icon('alert', 'ic-sm')}<span>${escapeHtml(versionById(law.id).ngan)} không có Điều ${escapeHtml(res.ref.so)}${law.baiBo?.length ? ' (có thể thuộc chương đã bị bãi bỏ)' : ''}.</span></p>`;
+      return;
     }
-    res.sort((x, y) => x.rank - y.rank);
-    main.innerHTML = `<div class="bl-results"><h2>${res.length ? `${res.length >= 120 ? 'Hơn 120' : res.length} điều có “${escapeHtml(t)}” trong ${escapeHtml(versionById(law.id).ngan)}` : `Không thấy “${escapeHtml(t)}” trong ${escapeHtml(versionById(law.id).ngan)}`}</h2>
-      <ul>${res.map((r) => `<li><a href="${verHref(law.id, r.a.so)}"><b>Điều ${escapeHtml(r.a.so)}.</b> ${escapeHtml(r.a.ten)}</a>${r.line ? `<p>${escapeHtml(r.line.slice(0, 220))}</p>` : ''}</li>`).join('')}</ul></div>`;
+    if (t.length < 2) return;
+    // Đang đọc một điều mà gõ tìm: chuyển về danh sách kết quả của bộ luật (Back quay lại điều đang đọc).
+    if (params[1]) {
+      history.pushState(history.state, '', withQuery(verHref(law.id, ''), t));
+      params = [law.id];
+    } else setHashQuery(t);
+    const others = LAW_VERSIONS.filter((x) => x.id !== law.id).map((x) => `<a href="${withQuery(verHref(x.id, ''), t)}">${escapeHtml(x.ngan)}</a>`).join('');
+    main.innerHTML = resultsHtml(res, t, {
+      scope: versionById(law.id).ngan,
+      hrefOf: (r) => withQuery(verHref(law.id, r.a.so), t),
+      more: `<p class="ls-other"><span>Tìm ở bộ luật khác:</span>${others}</p>`,
+    });
+    $$('[data-bluat-toc] [aria-current]', root).forEach((x) => x.removeAttribute('aria-current'));
   }
 
   function bindTop() {
@@ -295,18 +370,9 @@ export function render(ctx, params = []) {
     };
     $('[data-bluat-date]', root).addEventListener('change', onDate);
     $('[data-bluat-xx]', root).addEventListener('change', onDate);
-    const q = $('[data-bluat-q]', root);
-    q.addEventListener(
-      'input',
-      debounce(async () => {
-        const law = await loadVersion(want().id).catch(() => null);
-        if (law) search(law, q.value);
-      }, 250),
-    );
-    q.addEventListener('keydown', async (e) => {
-      if (e.key !== 'Enter') return;
+    bindSearchBar(root, async (q, o) => {
       const law = await loadVersion(want().id).catch(() => null);
-      if (law) search(law, q.value);
+      if (law && root.isConnected) search(law, q, o);
     });
   }
 

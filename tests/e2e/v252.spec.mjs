@@ -33,11 +33,11 @@ test.describe('v2.52 — Bộ luật Hình sự các thời kỳ', () => {
     await page.click('[data-bluat-ver="blhs-2026"]');
     await expect(page).toHaveURL(/#bo-luat\/blhs-2026$/);
     await expect(page.locator('.bluat-info')).toContainText('36/2026/QH16');
-    await page.fill('[data-bluat-q]', 'giet nguoi');
+    await page.fill('[data-ls-q]', 'giet nguoi');
     await expect(page.locator('.bl-results')).toContainText('Điều 105. Tội giết người');
-    await page.fill('[data-bluat-q]', '');
-    await page.locator('[data-bluat-q]').fill('237');
-    await page.locator('[data-bluat-q]').press('Enter');
+    await page.fill('[data-ls-q]', '');
+    await page.locator('[data-ls-q]').fill('237');
+    await page.locator('[data-ls-q]').press('Enter');
     await expect(page).toHaveURL(/#bo-luat\/blhs-2026\/237$/);
     await expect(page.locator('[data-bluat-article="237"] .bl-title')).toContainText('ma túy');
     t.assertClean();

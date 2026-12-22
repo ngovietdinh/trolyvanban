@@ -1,5 +1,7 @@
 // Cây hỏi đáp pháp luật: lĩnh vực → nhóm → tội danh → hành vi → vấn đề cần làm rõ → bộ câu hỏi (chỉnh sửa được).
 import { $, $$, icon, toast, escapeHtml, copyText, downloadBlob, debounce, need, needAttr, warnMissing } from '../ui.js';
+import { parseRef, scoreText, everydayOf, highlightTokens, markHtml } from '../legal/law-search.js';
+import { fillAnLe } from './an-le-related.js';
 import { DOMAINS, findCrime, searchCrimes, generatePlan, planToText, SOURCE_LABELS, LEGAL_DISCLAIMER, ALL_CRIMES, crimeWithCustomActs, localFollowUps, CATALOG_STATUS, BUOC } from '../legal/engine.js';
 import { CATALOG } from '../legal/blhs-catalog.js';
 import { edNo, edArt, edTen, edHas, edLabel, editionInfo, onEdition, BASE } from '../legal/edition.js';
@@ -61,7 +63,7 @@ export function render(ctx, params = []) {
   <div class="legal">
     <aside class="lg-side" aria-label="Cây lĩnh vực và tội danh">
       <button class="lg-new-case" type="button" data-wizard>${icon('sparkles', 'ic-sm')}<span><strong>Phân tích vụ việc</strong><small>Nhập hành vi / tải Word, PDF → đề xuất điều luật</small></span></button>
-      <div class="lg-search">${icon('search', 'ic-sm')}<input type="search" placeholder="Tìm điều luật, tội danh, hành vi…" aria-label="Tìm tội danh" data-q /></div>
+      <div class="lg-search">${icon('search', 'ic-sm')}<input type="search" placeholder="Số điều, tội danh, hành vi (vd. ăn trộm xe máy)…" aria-label="Tìm tội danh" data-q data-ls-q /></div>
       <nav class="lg-tree" data-tree></nav>
     </aside>
     <section class="lg-main" data-main></section>
@@ -81,12 +83,23 @@ export function render(ctx, params = []) {
   /* ---------------- Cây bên trái ---------------- */
   function renderTree(q = '') {
     if (q.trim()) {
-      const num = /^(?:điều\s*|đ\.?\s*)?(\d{1,3}[a-zđ]?)$/iu.exec(q.trim());
-      const byNo = num ? ALL_CRIMES.filter((c) => edHas(c.dieu) && D(c.dieu) === num[1].toLowerCase()) : [];
-      const hits = [...byNo, ...searchCrimes(q).filter((c) => edHas(c.dieu) && !byNo.includes(c))];
+      // Số điều / khoản ("173", "k2 đ134") → đúng điều; chữ → tên tội và hành vi, hiểu cả lời thường ("ăn trộm" → trộm cắp).
+      const ref = parseRef(q);
+      const byNo = ref ? ALL_CRIMES.filter((c) => edHas(c.dieu) && D(c.dieu) === ref.so) : [];
+      const old = new Set(searchCrimes(q));
+      const scored = ref
+        ? []
+        : ALL_CRIMES.filter((c) => edHas(c.dieu) && !byNo.includes(c))
+            .map((c) => ({ c, s: scoreText(T(c), q) * 3 + scoreText(c.hanhVi.map((h) => h.ten).join('. '), q) + (old.has(c) ? 10 : 0) }))
+            .filter((x) => x.s > 0)
+            .sort((a, b) => b.s - a.s)
+            .map((x) => x.c);
+      const hits = [...byNo, ...scored];
+      const toks = highlightTokens(q);
+      const also = ref ? [] : everydayOf(q).map((e) => e.legal);
       tree.innerHTML = hits.length
-        ? `<div class="lg-hits">${hits.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''}" type="button" data-crime="${c.dieu}"><span class="lg-art">Đ.${D(c.dieu)}</span><span>${escapeHtml(T(c).replace(/^Tội /, ''))}</span></button>`).join('')}</div>`
-        : `<p class="lg-empty">Không tìm thấy tội danh phù hợp trong ${escapeHtml(editionInfo().ngan)}.</p>`;
+        ? `${also.length ? `<p class="ls-also lg-also">Hiểu là: ${also.map((x) => `<b>${escapeHtml(x)}</b>`).join(', ')}</p>` : ''}<div class="lg-hits">${hits.map((c) => `<button class="lg-leaf ${c.dieu === sel.dieu ? 'active' : ''}" type="button" data-crime="${c.dieu}"><span class="lg-art">Đ.${D(c.dieu)}</span><span>${markHtml(T(c).replace(/^Tội /, ''), toks, escapeHtml)}</span></button>`).join('')}</div>`
+        : `<p class="lg-empty">Không tìm thấy tội danh phù hợp trong ${escapeHtml(editionInfo().ngan)}. Thử gõ số điều hoặc tên hành vi (vd. “chiếm đoạt”, “gây thương tích”).</p>`;
       return;
     }
     const ed = editionInfo();
@@ -399,6 +412,7 @@ export function render(ctx, params = []) {
           ${nguyenVanHtml(crime)}
         </div>
       </header>
+      <div class="lg-anle" data-lg-anle></div>
 
       <div class="lg-steps">
         <section class="lg-step">
@@ -448,6 +462,8 @@ export function render(ctx, params = []) {
     renderStats();
     renderPanel();
     bindMain(crime);
+    // Án lệ liên quan: theo điều luật án lệ viện dẫn và theo nội dung (tên tội, hành vi, dấu hiệu) — dữ liệu có sẵn.
+    fillAnLe(ctx, $('[data-lg-anle]', root), { dieu2015: crime.dieu, text: [crime.ten, ...crime.hanhVi.map((h) => h.ten), ...crime.dauHieu].join('. '), title: `Điều ${D(crime.dieu)}` }, () => sel.dieu === crime.dieu);
   }
 
   function renderStats() {
