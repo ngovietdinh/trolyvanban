@@ -1,8 +1,9 @@
 {
-  "version": "2.58.0",
-  "date": "2026-12-22",
+  "version": "2.59.0",
+  "date": "2026-12-24",
   "notes": [
-    "Ô tìm thông minh ở mỗi mục Pháp luật (BLHS các thời kỳ, NQ54, CV732, NQ37, văn bản phối hợp VKS, Cây hỏi đáp, Án lệ): gõ số điều, khoản (k2 đ134) hoặc lời thường (ăn trộm xe máy), không dấu được; kết quả hiện ngay dưới ô tìm",
-    "Án lệ có sẵn trong phần mềm, tự hiện theo tội danh ở Cây hỏi đáp và trang điều BLHS; bỏ các nút nạp án lệ vào kho, thẩm tra tự dùng 90 án lệ"
+    "Mục mới Thư viện pháp luật: nguyên văn 283 văn bản (luật, nghị quyết, nghị định, thông tư) chia 15 chuyên ngành, tìm theo tên, số, điều luật hoặc nội dung, không dấu được",
+    "Gợi ý văn bản nên xem theo tội danh ở Thư viện, trang điều BLHS và Cây hỏi đáp; ghi rõ văn bản đang áp dụng, tạm ngưng, bị thay thế hoặc đã sửa đổi",
+    "Sửa lỗi kéo nhanh thanh menu bị lưu sai độ rộng và mục menu đang chọn khó đọc ở nền tối"
   ]
 }
