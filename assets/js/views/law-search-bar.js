@@ -17,10 +17,20 @@ export function searchBarHtml({ placeholder, value = '', label, hint = SEARCH_HI
 export function bindSearchBar(root, onSearch, { delay = 250 } = {}) {
   const input = $('[data-ls-q]', root);
   if (!input) return null;
-  const later = debounce(() => onSearch(input.value.trim(), { submit: false }), delay);
-  input.addEventListener('input', later);
+  let sent = null; // câu vừa bấm Tìm: lượt tìm trễ của chính câu đó không được chạy đè lên
+  const page = () => location.hash.split('?')[0];
+  let at = page(); // trang lúc gõ: đã bấm sang trang khác thì lượt tìm trễ không được ghi câu tìm vào trang mới
+  const later = debounce(() => {
+    if (input.isConnected && page() === at && input.value.trim() !== sent) onSearch(input.value.trim(), { submit: false });
+  }, delay);
+  input.addEventListener('input', () => {
+    sent = null;
+    at = page();
+    later();
+  });
   $('[data-ls-form]', root).addEventListener('submit', (e) => {
     e.preventDefault();
+    sent = input.value.trim();
     onSearch(input.value.trim(), { submit: true });
   });
   input.addEventListener('keydown', (e) => {

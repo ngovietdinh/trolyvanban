@@ -6,6 +6,7 @@ import { store } from '../lib/store.js';
 import { searchArticles, hashQuery, setHashQuery, withQuery, lineOfRef } from '../legal/law-search.js';
 import { searchBarHtml, bindSearchBar, resultsHtml, markIn } from './law-search-bar.js';
 import { anLeForArticle } from './an-le-related.js';
+import { libraryForArticle } from './library-related.js';
 import { isVksRoute, drawVks } from './vks-docs.js';
 import { LAW_VERSIONS, GUIDE_DOCS, VKS_DOCS, DEATH_REMOVED_2026, versionById, versionAt, loadVersion, loadMap, loadGuide, cv732Items, mapNumber, lawAt, favorableNotes, frameSummary, penaltyText, fmtIso, isoDate } from '../legal/law-versions.js';
 
@@ -124,11 +125,12 @@ export function render(ctx, params = []) {
     store.set(LAST_KEY, { id, so: art.so });
     const hit = hq.get('k') ? lineOfRef(art.vb, hq.get('k'), hq.get('d') || '') : -1;
     const back = q0 ? `<a class="ls-back" href="${withQuery(verHref(id, ''), q0)}">${icon('chevron-left', 'ic-sm')}Kết quả tìm “${escapeHtml(q0)}”</a>` : '';
-    main.innerHTML = `${back}${navHtml(law, art)}${articleHtml(law, art, hit)}<div data-bluat-anle></div><div data-bluat-cv></div><div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
+    main.innerHTML = `${back}${navHtml(law, art)}${articleHtml(law, art, hit)}<div data-bluat-anle></div><div data-bluat-tv></div><div data-bluat-cv></div><div data-bluat-time></div><div data-bluat-map></div>${navHtml(law, art)}`;
     $('[data-bluat-toc] [aria-current="true"]', root)?.scrollIntoView({ block: 'center' });
     if (q0) markIn($('.bl-article', main), q0);
     ($('.bl-vb .bl-hit', main) || (q0 ? $('.bl-vb mark', main) : null))?.scrollIntoView({ block: 'center' });
     anLeForArticle(ctx, $('[data-bluat-anle]', main), law.id, art.so, () => my === token);
+    libraryForArticle($('[data-bluat-tv]', main), law.id, art.so, () => my === token);
     if (law.id === 'blhs-2026') fillCv(art, my);
     fillTime(law, art, my);
     fillMap(law, art, my);

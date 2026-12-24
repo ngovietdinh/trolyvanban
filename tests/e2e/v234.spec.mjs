@@ -80,6 +80,8 @@ test.describe('v2.34 — chế độ bảo mật: chạy nội bộ, AI nội b�
   });
 
   test('tải lại trang / khóa ngay → phải nhập lại mật khẩu; tự khóa khi không thao tác; sao lưu bắt buộc đặt mật khẩu', async ({ page }) => {
+    test.slow(); // mở khóa nhiều lần, mỗi lần dẫn xuất khóa lại từ mật khẩu
+    await page.route('http://10.0.0.5:11434/**', (r) => r.fulfill({ json: { data: [] }, headers: { 'access-control-allow-origin': '*' } }));
     const t = trackErrors(page);
     await freshApp(page, '#dashboard');
     await enableSecure(page, { idleMin: 1 });

@@ -68,7 +68,9 @@ export const EVERYDAY = [
   [['trai giam', 'nha tam giu', 'buong giam'], 'cơ sở giam giữ'],
   [['kien nghi khoi to', 'thanh tra chuyen ho so'], 'kiến nghị khởi tố'],
 ];
-const EVERY = EVERYDAY.flatMap(([ways, legal]) => ways.map((w) => ({ w: fold(w), legal, lf: fold(legal) }))).sort((a, b) => b.w.length - a.w.length);
+/** Bảng lời thường → dạng dùng để tra (cụm dài trước). */
+export const prepEveryday = (list) => list.flatMap(([ways, legal]) => ways.map((w) => ({ w: fold(w), legal, lf: fold(legal) }))).sort((a, b) => b.w.length - a.w.length);
+const EVERY = prepEveryday(EVERYDAY);
 
 /** Từ khóa có nghĩa (đã bỏ dấu, bỏ từ hỏi / từ nối). Còn mỗi từ hỏi thì giữ nguyên để không mất ý. */
 export function keyTokens(q) {
@@ -97,10 +99,10 @@ export function parseRef(q) {
 }
 
 /** Cách hiểu lời thường trong câu tìm: [{ way, legal }] (cụm dài khớp trước, không chồng nhau). */
-export function everydayOf(q) {
+export function everydayOf(q, list = EVERY) {
   let f = ` ${tokens(q).join(' ')} `;
   const out = [];
-  for (const e of EVERY) {
+  for (const e of list) {
     const at = f.indexOf(` ${e.w} `);
     if (at < 0) continue;
     if (!out.some((o) => o.legal === e.legal)) out.push({ way: e.w, legal: e.legal, lf: e.lf });

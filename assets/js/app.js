@@ -37,6 +37,7 @@ import * as statements from './views/statements.js';
 import * as security from './views/security.js';
 import * as binhLuan from './views/binh-luan.js';
 import * as boLuat from './views/bo-luat.js';
+import * as thuVien from './views/thu-vien.js';
 import * as taiLieuMay from './views/tai-lieu-may.js';
 import * as traCuu from './views/tra-cuu.js';
 import * as toaAn from './views/toa-an.js';
@@ -64,6 +65,7 @@ const ROUTES = {
   'so-do': { mod: caseMap, title: 'Sơ đồ vụ việc', perm: 'legal' },
   forms: { mod: forms, title: 'Biểu mẫu tố tụng', perm: 'legal' },
   'binh-luan': { mod: binhLuan, title: 'Bình luận Bộ luật Hình sự', perm: 'legal' },
+  'thu-vien': { mod: thuVien, title: 'Thư viện pháp luật', perm: 'legal' },
   'bo-luat': { mod: boLuat, title: 'Bộ luật Hình sự các thời kỳ', perm: 'legal' },
   'tai-lieu-may': { mod: taiLieuMay, title: 'Tài liệu trên máy', perm: 'docs' },
   'toa-an': { mod: toaAn, title: 'Tòa án — hồ sơ xét xử', perm: 'legal' },

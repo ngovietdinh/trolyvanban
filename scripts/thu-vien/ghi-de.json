@@ -1,0 +1,225 @@
+{
+ "bltths-2015": {
+  "ten": "Bộ luật Tố tụng hình sự 2015",
+  "den": "2027-02-28",
+  "thay": "bltths-2026",
+  "tat": [
+   "bltths",
+   "tths"
+  ]
+ },
+ "bltths-2026": {
+  "ten": "Bộ luật Tố tụng hình sự 2026",
+  "tat": [
+   "bltths",
+   "tths"
+  ],
+  "luuY": "riêng điểm đ khoản 3 Điều 111 và các điều 112–117 từ 03/12/2026, Điều 134 từ 01/01/2028"
+ },
+ "dat-dai-2024": {
+  "ten": "Luật Đất đai 2024",
+  "so": "31/2024/QH15",
+  "ky": "2024-01-18",
+  "tu": "2024-08-01",
+  "den": "2027-06-30",
+  "thay": "dat-dai-2026",
+  "tat": [
+   "ldd"
+  ]
+ },
+ "dat-dai-2026": {
+  "ten": "Luật Đất đai 2026",
+  "tat": [
+   "ldd"
+  ]
+ },
+ "nha-o": {
+  "ten": "Luật Nhà ở 2023",
+  "den": "2027-06-30",
+  "thay": "nha-o-2026"
+ },
+ "nha-o-2026": {
+  "ten": "Luật Nhà ở 2026"
+ },
+ "kd-bds": {
+  "ten": "Luật Kinh doanh bất động sản 2023",
+  "den": "2027-06-30",
+  "thay": "kd-bds-2026",
+  "tat": [
+   "bds"
+  ]
+ },
+ "kd-bds-2026": {
+  "ten": "Luật Kinh doanh bất động sản 2026",
+  "tat": [
+   "bds"
+  ]
+ },
+ "dau-thau": {
+  "ten": "Luật Đấu thầu 2023",
+  "den": "2027-02-28",
+  "thay": "dau-thau-2026"
+ },
+ "dau-thau-2026": {
+  "ten": "Luật Đấu thầu 2026"
+ },
+ "xlvphc": {
+  "ten": "Luật Xử lý vi phạm hành chính 2012",
+  "den": "2027-12-31",
+  "thay": "xlvphc-2026",
+  "tat": [
+   "xlvphc"
+  ]
+ },
+ "xlvphc-2026": {
+  "ten": "Luật Xử lý vi phạm hành chính 2026",
+  "tat": [
+   "xlvphc"
+  ]
+ },
+ "ma-tuy-2021": {
+  "ten": "Luật Phòng, chống ma túy 2021",
+  "den": "2026-06-30",
+  "thay": "ma-tuy",
+  "tat": [
+   "pcmt"
+  ]
+ },
+ "ma-tuy": {
+  "ten": "Luật Phòng, chống ma túy 2025",
+  "tat": [
+   "pcmt"
+  ]
+ },
+ "xp-moi-truong-2022": {
+  "den": "2026-11-13",
+  "thay": "xp-moi-truong"
+ },
+ "xp-khoang-san": {
+  "den": "2027-01-14",
+  "thay": "xp-khoang-san-2026"
+ },
+ "xp-thuong-mai": {
+  "den": "2027-01-31",
+  "thay": "xp-thuong-mai-2026"
+ },
+ "nd-15-2018": {
+  "ghiChu": "Đang áp dụng: Nghị định số 46/2026/NĐ-CP thay thế văn bản này nhưng đã bị tạm ngưng hiệu lực theo Nghị quyết số 15/2026/NQ-CP."
+ },
+ "nd-46-2026": {
+  "ngung": "2026-02-04",
+  "ghiChu": "Tạm ngưng hiệu lực theo Nghị quyết số 09/2026/NQ-CP, sau đó theo Nghị quyết số 15/2026/NQ-CP, cho đến khi Luật An toàn thực phẩm (sửa đổi) và nghị định hướng dẫn có hiệu lực. Trong thời gian này áp dụng Nghị định số 15/2018/NĐ-CP."
+ },
+ "nq-09-2026-cp": {
+  "ten": "Nghị quyết 09/2026/NQ-CP",
+  "moTa": "Tạm ngưng hiệu lực và điều chỉnh thời hạn áp dụng Nghị định số 46/2026/NĐ-CP về an toàn thực phẩm",
+  "tu": "2026-02-04",
+  "den": "2026-04-05",
+  "thay": "nq-15-2026-cp"
+ },
+ "hon-nhan": {
+  "tu": "2015-01-01"
+ },
+ "quy-hoach-dt": {
+  "so": "47/2024/QH15"
+ },
+ "bldan-su": {
+  "ten": "Bộ luật Dân sự 2015",
+  "tat": [
+   "blds"
+  ]
+ },
+ "lao-dong": {
+  "ten": "Bộ luật Lao động 2019",
+  "tat": [
+   "blld"
+  ]
+ },
+ "hang-hai": {
+  "ten": "Bộ luật Hàng hải Việt Nam 2015"
+ },
+ "bvmt": {
+  "ghiChu": "Bản hợp nhất có cả các sửa đổi chưa đến ngày áp dụng (xem chú thích từng điều)."
+ },
+ "pha-san": {
+  "ten": "Luật Phục hồi, phá sản"
+ },
+ "attp": {
+  "ten": "Luật An toàn thực phẩm"
+ },
+ "kiem-toan-dl": {
+  "ten": "Luật Kiểm toán độc lập"
+ },
+ "kiem-toan-nn": {
+  "ghiChu": "Nguyên văn bản ban hành năm 2015, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn."
+ },
+ "nd-155-2020": {
+  "ghiChu": "Nguyên văn bản ban hành năm 2020. Các điều được sửa đổi, bổ sung từ năm 2025 xem Nghị định 245/2025/NĐ-CP."
+ },
+ "nd-96-2016": {
+  "ghiChu": "Nguyên văn bản ban hành năm 2016, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn."
+ },
+ "nd-49-2026": {
+  "ky": "2026-01-31",
+  "tu": "2026-01-31",
+  "moTa": "Quy định chi tiết, hướng dẫn thi hành một số điều của Nghị quyết số 254/2025/QH15 về tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai"
+ },
+ "tctand": {
+  "tat": [
+   "tctand"
+  ]
+ },
+ "nq-164-2024": {
+  "den": "2026-12-02",
+  "thay": "bltths-2026"
+ },
+ "ttlt-01-2017": {
+  "ky": "2017-12-29"
+ },
+ "nd-08-2015": {
+  "ky": "2015-01-21"
+ },
+ "ttlt-04-2025": {
+  "so": "04/2025/TTLT-BCA-VKSNDTC-TANDTC",
+  "ten": "Thông tư liên tịch 04/2025/TTLT-BCA-VKSNDTC-TANDTC"
+ },
+ "ttlt-07-2026": {
+  "so": "07/2026/TTLT-BCA-TANDTC-VKSNDTC",
+  "ten": "Thông tư liên tịch 07/2026/TTLT-BCA-TANDTC-VKSNDTC"
+ },
+ "ttlt-09-2026": {
+  "so": "09/2026/TTLT-BCA-BQP-BNG-BYT-TANDTC-VKSNDTC",
+  "ten": "Thông tư liên tịch 09/2026/TTLT-BCA-BQP-BNG-BYT-TANDTC-VKSNDTC"
+ },
+ "ttlt-09-2025": {
+  "so": "09/2025/TTLT-VKSNDTC-TANDTC-KTNN-TTCP-BCA-BTP-BTC-BCT-BXD-BYT-BNNMT-BVHTTDL-BDTTG",
+  "ten": "Thông tư liên tịch 09/2025/TTLT-VKSNDTC-TANDTC-KTNN-TTCP-BCA-BTP-BTC-BCT-BXD-BYT-BNNMT-BVHTTDL-BDTTG"
+ },
+ "nd-30-2018": {
+  "den": "2025-09-21",
+  "thay": "nd-250-2025"
+ },
+ "nd-250-2025": {
+  "tu": "2025-09-22"
+ },
+ "nq-15-2026-cp": {
+  "ten": "Nghị quyết 15/2026/NQ-CP",
+  "moTa": "Tạm ngưng hiệu lực Nghị định số 46/2026/NĐ-CP về an toàn thực phẩm",
+  "tu": "2026-04-06"
+ },
+ "nd-162-2025": {
+  "ghiChu": "Đã được sửa đổi, bổ sung bởi Nghị định số 445/2026/NĐ-CP ngày 18/12/2026. Nghị định này mới có bản quét, chưa nạp vào thư viện: xem trên Cổng thông tin điện tử Chính phủ."
+ },
+ "nd-214-2025": {
+  "ghiChu": "Đã có Văn bản hợp nhất số 36/2026/VBHN-NĐ-BTC ngày 23/09/2026 ghép các lần sửa đổi. Văn bản này mới có bản quét, chưa nạp vào thư viện: xem trên Cổng thông tin điện tử Chính phủ."
+ },
+ "nd-216-2025": {
+  "tu": "2025-08-05"
+ },
+ "nd-37-2026": {
+  "tu": "2026-01-23"
+ },
+ "thuoc-la-2026": {
+  "luuY": "riêng khoản 9 Điều 1 từ 01/03/2027, khoản 11 Điều 1 từ 01/01/2028"
+ }
+}

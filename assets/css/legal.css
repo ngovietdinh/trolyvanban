@@ -5608,7 +5608,7 @@ body.dg-lock { overflow: hidden; }
 .al-rel-table summary { cursor: pointer; display: list-item; padding: 4px 0; min-height: 28px; box-sizing: border-box; font-weight: 500; }
 .al-rel-table summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .al-gist { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); max-width: 70ch; }
-.lg-anle:empty, [data-bluat-anle]:empty { display: none; }
+.lg-anle:empty, [data-bluat-anle]:empty, [data-bluat-tv]:empty { display: none; }
 @media (max-width: 640px) {
   .al-rel-table thead { display: none; }
   .al-rel-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
@@ -5623,3 +5623,94 @@ body.dg-lock { overflow: hidden; }
 .ls-res-box:empty { display: none; }
 .ls-res-box { margin: 4px 0 16px; }
 .ls-res-box > .note { margin: 0; max-width: 760px; }
+
+/* ================= v2.59 — Thư viện pháp luật (#thu-vien) ================= */
+.tv-page a:focus-visible, .tv-rel-sec a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.tv-fields td, .tv-docs td, .tv-rel td, .tv-toi td { vertical-align: top; }
+.tv-fields td:first-child { white-space: nowrap; }
+.tv-page .cf-table td a, .tv-rel td a { color: var(--text); text-decoration: none; }
+.tv-fields td a, .tv-docs td a { font-weight: 600; }
+.tv-page .cf-table td a:hover, .tv-rel td a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.tv-page .cf-table { min-width: 0; }
+.tv-toi td, .tv-toi .cf-cap th { white-space: normal; }
+.tv-docs td:first-child { width: 58%; }
+.tv-rel td:first-child { width: 42%; }
+.tv-rel td:first-child > a { font-weight: 600; }
+.tv-fields td a, .tv-docs td > a, .tv-toi td a, .tv-rel td a { display: inline-block; padding-block: 5px; margin-block: -5px; }
+.tv-page .badge-warning, .tv-rel-sec .badge-warning { color: color-mix(in srgb, var(--warning) 78%, var(--text)); }
+.tv-page mark { color: var(--text); }
+.tv-page .bl-toc li a[aria-current='true'], .tv-page .bl-toc li a[aria-current='true'] b { color: var(--accent-hover); }
+.tv-page .bl-toc-head { min-height: 28px; }
+.tv-page .bl-layout { margin-top: 16px; }
+.tv-fields .num, .tv-docs .num, .tv-toi .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tv-docs td small, .tv-rel td small { margin-top: 2px; font-size: 12px; color: var(--text-2); }
+.tv-docs .badge, .tv-rel .badge { white-space: nowrap; }
+.tv-rel .badge { margin-top: 4px; }
+.tv-so { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.tv-st { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.tv-docs td small.tv-quet { color: color-mix(in srgb, var(--warning) 80%, var(--ink-900)); }
+.tv-page .note a { text-decoration: underline; text-underline-offset: 2px; }
+.tv-rel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tv-lv { padding: 0 !important; }
+.bl-toc .tv-lv li a { display: flex; justify-content: space-between; gap: 8px; }
+.tv-lv .num { font-variant-numeric: tabular-nums; color: var(--text-2); }
+.tv-searching [data-tv-fields] { display: none; }
+.tv-results h3 { margin: 18px 0 4px; font-size: 15px; font-weight: 600; }
+.tv-results h2 { font-size: 16px; margin: 8px 0 0; }
+.tv-results li small .badge, .tv-grp h4 .badge { height: 20px; padding: 0 8px; margin-left: 4px; font-size: 12px; }
+.tv-results li small { color: var(--text-2); }
+.tv-grp { margin: 14px 0 0; }
+.tv-grp h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.tv-grp h4 a { color: var(--text); }
+.tv-grp h4 small { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.tv-grp > .hint { margin: 0; font-size: 12px; }
+.tv-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.tv-ask .hint { margin: 0; }
+.tv-prog { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.tv-prog progress { width: 160px; height: 6px; accent-color: var(--accent); }
+.tv-info { margin: 0 auto 24px; border-top: 0; padding-top: 0; }
+.tv-info a, .tv-crimes a, .tv-article .bl-vb a, .tv-article .bluat-notes a, .tv-modau a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.tv-crimes { font-size: 14px; line-height: 1.7; }
+.tv-crimes span { color: var(--text-2); }
+.tv-modau summary { cursor: pointer; min-height: 28px; display: list-item; font-size: 14px; font-weight: 600; }
+.tv-modau p { font-size: 14px; color: var(--text-2); }
+.tv-full .tv-article { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+.tv-full .tv-article + .tv-article { margin-top: 28px; }
+.tv-page .bl-main > .note { max-width: 76ch; margin: 0 auto 14px; }
+.tv-end { max-width: 76ch; margin: 0 auto 14px; }
+.tv-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; }
+.tv-links a { color: var(--accent); min-height: 28px; display: inline-flex; align-items: center; }
+.tv-tbl { overflow-x: auto; margin: 10px 0 14px; }
+.tv-tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tv-tbl table { border-collapse: collapse; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; min-width: 100%; }
+.tv-tbl th, .tv-tbl td { border: 1px solid var(--line-strong, var(--line)); padding: 6px 8px; text-align: left; vertical-align: top; }
+.tv-tbl th { font-weight: 600; }
+.bl-vb p { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .tv-fields thead, .tv-docs thead, .tv-rel thead { display: none; }
+  .tv-fields, .tv-fields tbody, .tv-docs, .tv-docs tbody, .tv-rel, .tv-rel tbody { display: block; }
+  .tv-fields tr { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .tv-fields td, .tv-docs td, .tv-rel td { border: 0; padding: 0; }
+  .tv-fields td:first-child { white-space: normal; }
+  .tv-fields td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: 13px; color: var(--text-2); }
+  .tv-fields td a, .tv-docs td > a, .tv-toi td a, .tv-rel td a, .tv-grp h4 a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tv-results li > a { display: block; padding: 11px 0; min-height: 44px; }
+  .tv-fields td.num { align-self: center; }
+  .tv-docs tr:not(.cf-cap) { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .tv-docs td:first-child { flex: 1 0 100%; }
+  .tv-docs td.num { font-size: 12px; color: var(--text-2); text-align: left; }
+  .tv-docs td:nth-child(2)::before { content: 'Hiệu lực từ '; }
+  .tv-docs td:nth-child(4)::after { content: ' điều'; }
+  .tv-docs .cf-cap, .tv-docs .cf-cap th { display: block; }
+  .tv-rel tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .tv-rel td:first-child { width: auto; display: block; }
+  .tv-rel li a { min-height: 44px; padding-block: 6px; margin-block: 0; }
+  .bl-toc .tv-lv li a { min-height: 44px; align-items: center; }
+  .tv-page .bl-toc-head, .tv-page .bl-toc-c > summary, .tv-page .bluat-notes > summary, .tv-page .page-head .btn, .tv-page .bl-nav .btn { min-height: 44px; }
+  .tv-page .bl-toc-c > summary, .tv-page .bluat-notes > summary { display: flex; align-items: center; }
+  .tv-page .ls-bar { flex-wrap: wrap; }
+  .tv-page .ls-field { flex: 1 1 0; }
+  .tv-page .ls-bar .btn-ghost { flex: 1 0 100%; justify-content: center; }
+  .tv-modau summary { min-height: 44px; display: flex; align-items: center; }
+  .tv-links a { min-height: 44px; }
+}

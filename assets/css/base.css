@@ -168,12 +168,16 @@
     --force-red: #ef5a62;
     --force-red-deep: #f27d83;
     --force-gold: #f5cd3d;
+    --force-red-soft: rgba(239, 90, 98, 0.16);
+    --force-gold-soft: rgba(245, 205, 61, 0.16);
   }
 }
 :root[data-agency='cqdt'][data-theme='dark'] {
   --force-red: #ef5a62;
   --force-red-deep: #f27d83;
   --force-gold: #f5cd3d;
+  --force-red-soft: rgba(239, 90, 98, 0.16);
+  --force-gold-soft: rgba(245, 205, 61, 0.16);
 }
 
 /* ---------- Reset ---------- */

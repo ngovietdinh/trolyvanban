@@ -3638,6 +3638,9 @@ mark.err-mark.is-ai {
 .shell {
   transition: grid-template-columns 0.22s var(--ease);
 }
+body.is-resizing .shell {
+  transition: none;
+}
 @media (min-width: 761px) {
   body.sb-collapsed .shell {
     grid-template-columns: 66px minmax(0, 1fr);

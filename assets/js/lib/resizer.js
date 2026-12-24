@@ -46,14 +46,16 @@ export function makeResizable(handle, { axis = 'x', dir = 1, min = 200, max = 60
   };
   const move = (e) => {
     if (!start) return;
-    set(start.v + dir * ((axis === 'x' ? e.clientX : e.clientY) - start.p), false);
+    start.last = clamp(start.v + dir * ((axis === 'x' ? e.clientX : e.clientY) - start.p));
+    set(start.last, false);
   };
   const up = () => {
     if (!start) return;
+    const { last } = start;
     start = null;
     handle.classList.remove('dragging');
     document.body.classList.remove('is-resizing', 'is-resizing-y');
-    if (key) write(key, current());
+    if (key && last != null) write(key, last);
   };
   const keydown = (e) => {
     const k = axis === 'x' ? { ArrowLeft: -1, ArrowRight: 1 }[e.key] : { ArrowUp: -1, ArrowDown: 1 }[e.key];

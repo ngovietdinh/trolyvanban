@@ -3,8 +3,18 @@
 // Tìm không dấu, mọi từ khóa đều phải có (AND); kết quả có trích đoạn quanh chỗ khớp.
 
 // Bỏ dấu từng ký tự, GIỮ độ dài chuỗi → vị trí khớp trên chuỗi đã bỏ dấu trùng vị trí trên bản gốc.
-const foldChar = (c) => (c === 'đ' || c === 'Đ' ? 'd' : c.normalize('NFD')[0].toLowerCase());
-export const foldKeep = (s) => [...String(s || '')].map(foldChar).join('');
+const FOLD = new Map(); // ký tự → ký tự đã bỏ dấu: quét hàng nghìn điều luật không phải tính lại normalize
+const foldChar = (c) => {
+  let x = FOLD.get(c);
+  if (x === undefined) FOLD.set(c, (x = c === 'đ' || c === 'Đ' ? 'd' : c.normalize('NFD')[0].toLowerCase()));
+  return x;
+};
+export const foldKeep = (s) => {
+  // Gom theo mảng rồi ghép một lần: cộng dồn từng ký tự làm chuỗi dài (toàn văn cả bộ luật) tốn bộ nhớ gấp hàng chục lần.
+  const out = [];
+  for (const c of String(s || '')) out.push(foldChar(c));
+  return out.join('');
+};
 export const tokens = (q) =>
   foldKeep(q)
     .replace(/[^a-z0-9/.\- ]+/g, ' ')
