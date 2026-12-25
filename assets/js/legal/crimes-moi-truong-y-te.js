@@ -192,7 +192,7 @@ export const CRIMES_Y_TE = [
     chuyenMon: ['y-duoc'],
   },
   {
-    dieu: '317', ten: 'Tội vi phạm quy định về an toàn thực phẩm', nhom: 'thuc-pham', chuong: CH21, phapNhan: true,
+    dieu: '317', ten: 'Tội vi phạm quy định về an toàn thực phẩm', nhom: 'thuc-pham', chuong: CH21,
     khachThe: 'Chế độ quản lý an toàn thực phẩm; sức khỏe, tính mạng người tiêu dùng',
     chuThe: 'Cá nhân từ đủ 16 tuổi; pháp nhân thương mại', loi: 'Cố ý',
     dauHieu: ['Sử dụng chất cấm trong sản xuất, chế biến thực phẩm; sử dụng hóa chất, phụ gia ngoài danh mục; chế biến thực phẩm từ động vật chết do bệnh, không rõ nguồn gốc…', 'Không phụ thuộc hậu quả đối với một số hành vi; hoặc gây ngộ độc, thương tích, chết người'],

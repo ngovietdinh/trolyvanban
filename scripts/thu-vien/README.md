@@ -11,6 +11,8 @@ Chỉ lấy nguyên văn văn bản nhà nước từ vanban.chinhphu.vn và Cô
 | `danh-sach.tsv` | Danh sách văn bản: chuyên ngành, mã, số, ngày, điều BLHS 2015 liên quan |
 | `ghi-de.json` | Thông tin nhập tay: tên, ngày hết hiệu lực, văn bản thay thế, lưu ý hiệu lực |
 | `dung.py` | Dựng dữ liệu: `NGAY=2026-12-24 python3 -I dung.py <thư mục làm việc> <thư mục repo>` |
+| `noi-mau.py` | Nối 309 mẫu TT 128/2025/TT-BCA với điều luật ghi trong mẫu → `assets/data/mau-dieu.json`; chạy lại khi đổi gói mẫu |
+| `noi-mau-tay.json` | Mẫu không ghi căn cứ: điều BLTTHS nối theo tên mẫu (màn hình ghi “phần mềm gợi ý”) |
 | `quet/` | Xử lý 26 văn bản chỉ có bản quét |
 
 Thư mục làm việc cần có `meta.json`, `them.json` và `tach/<mã>.json` (văn bản đã tách điều). Tệp tải về, ảnh trang và kết quả nhận dạng thô nặng 4 GB nên không lưu trong repo.

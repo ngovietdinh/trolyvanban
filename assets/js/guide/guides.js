@@ -522,7 +522,10 @@ export const GUIDES = [
       { t: 'Mở thẳng văn bản, điều luật', d: 'Gõ vào ô tìm: tên (**luật đất đai**), số (**168/2024**), hoặc điều kèm tên văn bản (**điều 228 luật đất đai**) rồi nhấn Enter.' },
       { t: 'Tìm trong nguyên văn', d: 'Gõ nội dung cần tìm, vd **xả thải**, **hóa đơn không hợp pháp**, **nồng độ cồn**, rồi bấm [[Tìm]]. Phần mềm đọc nguyên văn mọi văn bản, gộp kết quả theo văn bản, văn bản liên quan nhất đứng trước. Lần tìm đầu phải tải dữ liệu nên lâu hơn các lần sau. Trong trang một chuyên ngành, ô tìm chỉ quét chuyên ngành đó.' },
       { t: 'Đọc và trích dẫn', d: 'Trang văn bản có mục lục theo chương, ô tìm riêng, chuyển điều trước / sau. Mở một điều rồi bấm [[Sao chép]]: nội dung được chép kèm dòng trích dẫn (số điều, tên và số hiệu văn bản).' },
-      { t: 'Xem theo tội danh', d: 'Bấm [[Xem theo tội danh]], chọn tội (vd **Điều 235. Tội gây ô nhiễm môi trường**) để thấy luật, nghị định và điều nên đọc. Gợi ý này cũng hiện ở [[Cây hỏi đáp pháp luật]] và ở trang từng điều của [[BLHS các thời kỳ]].' },
+      { t: 'Xem theo tội danh', d: 'Bấm [[Xem theo tội danh]], chọn tội (vd **Điều 235. Tội gây ô nhiễm môi trường**) để thấy luật, nghị định và điều nên đọc, kèm khung **Gợi ý nghiên cứu, áp dụng**: thời hạn điều tra, tạm giam theo từng khoản, việc cần xem xét, căn cứ và mẫu văn bản. Gợi ý này cũng hiện ở [[Cây hỏi đáp pháp luật]] và ở trang từng điều của [[BLHS các thời kỳ]].' },
+      { t: 'Xem tội danh, việc và mẫu của một lĩnh vực', d: 'Mở một chuyên ngành rồi bấm [[Tội danh]] hoặc [[Việc và mẫu]]: các tội thường gặp, tài liệu cần thu, nội dung giám định, thủ tục riêng và mẫu cần dùng của lĩnh vực đó.' },
+      { t: 'Từ điều luật sang mẫu văn bản', d: 'Đọc một điều của **Bộ luật Tố tụng hình sự 2015**: cuối điều có danh sách mẫu ban hành kèm Thông tư 128/2025/TT-BCA dẫn điều đó. Bấm mẫu để điền; đầu trang điền mẫu lại có các điều làm căn cứ để đọc nguyên văn.' },
+      { t: 'Lập mẫu từ hồ sơ vụ án', d: 'Mở hồ sơ → tab [[Việc cần làm, mẫu]]. Mở mẫu từ đây thì tên vụ, tội danh, điều luật được điền sẵn; mẫu 157 và 178 có sẵn danh mục tài liệu, nội dung giám định theo lĩnh vực để sửa.' },
     ],
     examples: [
       { title: 'Mở một điều', text: 'điều 228 luật đất đai', note: 'Enter mở ngay điều đó trong Luật Đất đai đang áp dụng.' },

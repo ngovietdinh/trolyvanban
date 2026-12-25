@@ -1,6 +1,6 @@
 // Thư viện pháp luật (#thu-vien): toàn bộ văn bản phục vụ điều tra, chia theo chuyên ngành, đọc nguyên văn từng điều.
 //   #thu-vien                     bảng chuyên ngành, ô tìm cả thư viện
-//   #thu-vien/<chuyên ngành>      văn bản của một chuyên ngành
+//   #thu-vien/<chuyên ngành>      văn bản của một chuyên ngành; ?muc=toi tội danh, ?muc=viec việc cần làm và mẫu
 //   #thu-vien/vb/<mã>[/<điều>]    đọc văn bản hoặc một điều
 //   #thu-vien/toi[/<điều BLHS>]   văn bản nên xem theo tội danh
 // Tìm: gõ là ra ngay văn bản, điều (theo tên) và tội danh; Enter / nút Tìm quét thêm trong nguyên văn (library-search.js).
@@ -11,6 +11,8 @@ import { loadCatalog, loadTitles, loadRelated, loadDoc, dataUrl, statusOf, match
 import { searchLibrary } from '../legal/library-search.js';
 import { rank, prepare, parseQuery, markQuery } from '../legal/library-rank.js';
 import { loadVersion, fmtIso } from '../legal/law-versions.js';
+import { findCrime } from '../legal/engine.js';
+import { fillGuide, fillMauOfDieu, fieldPanelHtml, fieldCount } from './apply-guide.js';
 
 const LOAI = [
   ['bo-luat', 'Bộ luật'],
@@ -118,6 +120,10 @@ export function docsTable(docs) {
 function drawField(at, cat, lv) {
   const { root } = at;
   const docs = only(cat.docs, lv.id);
+  const n = fieldCount(lv.id);
+  const mucs = [['', 'Văn bản', docs.length], ['toi', 'Tội danh', n.toi], ['viec', 'Việc và mẫu', n.viec]];
+  const xin = hashQuery().get('muc') || '';
+  const muc = xin === 'toi' || xin === 'viec' ? xin : '';
   root.innerHTML = shell(
     lv.id,
     `${head(escapeHtml(lv.ten), `${escapeHtml(lv.moTa)}. ${docs.length} văn bản.`, backTo('#thu-vien', 'Thư viện pháp luật'))}
@@ -125,11 +131,21 @@ function drawField(at, cat, lv) {
     <div class="ls-res-box" data-tv-res></div>
     <div class="bl-layout tv-layout">
       <details class="bl-toc-wrap" ${matchMedia('(max-width: 900px)').matches ? '' : 'open'}><summary class="bl-toc-head">${icon('layers', 'ic-sm')}Chuyên ngành</summary>
-        <nav class="bl-toc" aria-label="Chuyên ngành"><ul class="tv-lv">${cat.linhVuc.map((v) => `<li><a href="#thu-vien/${v.id}"${v.id === lv.id ? ' aria-current="true"' : ''}><span>${escapeHtml(v.ten)}</span><span class="num">${only(cat.docs, v.id).length}</span></a></li>`).join('')}</ul></nav>
+        <nav class="bl-toc" aria-label="Chuyên ngành"><ul class="tv-lv">${cat.linhVuc.map((v) => `<li><a href="#thu-vien/${v.id}${muc ? `?muc=${muc}` : ''}"${v.id === lv.id ? ' aria-current="true"' : ''}><span>${escapeHtml(v.ten)}</span><span class="num">${only(cat.docs, v.id).length}</span></a></li>`).join('')}</ul></nav>
       </details>
-      <div class="bl-main">${docsTable(docs)}</div>
+      <div class="bl-main">
+        <nav class="tv-mucs" aria-label="Nội dung chuyên ngành">${mucs.map(([id, ten, so]) => `<a href="#thu-vien/${lv.id}${id ? `?muc=${id}` : ''}"${id === muc ? ' aria-current="page"' : ''}>${ten} <span class="num">${so}</span></a>`).join('')}</nav>
+        <div data-tv-muc>${muc ? '<p class="hint">Đang tải…</p>' : docsTable(docs)}</div>
+      </div>
     </div>`,
   );
+  if (muc) {
+    const box = $('[data-tv-muc]', root);
+    fieldPanelHtml(lv, muc).then(
+      (html) => box.isConnected && (box.innerHTML = html),
+      (e) => box.isConnected && (box.innerHTML = errorHtml(muc === 'toi' ? 'danh sách tội danh' : 'việc cần làm', e)),
+    );
+  }
   bindLibrarySearch(at, cat, lv);
 }
 
@@ -150,6 +166,7 @@ function snippet(s, Q, span = 260) {
 function bindLibrarySearch(at, cat, lv) {
   const { root, alive, stops, ctx } = at;
   const out = $('[data-tv-res]', root);
+  const muc = (lv && hashQuery().get('muc')) || ''; // mục đang mở của chuyên ngành: giữ trên URL khi tìm
   const scope = lv ? only(cat.docs, lv.id) : cat.docs;
   const scopeName = lv ? `chuyên ngành ${lv.ten}` : 'cả thư viện';
   const readable = scope.filter((d) => d.soDieu);
@@ -242,7 +259,7 @@ function bindLibrarySearch(at, cat, lv) {
     root.firstElementChild?.classList.toggle('tv-searching', q.length >= 2);
     if (q.length < 2) {
       out.innerHTML = '';
-      if (!q) setHashQuery('');
+      if (!q) setHashQuery('', { muc });
       return;
     }
     if (!titles) {
@@ -255,7 +272,7 @@ function bindLibrarySearch(at, cat, lv) {
       }
       if (my !== n || !alive()) return;
     }
-    setHashQuery(q, submit ? { nv: '1' } : {});
+    setHashQuery(q, submit ? { nv: '1', muc } : { muc });
     const ref = splitRef(q);
     const quick = quickHtml(q, submit);
     if (ref) {
@@ -431,7 +448,8 @@ async function drawDoc(at, cat, id, so) {
   const nav = `<nav class="bl-nav" aria-label="Chuyển điều">${go(d.articles[i - 1], true)}<button class="btn btn-sm btn-ghost" type="button" data-tv-copy>${icon('copy', 'ic-sm')}Sao chép</button>${go(d.articles[i + 1], false)}</nav>`;
   const mine = crimes.filter(([, l]) => l.some((x) => x[0] === id && x[1].includes(art.so)));
   const cr = mine.length ? `<p class="tv-crimes"><span>Gợi ý cho tội danh:</span> ${mine.map(([c]) => `<a href="${toiHref(c)}">Điều ${escapeHtml(c)}</a>`).join(', ')} BLHS 2015.</p>` : '';
-  main.innerHTML = `${warn}${nav}${articleHtml(art, link, { crimes: cr })}<p class="hint tv-end"><a href="${docHref(doc)}">Đọc toàn văn ${escapeHtml(doc.ten)}</a></p>${nav}`;
+  main.innerHTML = `${warn}${nav}${articleHtml(art, link, { crimes: cr })}<div class="tv-mau-box" data-tv-mau></div><p class="hint tv-end"><a href="${docHref(doc)}">Đọc toàn văn ${escapeHtml(doc.ten)}</a></p>${nav}`;
+  fillMauOfDieu($('[data-tv-mau]', main), id, art.so, alive);
   $$('[data-tv-copy]', main).forEach((b) =>
     b.addEventListener('click', async () => {
       const text = `${citation(doc, art)}\n${unitLabel(art)}. ${art.ten}\n${art.vb.join('\n').replace(/⁽[⁰¹²³⁴-⁹]+⁾/g, '')}`;
@@ -516,14 +534,18 @@ async function drawToi(at, cat, so) {
   if (!alive()) return;
   const list = blhs.articles.filter((a) => rel[a.so]);
   const cur = so && blhs.articles.find((a) => a.so === so);
-  if (cur && rel[so]) {
+  const crime = cur && findCrime(so);
+  if (cur && (rel[so] || crime)) {
     root.innerHTML = shell(
       `toi-${so}`,
-      `${head(`Điều ${escapeHtml(so)}. ${escapeHtml(cur.ten)}`, `Văn bản chuyên ngành nên xem khi xem xét tội danh này (số điều theo BLHS 2015).`, backTo('#thu-vien/toi', 'Tội danh khác'))}
-      <p class="tv-links"><a href="#bo-luat/blhs-2015/${enc(so)}">Đọc Điều ${escapeHtml(so)} BLHS 2015</a><a href="#legal">Cây hỏi đáp pháp luật</a></p>
-      ${relatedTable(cat, titles, rel[so])}
-      <p class="hint">Phần mềm chọn điều theo tên tội, dấu hiệu trong khoản 1 và chỗ văn bản dẫn chiếu Bộ luật Hình sự. Đây là gợi ý để tra cứu, chưa phải căn cứ áp dụng.</p>`,
+      `${head(`Điều ${escapeHtml(so)}. ${escapeHtml(cur.ten)}`, 'Văn bản chuyên ngành, việc cần làm và mẫu khi xem xét tội danh này (số điều theo BLHS 2015).', backTo('#thu-vien/toi', 'Tội danh khác'))}
+      <p class="tv-links"><a href="#bo-luat/blhs-2015/${enc(so)}">Đọc Điều ${escapeHtml(so)} BLHS 2015</a><a href="#legal${crime ? `/${enc(so)}` : ''}">Mở trong Cây hỏi đáp</a>${crime && rel[so] ? '<button type="button" data-tv-toi-viec>Tới việc cần làm, mẫu</button>' : ''}</p>
+      ${rel[so] ? `${relatedTable(cat, titles, rel[so])}
+      <p class="hint">Phần mềm chọn điều theo tên tội, dấu hiệu trong khoản 1 và chỗ văn bản dẫn chiếu Bộ luật Hình sự. Đây là gợi ý để tra cứu, chưa phải căn cứ áp dụng.</p>` : ''}
+      <div data-tv-ad></div>`,
     );
+    $('[data-tv-toi-viec]', root)?.addEventListener('click', () => $('[data-tv-ad]', root).scrollIntoView({ block: 'start' }));
+    if (crime) fillGuide($('[data-tv-ad]', root), crime, { article: cur, title: `Điều ${so}`, alive, open: true });
     return;
   }
   const chap = [];

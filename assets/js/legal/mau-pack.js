@@ -254,7 +254,7 @@ const monthText = (n) => (n <= 2 ? p2(n) : String(n));
 const SINGLE = { gioiTinh: 'gioiTinh', tenKhac: 'tenKhac', noiSinh: 'noiSinh', quocTich: 'quocTich', danToc: 'danToc', tonGiao: 'tonGiao', ngheNghiep: 'ngheNghiep', soDinhDanh: 'soDinhDanh', noiCap: 'noiCap', noiCuTru: 'noiCuTru', noiTamTru: 'noiTamTru', noiOHienTai: 'noiOHienTai', noiLamViec: 'noiLamViec', chucVu: 'chucVu', hoTen: 'hoTen' };
 
 /** Giá trị gợi ý cho các trường của mẫu từ cơ quan, vụ án và người được chọn cho từng "Người n". Số văn bản luôn để trống. */
-export function mauPrefill(form, { org = {}, caseItem = null, persons = [], findCrime = null, now = new Date() } = {}) {
+export function mauPrefill(form, { org = {}, caseItem = null, persons = [], findCrime = null, crime = null, now = new Date() } = {}) {
   const v = {};
   const has = new Set(form.fields.map((f) => f.key));
   const put = (k, val) => {
@@ -276,13 +276,12 @@ export function mauPrefill(form, { org = {}, caseItem = null, persons = [], find
     put('dtv', line);
     put('thanhPhan', line);
   }
-  if (caseItem) {
-    put('tenVu', caseItem.ten);
-    const crimes = (caseItem.toiDanh || []).map((d) => (findCrime ? findCrime(d) : null)).filter(Boolean);
-    if (crimes.length) {
-      put('toiTen', crimes.map((c) => c.ten.replace(/^Tội\s+/iu, '').toLocaleLowerCase('vi-VN')).join('; '));
-      put('dieuBLHS', [...new Set(crimes.map((c) => c.dieu))].join(', '));
-    }
+  if (caseItem) put('tenVu', caseItem.ten);
+  // Mở từ gợi ý của một tội danh: dùng đúng tội đó; không thì lấy các tội danh của hồ sơ.
+  const crimes = crime ? [crime] : (caseItem?.toiDanh || []).map((d) => (findCrime ? findCrime(d) : null)).filter(Boolean);
+  if (crimes.length) {
+    put('toiTen', crimes.map((c) => c.ten.replace(/^Tội\s+/iu, '').toLocaleLowerCase('vi-VN')).join('; '));
+    put('dieuBLHS', [...new Set(crimes.map((c) => c.dieu))].join(', '));
   }
   persons.forEach((p, n) => {
     if (!p) return;

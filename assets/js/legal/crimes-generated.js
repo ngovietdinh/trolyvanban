@@ -528,5 +528,6 @@ export function generateCrime([dieu, ten, nhom, flags = ''], official = null) {
     generic: true,
     kiemTra,
     baiBo: flags.includes('b'),
+    ...(flags.includes('p') ? { phapNhan: true } : {}), // Điều 76 BLHS
   };
 }

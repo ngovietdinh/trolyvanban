@@ -6,6 +6,9 @@ import { mauDb, readPack, mauPrefill, fillMau, matchMau, parseDate, isoOf } from
 import { parseTemplateDocx } from '../lib/tpl-docx.js';
 import { casesRepo, legalDocsRepo } from '../legal/repo.js';
 import { findCrime } from '../legal/engine.js';
+import { hashQuery } from '../legal/law-search.js';
+import { draftFor } from '../legal/apply-guide.js';
+import { fillCanCuMau } from './apply-guide.js';
 import { safeFileName } from '../lib/docx.js';
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -113,7 +116,11 @@ export async function mountMauEditor(env) {
   const org = () => ctx.settings().legalOrg || {};
   let values = { ...(env.values || {}) };
   let docId = env.docId || null;
-  let caseId = env.caseId || '';
+  // Mở từ khung gợi ý: ?dieu=<điều BLHS>&cm=<nhóm chuyên môn>&vu=<hồ sơ>.
+  const hq = docId ? new URLSearchParams() : hashQuery();
+  const crime = findCrime(hq.get('dieu') || '');
+  const draft = docId ? {} : draftFor(form.so, hq.get('cm') ? [hq.get('cm')] : crime?.chuyenMon);
+  let caseId = env.caseId || (casesRepo.get(hq.get('vu') || '') ? hq.get('vu') : '');
   let personIds = Array.isArray(values._persons) ? [...values._persons] : [];
   delete values._persons;
   let keepNotes = false;
@@ -140,8 +147,10 @@ export async function mountMauEditor(env) {
           <button class="btn btn-sm btn-primary" type="button" data-export>${icon('download', 'ic-sm')}Xuất Word</button>
         </div>
       </div>
+      <div class="tt-can" data-can data-no-law-link></div>
       <div class="tt-body">
         <form class="tt-fields" data-fields autocomplete="off">
+          ${Object.keys(draft).length ? `<p class="note">${icon('info', 'ic-sm')}<span>Đã điền sẵn ${form.so === '157' ? 'danh mục tài liệu' : 'nội dung giám định'} thường cần${crime ? ` cho Điều ${escapeHtml(crime.dieu)}` : ''}. Sửa, bỏ dòng không dùng trước khi xuất Word.</span></p>` : ''}
           ${form.frame ? `<p class="lg-disclaimer">${icon('info', 'ic-sm')}Mẫu dạng khung/bảng: chỉ điền phần đầu mẫu, phần còn lại xuất ra đúng như bản gốc để in và viết tay.</p>` : ''}
           <fieldset class="fieldset"><legend>Tự điền từ hồ sơ</legend>
             <div class="field"><label for="mf-case">Hồ sơ vụ án</label><select class="select" id="mf-case" data-case><option value="">— Không gắn hồ sơ —</option>${casesRepo.list().map((c) => `<option value="${c.id}" ${c.id === caseId ? 'selected' : ''}>${escapeHtml(c.ten)}</option>`).join('')}</select></div>
@@ -208,7 +217,7 @@ export async function mountMauEditor(env) {
     readValues();
     const c = caseItem();
     const persons = people.map((_, n) => c?.persons?.find((x) => x.id === personIds[n]) || null);
-    const pre = mauPrefill(form, { org: org(), caseItem: c, persons, findCrime });
+    const pre = mauPrefill(form, { org: org(), caseItem: c, persons, findCrime, crime });
     let n = 0;
     for (const [k, v] of Object.entries(pre)) {
       if (!v) continue;
@@ -267,8 +276,12 @@ export async function mountMauEditor(env) {
   $('[data-del-this]', main).addEventListener('click', () => docId && env.deleteDoc?.(docId));
 
   // Mở mới: tự điền cơ quan, ngày, hồ sơ đã chọn sẵn.
-  if (!docId) applyPrefill();
-  else {
+  fillCanCuMau($('[data-can]', main), form.id);
+  if (!docId) {
+    for (const [k, v] of Object.entries(draft)) if (form.fields.some((f) => f.key === k) && !values[k]) values[k] = v;
+    writeValues();
+    applyPrefill();
+  } else {
     writeValues();
     preview();
   }

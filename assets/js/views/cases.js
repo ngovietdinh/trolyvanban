@@ -1,5 +1,5 @@
 // Hồ sơ vụ án: thông tin vụ án, người tham gia tố tụng, kế hoạch hỏi, biên bản, đối chiếu lời khai.
-import { edNo, edLabel } from '../legal/edition.js';
+import { edNo, edArt, edLabel } from '../legal/edition.js';
 import { $, $$, icon, toast, escapeHtml, warnMissing } from '../ui.js';
 import { deleteWithUndo, repoOps } from '../lib/undo-delete.js';
 import { casesRepo, recordsRepo, plansRepo, deleteCase, legalDocsRepo } from '../legal/repo.js';
@@ -17,12 +17,13 @@ import { openRecordUpload } from './record-upload.js';
 import { openNextStatement, hasPrevious } from './next-statement.js';
 import { qaToText } from '../legal/record.js';
 import { anLeForDieu, findAnLe } from '../legal/an-le-catalog.js';
+import { fillGuide } from './apply-guide.js';
 import { loadAnLeData, suggestAnLe } from '../legal/an-le-data.js';
 import { openAnLeView, exportAnLeWord, cap1 } from './an-le-view.js';
 import { desktop, isDesktop } from '../lib/platform.js';
 import { linkedFiles } from './tai-lieu-may.js';
 
-const CASE_TABS = ['persons', 'records', 'plans', 'ldocs', 'an-le', 'tep-may', 'cross'];
+const CASE_TABS = ['persons', 'records', 'plans', 'ldocs', 'mau', 'an-le', 'tep-may', 'cross'];
 const cut = (s, n) => (s.length > n ? `${s.slice(0, n).replace(/\s+\S*$/, '')}…` : s);
 
 /** Nội dung hồ sơ để so với tình huống án lệ: tên vụ, tóm tắt, tên tội danh, hỏi – đáp của mọi biên bản. */
@@ -221,6 +222,7 @@ export function render(ctx, params = []) {
         <button class="tab" role="tab" data-tab="records" aria-selected="${tab === 'records'}">Biên bản (${recs.length})</button>
         <button class="tab" role="tab" data-tab="plans" aria-selected="${tab === 'plans'}">Kế hoạch hỏi (${plans.length})</button>
         <button class="tab" role="tab" data-tab="ldocs" aria-selected="${tab === 'ldocs'}">Văn bản tố tụng (${ldocs.length})</button>
+        <button class="tab" role="tab" data-tab="mau" aria-selected="${tab === 'mau'}">Việc cần làm, mẫu</button>
         <button class="tab" role="tab" data-tab="an-le" aria-selected="${tab === 'an-le'}">Án lệ liên quan</button>
         ${isDesktop ? `<button class="tab" role="tab" data-tab="tep-may" aria-selected="${tab === 'tep-may'}">Tệp trên máy (${linkedFiles(c.id).length})</button>` : ''}
         <button class="tab" role="tab" data-tab="cross" aria-selected="${tab === 'cross'}">Đối chiếu lời khai</button>
@@ -264,6 +266,8 @@ export function render(ctx, params = []) {
       }`;
     } else if (tab === 'plans') {
       body.innerHTML = `<div class="panel-head"><h2>${icon('layers', 'ic-sm')}Kế hoạch hỏi</h2><a class="btn btn-sm" href="#legal${c.toiDanh?.[0] ? '/' + c.toiDanh[0] : ''}">${icon('plus', 'ic-sm')}Lập kế hoạch</a></div>${plans.length ? `<ul class="doc-list">${plans.map(planRow).join('')}</ul>` : `<div class="empty"><p>Chưa có kế hoạch hỏi gắn với hồ sơ này.</p></div>`}`;
+    } else if (tab === 'mau') {
+      drawGuide(body, ldocs);
     } else if (tab === 'an-le') {
       drawAnLe(body, recs);
     } else if (tab === 'tep-may') {
@@ -289,6 +293,21 @@ export function render(ctx, params = []) {
       body.innerHTML = `<div class="panel-head"><h2>${icon('alert', 'ic-sm')}Đối chiếu mâu thuẫn giữa các lời khai</h2><button class="btn btn-sm btn-primary" type="button" data-cross>${icon('sparkles', 'ic-sm')}Phân tích</button></div><div class="panel-body" data-cross-out><p class="muted">So sánh số tiền, thời gian, diễn biến giữa ${recs.length} biên bản trong hồ sơ để tìm điểm không thống nhất.</p></div>`;
     }
     bind(recs);
+  }
+
+  /** Tab Việc cần làm, mẫu: gợi ý theo từng tội danh của hồ sơ; mở mẫu thì điền sẵn tên vụ, tội danh, điều luật. */
+  function drawGuide(body, ldocs) {
+    const toi = (c.toiDanh || []).map(findCrime).filter(Boolean);
+    const done = new Set(ldocs.map((d) => d.formId));
+    const head = `<div class="panel-head"><h2>${icon('clipboard', 'ic-sm')}Việc cần làm, mẫu cần dùng</h2></div>`;
+    if (!toi.length) {
+      body.innerHTML = `${head}<div class="empty"><p>Hồ sơ chưa ghi tội danh nên chưa gợi ý được việc và mẫu.</p><button class="btn btn-primary" type="button" data-edit-td>Ghi tội danh</button></div>`;
+      $('[data-edit-td]', body).addEventListener('click', () => $('[data-edit]', ctx.view).click());
+      return;
+    }
+    body.innerHTML = `${head}<p class="hint">Mở mẫu từ đây thì tên vụ, tội danh, điều luật của hồ sơ được điền sẵn. Mẫu đã lập trong hồ sơ có chữ “đã lập”.</p>${toi.map(() => '<div data-ad></div>').join('')}`;
+    const boxes = body.querySelectorAll('[data-ad]');
+    toi.forEach((x, i) => fillGuide(boxes[i], x, { article: edArt(x.dieu), law: edArt(x.dieu)?.id, title: `Điều ${edNo(x.dieu)}`, vu: c.id, done }));
   }
 
   /** Tab Án lệ liên quan: theo tội danh và theo nội dung biên bản; xem, xuất Word. */

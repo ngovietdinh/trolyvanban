@@ -5679,7 +5679,9 @@ body.dg-lock { overflow: hidden; }
 .tv-page .bl-main > .note { max-width: 76ch; margin: 0 auto 14px; }
 .tv-end { max-width: 76ch; margin: 0 auto 14px; }
 .tv-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 12px; }
-.tv-links a { color: var(--accent); min-height: 28px; display: inline-flex; align-items: center; }
+.tv-links a, .tv-links button { color: var(--accent); min-height: 28px; display: inline-flex; align-items: center; }
+.tv-links button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.tv-links button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .tv-tbl { overflow-x: auto; margin: 10px 0 14px; }
 .tv-tbl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tv-tbl table { border-collapse: collapse; font-family: var(--font-sans); font-size: 14px; line-height: 1.45; min-width: 100%; }
@@ -5712,5 +5714,70 @@ body.dg-lock { overflow: hidden; }
   .tv-page .ls-field { flex: 1 1 0; }
   .tv-page .ls-bar .btn-ghost { flex: 1 0 100%; justify-content: center; }
   .tv-modau summary { min-height: 44px; display: flex; align-items: center; }
-  .tv-links a { min-height: 44px; }
+  .tv-links a, .tv-links button { min-height: 44px; }
+}
+
+/* ================= v2.60 — Gợi ý nghiên cứu, áp dụng: điều luật ↔ mẫu văn bản ↔ chuyên ngành ================= */
+[data-bluat-ad]:empty, .tv-mau-box:empty, .tt-can:empty { display: none; }
+.ag-grp { border-top: 1px solid var(--border); }
+.ag-grp:last-of-type { border-bottom: 1px solid var(--border); }
+.ag-grp > summary { cursor: pointer; padding: 10px 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.ag-grp > summary small { white-space: nowrap; margin-left: 4px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.ag-grp > summary:focus-visible, .ag-sec a:focus-visible, .tt-can a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.ag-grp > .hint { margin: 0 0 10px; max-width: 76ch; }
+.ag-grp > .tt-table-wrap { margin-bottom: 14px; }
+.cf-table.ag-table, .cf-table.ag-khung, .cf-table.ag-toi { min-width: 0; }
+.ag-table td, .ag-khung td, .ag-toi td { vertical-align: top; }
+.ag-table { table-layout: fixed; }
+.ag-table th:first-child { width: 38%; }
+.ag-table th:nth-child(2) { width: 25%; }
+.ag-table td:first-child { line-height: 1.5; }
+.ag-can { display: block; line-height: 1.7; color: var(--text-2); }
+.ag-sec .ag-can a, .tv-page .ag-table .ag-can a, .ag-grp > .hint a, .tt-can a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ag-can a, .tt-can a { display: inline-block; padding: 3px 2px; margin: 0 -2px; font-variant-numeric: tabular-nums; }
+.ag-grp > .hint a { display: inline-block; padding: 6px 0; margin: -6px 0; }
+.ag-ds { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+.ag-mau { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.ag-mau a, .tv-page .ag-mau a { display: flex; gap: 8px; padding: 4px 0; min-height: 28px; box-sizing: border-box; color: var(--text); text-decoration: none; line-height: 1.45; }
+.ag-mau b { flex: none; min-width: 34px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
+.ag-mau em { font-style: normal; font-size: 12px; color: var(--text-2); }
+.ag-mau a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.ag-mau-col { columns: 2 320px; column-gap: 28px; display: block; }
+.ag-mau-col li { break-inside: avoid; }
+.ag-khung td small, .ag-toi td small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-2); }
+.ag-khung td:first-child { white-space: nowrap; font-weight: 600; }
+.ag-toi .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ag-toi td:nth-child(2) { color: var(--text-2); }
+.tv-mau-box { max-width: 76ch; margin: 0 auto 14px; }
+.tv-mucs { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 14px; border-bottom: 1px solid var(--border); }
+.tv-mucs a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--text-2); text-decoration: none; font-weight: 500; }
+.tv-mucs a:hover { color: var(--text); }
+.tv-mucs a[aria-current='page'] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+.tv-mucs .num { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.tt-can { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.tt-can p { margin: 0; }
+.tt-can .ag-can { display: inline; }
+@media (max-width: 760px) {
+  .ag-table thead, .ag-khung thead, .ag-toi thead { display: none; }
+  .ag-table, .ag-table tbody, .ag-khung, .ag-khung tbody, .ag-toi, .ag-toi tbody { display: block; }
+  .ag-table tr, .ag-khung tr, .ag-toi tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ag-table td, .ag-khung td, .ag-toi td { display: block; border: 0; padding: 0; }
+  .ag-table td + td { margin-top: 4px; }
+  .ag-table td:first-child { font-weight: 500; }
+  .ag-khung td:nth-child(4)::before { content: 'Điều tra: '; color: var(--text-2); }
+  .ag-khung td:nth-child(5)::before { content: 'Tạm giam: '; color: var(--text-2); }
+  .ag-khung td small { display: inline; margin: 0; }
+  .ag-khung td small::before { content: ' — '; }
+  .ag-toi .num { text-align: left; font-size: 13px; color: var(--text-2); }
+  .ag-toi .num::after { content: ' văn bản liên quan'; }
+  .ag-toi td:first-child a { min-height: 44px; display: flex; align-items: center; }
+  .ag-toi .cf-cap, .ag-toi .cf-cap th { display: block; }
+  .ag-mau a, .tv-page .ag-mau a { min-height: 44px; align-items: center; }
+  .ag-can a, .tt-can a { min-width: 44px; min-height: 44px; line-height: 38px; margin: 0; text-align: center; }
+  .ag-phay { display: none; }
+  .ag-grp > .hint a { padding: 14px 0; margin: -14px 0; }
+  .ag-table td:first-child .ag-ds { font-weight: 400; }
+  .ag-grp > summary { padding: 11px 0; min-height: 44px; box-sizing: border-box; }
+  .tv-mucs { gap: 0 16px; }
+  .tv-mucs a { min-height: 44px; }
 }
