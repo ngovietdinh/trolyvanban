@@ -5,7 +5,7 @@
 và Luật Tư pháp người chưa thành niên mà mẫu tự ghi. Mẫu không tự ghi điều nào (biên bản, sổ, bìa) thì lấy ở TAY:
 nối theo tên mẫu, đánh dấu để màn hình ghi rõ là phần mềm gợi ý.
 Chạy: python3 -I scripts/thu-vien/noi-mau.py [--xem]"""
-import collections, html, io, json, os, re, sys, zipfile
+import collections, html, io, json, os, re, sys, unicodedata, zipfile
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TV = f'{R}/assets/data/thu-vien'
 TT, CTN = 'bltths-2015', 'tu-phap-nctn'
@@ -34,6 +34,7 @@ def main():
     for f in sorted(J['forms'], key=lambda f: (f['nhom'], f['stt'], f['so'])):
         d = zipfile.ZipFile(io.BytesIO(z.read(f"docx/{f['id']}.docx")))
         t = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</w:p>', '\n', d.read('word/document.xml').decode())))
+        t = unicodedata.normalize('NFC', t)  # một số mẫu gõ dấu tổ hợp: không chuẩn hóa thì sót điều
         c = can(t)
         if not c[TT] and not c[CTN]:
             c[TT] = TAY.get(f['so'], [])

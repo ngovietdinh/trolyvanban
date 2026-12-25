@@ -305,7 +305,7 @@ export function render(ctx, params = []) {
       $('[data-edit-td]', body).addEventListener('click', () => $('[data-edit]', ctx.view).click());
       return;
     }
-    body.innerHTML = `${head}<p class="hint">Mở mẫu từ đây thì tên vụ, tội danh, điều luật của hồ sơ được điền sẵn. Mẫu đã lập trong hồ sơ có chữ “đã lập”.</p>${toi.map(() => '<div data-ad></div>').join('')}`;
+    body.innerHTML = `${head}<div class="ag-hs"><p class="hint">Mở mẫu từ đây thì tên vụ, tội danh, điều luật của hồ sơ được điền sẵn. Mẫu đã lập trong hồ sơ có chữ “đã lập”.</p>${toi.map(() => '<div data-ad></div>').join('')}</div>`;
     const boxes = body.querySelectorAll('[data-ad]');
     toi.forEach((x, i) => fillGuide(boxes[i], x, { article: edArt(x.dieu), law: edArt(x.dieu)?.id, title: `Điều ${edNo(x.dieu)}`, vu: c.id, done }));
   }

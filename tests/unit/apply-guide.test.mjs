@@ -25,7 +25,9 @@ test('dữ liệu mẫu: đủ 309 mẫu, điều dẫn có thật, mẫu nối 
     l.forEach((id) => assert.ok(M.mau[id], id));
   }
   assert.deepEqual(mauOfDieu(M, TT, '143').map((m) => m.so), ['27']);
-  assert.ok(mauOfDieu(M, TT, '90').some((m) => m.so === '150' && m.tay));
+  assert.ok(mauOfDieu(M, TT, '90').some((m) => m.so === '151' && m.tay));
+  // Mẫu gõ dấu tổ hợp trong tệp Word: trước đây bị sót điều.
+  for (const [d, m] of [['208', '178'], ['210', '182'], ['106', '154'], ['222', '196']]) assert.ok(mauOfDieu(M, TT, d).some((x) => x.so === m && !x.tay), `Điều ${d} mẫu ${m}`);
   const m27 = dieuOfMau(M, so.get('27').id);
   assert.ok(m27.rieng.some(([, s]) => s === '143') && !m27.tay);
   assert.ok(m27.chung.every(([, s]) => DIEU_CHUNG.has(s)));

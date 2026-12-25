@@ -5754,7 +5754,9 @@ body.dg-lock { overflow: hidden; }
 .tv-mucs a:hover { color: var(--text); }
 .tv-mucs a[aria-current='page'] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
 .tv-mucs .num { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-2); }
-.tt-can { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.ag-hs { padding: 16px 20px 20px; }
+.ag-hs > .hint:first-child { margin-top: 0; }
+.tt-can { margin: 0; padding: 10px 20px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--text-2); }
 .tt-can p { margin: 0; }
 .tt-can .ag-can { display: inline; }
 @media (max-width: 760px) {
