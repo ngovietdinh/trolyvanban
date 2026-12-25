@@ -7,7 +7,8 @@
 import { $, $$, icon, toast, escapeHtml, copyText } from '../ui.js';
 import { hashQuery, setHashQuery, withQuery, lineOfRef, searchArticles } from '../legal/law-search.js';
 import { searchBarHtml, bindSearchBar, resultsHtml, markIn } from './law-search-bar.js';
-import { loadCatalog, loadTitles, loadRelated, loadDoc, dataUrl, statusOf, matchDocs, splitRef, weightOf, unitLabel, citation } from '../legal/library.js';
+import { loadCatalog, loadTitles, loadDoc, dataUrl, statusOf, matchDocs, splitRef, weightOf, unitLabel, citation } from '../legal/library.js';
+import { VIEC, loadSuggest } from '../legal/suggest.js';
 import { searchLibrary } from '../legal/library-search.js';
 import { rank, prepare, parseQuery, markQuery } from '../legal/library-rank.js';
 import { loadVersion, fmtIso } from '../legal/law-versions.js';
@@ -206,7 +207,7 @@ function bindLibrarySearch(at, cat, lv) {
         );
       const cr = !lv && rel && blhs ? crimesOf(blhs, rel, q) : [];
       if (cr.length)
-        parts.push(`<h3>Theo tội danh</h3><ul>${cr.map((a) => `<li><a href="${toiHref(a.so)}"><b>Điều ${escapeHtml(a.so)} BLHS 2015.</b> ${mk(a.ten)}</a><small>${rel[a.so].length} văn bản nên xem</small></li>`).join('')}</ul>`);
+        parts.push(`<h3>Theo tội danh</h3><ul>${cr.map((a) => `<li><a href="${toiHref(a.so)}"><b>Điều ${escapeHtml(a.so)} BLHS 2015.</b> ${mk(a.ten)}</a><small>${rel[a.so].length} điều nên xem</small></li>`).join('')}</ul>`);
       if (titles && !full) {
         names ||= scope.flatMap((d) => (titles[d.id] || []).map(([so, ten, nhan]) => prepare(ten, [], { so, nhan, doc: d, w: weightOf(d) * (nhan ? 0.7 : 1) })));
         const r = rank(names, q, { weight: (a) => a.w });
@@ -265,7 +266,7 @@ function bindLibrarySearch(at, cat, lv) {
     if (!titles) {
       out.innerHTML = '<p class="hint">Đang tìm…</p>';
       try {
-        [titles, rel, blhs] = await Promise.all([loadTitles(), loadRelated(), lv ? null : loadVersion('blhs-2015')]);
+        [titles, rel, blhs] = await Promise.all([loadTitles(), loadSuggest().then((x) => x.map), lv ? null : loadVersion('blhs-2015')]);
       } catch (e) {
         if (my === n && alive()) out.innerHTML = `<p class="note warn">${icon('alert', 'ic-sm')}<span>Không tải được mục lục (${escapeHtml(e.message)}) — kiểm tra kết nối hoặc cập nhật ứng dụng, rồi tìm lại.</span></p>`;
         return;
@@ -411,7 +412,7 @@ async function drawDoc(at, cat, id, so) {
   let d;
   let rel;
   try {
-    [d, rel] = await Promise.all([loadDoc(doc), loadRelated().catch(() => ({}))]);
+    [d, rel] = await Promise.all([loadDoc(doc), loadSuggest().then((x) => x.map).catch(() => ({}))]);
   } catch (e) {
     if (alive()) main.innerHTML = errorHtml(doc.ten, e);
     return;
@@ -423,7 +424,7 @@ async function drawDoc(at, cat, id, so) {
   const art = so ? d.articles.find((a) => a.so === so) : null;
   $('[data-tv-toc]', root).innerHTML = tocHtml(doc, d, art?.so);
   bindDocSearch(at, doc, d, so);
-  const crimes = Object.entries(rel).filter(([, l]) => l.some((x) => x[0] === id));
+  const crimes = Object.entries(rel).filter(([, l]) => l.some((x) => x.id === id));
   const warn = [
     doc.quet ? `<p class="note warn">${icon('alert', 'ic-sm')}<span>Nguyên văn được nhận dạng chữ từ bản quét nên có thể còn sai chữ, sai số. Đối chiếu ${doc.url ? `<a href="${escapeHtml(doc.url)}" target="_blank" rel="noopener">bản gốc</a>` : 'bản gốc'} trước khi trích dẫn.</span></p>` : '',
     doc.thay && cat.byId.get(doc.thay) ? `<p class="note ${statusOf(doc).k === 'het' ? 'warn' : ''}">${icon('info', 'ic-sm')}<span>${escapeHtml(statusOf(doc).nhan)}. Văn bản thay thế: <a href="${docHref(cat.byId.get(doc.thay))}">${escapeHtml(cat.byId.get(doc.thay).ten)}</a>.</span></p>` : '',
@@ -446,7 +447,7 @@ async function drawDoc(at, cat, id, so) {
   const i = d.articles.indexOf(art);
   const go = (x, prev) => (x ? `<a class="btn btn-sm" href="${docHref(doc, x.so)}">${prev ? icon('chevron-left', 'ic-sm') : ''}${escapeHtml(unitLabel(x))}${prev ? '' : icon('arrow-right', 'ic-sm')}</a>` : '<span></span>');
   const nav = `<nav class="bl-nav" aria-label="Chuyển điều">${go(d.articles[i - 1], true)}<button class="btn btn-sm btn-ghost" type="button" data-tv-copy>${icon('copy', 'ic-sm')}Sao chép</button>${go(d.articles[i + 1], false)}</nav>`;
-  const mine = crimes.filter(([, l]) => l.some((x) => x[0] === id && x[1].includes(art.so)));
+  const mine = crimes.filter(([, l]) => l.some((x) => x.id === id && x.so === art.so));
   const cr = mine.length ? `<p class="tv-crimes"><span>Gợi ý cho tội danh:</span> ${mine.map(([c]) => `<a href="${toiHref(c)}">Điều ${escapeHtml(c)}</a>`).join(', ')} BLHS 2015.</p>` : '';
   main.innerHTML = `${warn}${nav}${articleHtml(art, link, { crimes: cr })}<div class="tv-mau-box" data-tv-mau></div><p class="hint tv-end"><a href="${docHref(doc)}">Đọc toàn văn ${escapeHtml(doc.ten)}</a></p>${nav}`;
   fillMauOfDieu($('[data-tv-mau]', main), id, art.so, alive);
@@ -499,23 +500,28 @@ function bindDocSearch(at, doc, d, so) {
 
 /* ---------------- Theo tội danh ---------------- */
 
-/** Bảng văn bản nên xem cho một điều BLHS 2015. rows: [[mã, [số điều…], 1 = chỉ dẫn chiếu]] */
-export function relatedTable(cat, titles, rows) {
-  const rank = { dang: 0, sap: 0, chua: 1, ngung: 2, het: 2 };
-  const kind = (d) => LOAI.findIndex(([id]) => id === d.loai);
-  const list = rows
-    .map(([id, sos, dan]) => ({ d: cat.byId.get(id), sos, dan }))
-    .filter((x) => x.d)
-    .sort((a, b) => (a.dan || 0) - (b.dan || 0) || rank[statusOf(a.d).k] - rank[statusOf(b.d).k] || kind(a.d) - kind(b.d));
-  const name = (d, so) => (titles[d.id] || []).find((x) => x[0] === so);
-  return `<div class="tt-table-wrap"><table class="cf-table tv-rel"><thead><tr><th>Văn bản</th><th>Điều nên xem</th></tr></thead><tbody>${list
-    .map(
-      ({ d, sos, dan }) => `<tr><td><a href="${docHref(d)}">${escapeHtml(d.ten)}</a>${d.moTa ? `<small>${escapeHtml(d.moTa)}</small>` : ''}${dan ? '<small>Có dẫn chiếu tội danh này</small>' : ''}${statusHtml(d, { quiet: true })}</td><td>${sos.length ? `<ul>${sos
-        .map((so) => name(d, so))
-        .filter(Boolean)
-        .map(([so, ten, nhan]) => `<li><a href="${docHref(d, so)}">${escapeHtml(nhan || `Điều ${so}`)}. ${escapeHtml(ten)}</a></li>`)
-        .join('')}</ul>` : '<span class="muted">—</span>'}</td></tr>`,
-    )
+/** Cách chọn điều, để người đọc biết mức tin cậy. */
+export const soatHtml = (soat) =>
+  `<p class="hint">${soat ? 'Từng điều chọn từ nguyên văn, có câu trích đối chiếu; chỉ xem điều đúng với tình tiết của vụ việc.' : 'Tội này chưa soát xong nên chỉ hiện văn bản nêu đích danh điều luật.'} Số điều BLHS ghi theo BLHS 2015. Đây là gợi ý để tra cứu, chưa phải căn cứ áp dụng.</p>`;
+
+/** Điều của văn bản, kèm khoản, điểm: "Điểm b khoản 4 Điều 16". */
+export const viTri = (nhan, so, k, d) => {
+  const s = [d && `điểm ${d}`, k && `khoản ${k}`, nhan || `Điều ${so}`].filter(Boolean).join(' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+/** Bảng "khi nào xem → điều cần xem". rows: suggestOf() hoặc kết quả AI đã đối chiếu ({ viec, id, so, k, d, trich, khi }). */
+export function suggestTable(cat, titles, rows, { cot = 'Khi nào cần xem' } = {}) {
+  const row = (x) => {
+    const doc = cat.byId.get(x.id);
+    const t = (titles[x.id] || []).find((y) => y[0] === x.so);
+    if (!doc || !t) return '';
+    const href = docHref(doc, x.so, '', { k: x.k, d: x.d });
+    return `<tr><td>${x.khi ? escapeHtml(x.khi) : '<span class="muted">—</span>'}</td><td><a href="${href}">${escapeHtml(viTri(t[2], x.so, x.k, x.d))} ${escapeHtml(doc.ten)}</a>${x.trich ? `<q>${escapeHtml(x.trich)}</q>` : `<small>${escapeHtml(t[1])}</small>`}${statusHtml(doc, { quiet: true })}</td></tr>`;
+  };
+  const nhom = VIEC.map(([id, ten]) => [ten, rows.filter((x) => x.viec === id).map(row).join('')]).filter(([, h]) => h);
+  return `<div class="tt-table-wrap"><table class="cf-table tv-rel"><thead><tr><th>${cot}</th><th>Điều cần xem</th></tr></thead><tbody>${nhom
+    .map(([ten, h]) => `<tr class="cf-cap"><th colspan="2" scope="colgroup">${escapeHtml(ten)}</th></tr>${h}`)
     .join('')}</tbody></table></div>`;
 }
 
@@ -523,10 +529,11 @@ async function drawToi(at, cat, so) {
   const { root, alive, ctx } = at;
   root.innerHTML = shell('toi', `${head('Văn bản theo tội danh', 'Đang tải…', backTo('#thu-vien', 'Thư viện pháp luật'))}`);
   let rel;
+  let soat;
   let titles;
   let blhs;
   try {
-    [rel, titles, blhs] = await Promise.all([loadRelated(), loadTitles(), loadVersion('blhs-2015')]);
+    [{ map: rel, soat }, titles, blhs] = await Promise.all([loadSuggest(), loadTitles(), loadVersion('blhs-2015')]);
   } catch (e) {
     if (alive()) root.innerHTML = shell('toi', `${head('Văn bản theo tội danh', 'Văn bản chuyên ngành nên xem khi xem xét từng tội danh.', backTo('#thu-vien', 'Thư viện pháp luật'))}${errorHtml('danh sách tội danh', e)}`);
     return;
@@ -540,8 +547,8 @@ async function drawToi(at, cat, so) {
       `toi-${so}`,
       `${head(`Điều ${escapeHtml(so)}. ${escapeHtml(cur.ten)}`, 'Văn bản chuyên ngành, việc cần làm và mẫu khi xem xét tội danh này (số điều theo BLHS 2015).', backTo('#thu-vien/toi', 'Tội danh khác'))}
       <p class="tv-links"><a href="#bo-luat/blhs-2015/${enc(so)}">Đọc Điều ${escapeHtml(so)} BLHS 2015</a><a href="#legal${crime ? `/${enc(so)}` : ''}">Mở trong Cây hỏi đáp</a>${crime && rel[so] ? '<button type="button" data-tv-toi-viec>Tới việc cần làm, mẫu</button>' : ''}</p>
-      ${rel[so] ? `${relatedTable(cat, titles, rel[so])}
-      <p class="hint">Phần mềm chọn điều theo tên tội, dấu hiệu trong khoản 1 và chỗ văn bản dẫn chiếu Bộ luật Hình sự. Đây là gợi ý để tra cứu, chưa phải căn cứ áp dụng.</p>` : ''}
+      ${rel[so] ? `${suggestTable(cat, titles, rel[so])}
+      ${soatHtml(soat.has(so))}` : ''}
       <div data-tv-ad></div>`,
     );
     $('[data-tv-toi-viec]', root)?.addEventListener('click', () => $('[data-tv-ad]', root).scrollIntoView({ block: 'start' }));
@@ -566,10 +573,10 @@ async function drawToi(at, cat, so) {
   };
   root.innerHTML = shell(
     'toi',
-    `${head('Văn bản theo tội danh', `Chọn tội danh để xem luật, nghị định, thông tư chuyên ngành nên đọc. ${list.length} điều của BLHS 2015 có gợi ý.`, backTo('#thu-vien', 'Thư viện pháp luật'))}
+    `${head('Văn bản theo tội danh', `Chọn tội danh để xem điều luật, nghị định, thông tư chuyên ngành nên đọc. ${list.length} điều của BLHS 2015 có gợi ý.`, backTo('#thu-vien', 'Thư viện pháp luật'))}
     ${so ? `<p class="note warn">${icon('alert', 'ic-sm')}<span>Chưa có gợi ý văn bản cho Điều ${escapeHtml(so)}.</span></p>` : ''}
     ${searchBarHtml({ placeholder: 'Tìm tội danh: 235, hoặc “buôn lậu”, “trốn thuế”…', value: hashQuery().get('q') || '', label: 'Tìm tội danh', hint: '' })}
-    <div class="tt-table-wrap"><table class="cf-table tv-toi"><thead><tr><th>Tội danh</th><th class="num-r">Văn bản</th></tr></thead><tbody data-tv-toi>${rowsHtml(hashQuery().get('q') || '')}</tbody></table></div>`,
+    <div class="tt-table-wrap"><table class="cf-table tv-toi"><thead><tr><th>Tội danh</th><th class="num-r">Điều nên xem</th></tr></thead><tbody data-tv-toi>${rowsHtml(hashQuery().get('q') || '')}</tbody></table></div>`,
   );
   bindSearchBar(root, (q, { submit }) => {
     const hit = /^\d+[a-z]?$/i.test(q) && rel[q];

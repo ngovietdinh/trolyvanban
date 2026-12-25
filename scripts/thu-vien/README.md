@@ -1,6 +1,6 @@
 # Dữ liệu Thư viện pháp luật
 
-Kết quả ở `assets/data/thu-vien/`: `danh-muc.json` (danh mục), `muc-luc.json` (tên điều), `lien-quan.json` (gợi ý theo tội danh, tính tự động) và mỗi văn bản một tệp `<mã>.json`.
+Kết quả ở `assets/data/thu-vien/`: `danh-muc.json` (danh mục), `muc-luc.json` (tên điều), `goi-y.json` (gợi ý theo tội danh, chọn tay), `lien-quan.json` (điều BLHS → văn bản, tính tự động; màn hình chỉ dùng chỗ nêu đích danh điều luật) và mỗi văn bản một tệp `<mã>.json`.
 
 Chỉ lấy nguyên văn văn bản nhà nước từ vanban.chinhphu.vn và Công báo (congbao.chinhphu.vn). Không lấy tóm tắt, bình luận hay chú giải của các trang tra cứu.
 
@@ -11,6 +11,9 @@ Chỉ lấy nguyên văn văn bản nhà nước từ vanban.chinhphu.vn và Cô
 | `danh-sach.tsv` | Danh sách văn bản: chuyên ngành, mã, số, ngày, điều BLHS 2015 liên quan |
 | `ghi-de.json` | Thông tin nhập tay: tên, ngày hết hiệu lực, văn bản thay thế, lưu ý hiệu lực |
 | `dung.py` | Dựng dữ liệu: `NGAY=2026-12-24 python3 -I dung.py <thư mục làm việc> <thư mục repo>` |
+| `ten-dieu.py` | Tách tên điều bị dính vào nội dung; chạy sau `dung.py` |
+| `goi-y.tsv` | Điều nên xem của từng tội danh, chọn tay: tội, việc, văn bản, điều, câu trích nguyên văn, khi nào cần xem |
+| `goi-y.py` | Kiểm từng dòng `goi-y.tsv` (có điều đó, câu trích khớp từng chữ, có điều kiện xem) rồi ghi `goi-y.json`; sai một dòng thì dừng |
 | `noi-mau.py` | Nối 309 mẫu TT 128/2025/TT-BCA với điều luật ghi trong mẫu → `assets/data/mau-dieu.json`; chạy lại khi đổi gói mẫu |
 | `noi-mau-tay.json` | Mẫu không ghi căn cứ: điều BLTTHS nối theo tên mẫu (màn hình ghi “phần mềm gợi ý”) |
 | `quet/` | Xử lý 26 văn bản chỉ có bản quét |

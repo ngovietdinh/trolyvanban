@@ -49,12 +49,16 @@ test.describe('Thư viện pháp luật', () => {
   test('theo tội danh: bảng văn bản nên xem; trang điều BLHS và Cây hỏi đáp cũng có', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#thu-vien/toi');
-    await page.fill('[data-ls-q]', 'gây ô nhiễm môi trường');
-    await page.locator('.tv-toi a', { hasText: 'Điều 235.' }).click();
-    await expect(page).toHaveURL(/#thu-vien\/toi\/235$/);
-    await expect(page.locator('.tv-rel')).toContainText('Luật Bảo vệ môi trường');
-    await page.goto('/app.html#bo-luat/blhs-2015/235');
-    await expect(page.locator('[data-bluat-tv] .tv-rel')).toContainText('Luật Bảo vệ môi trường');
+    await page.fill('[data-ls-q]', 'làm giả con dấu');
+    await page.locator('.tv-toi a', { hasText: 'Điều 341.' }).click();
+    await expect(page).toHaveURL(/#thu-vien\/toi\/341$/);
+    // Luật Căn cước chỉ đi kèm điều kiện; bấm vào thì mở đúng khoản được trích.
+    const cc = page.locator('.tv-rel tr', { hasText: 'Luật Căn cước' });
+    await expect(cc).toHaveCount(1);
+    await expect(cc).toContainText('Chỉ khi giấy tờ giả là thẻ căn cước');
+    await expect(cc.locator('a')).toHaveAttribute('href', '#thu-vien/vb/can-cuoc/7?k=7');
+    await page.goto('/app.html#bo-luat/blhs-2015/341');
+    await expect(page.locator('[data-bluat-tv] .tv-rel')).toContainText('Sử dụng con dấu giả');
     t.assertClean();
   });
 

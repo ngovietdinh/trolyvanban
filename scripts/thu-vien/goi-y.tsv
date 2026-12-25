@@ -1,0 +1,111 @@
+# toi	viec	van ban	dieu	trich nguyen van (de trong = ca dieu)	khi nao xem
+123	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Mọi vụ: giết người là trọng án, xem phần việc của Phòng Cảnh sát hình sự Công an cấp tỉnh
+123	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Hung khí là súng săn, súng tự chế, vũ khí thô sơ hoặc dao: xác định có phải vũ khí quân dụng để xem xét thêm Điều 304
+123	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Nạn nhân đã được cấp cứu, điều trị trước khi chết, hoặc chưa chết: thu hồ sơ bệnh án
+123	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Nạn nhân chưa chết (phạm tội chưa đạt): trưng cầu giám định pháp y thương tích
+123	bt	bldan-su	591	Chi phí hợp lý cho việc mai táng	Người bị hại chết: hướng dẫn đại diện bị hại cung cấp tài liệu về các khoản thiệt hại
+134	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ đặc biệt nghiêm trọng hoặc chưa rõ đối tượng: xem phần việc của Phòng Cảnh sát hình sự Công an cấp tỉnh
+134	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Dùng dao, vũ khí thô sơ, súng săn gây thương tích: xác định loại vũ khí để xem xét tình tiết “dùng vũ khí” và Điều 304
+134	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Mọi vụ: ra quyết định trưng cầu giám định thương tích ngay khi tiếp nhận
+134	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Bị hại đã khám, điều trị: thu hồ sơ bệnh án trước khi trưng cầu giám định
+134	dh	bao-luc-gd	3	Hành hạ, ngược đãi, đánh đập, đe dọa hoặc hành vi cố ý khác xâm hại đến sức khỏe, tính mạng	Người gây thương tích và bị hại là thành viên gia đình, đã ly hôn hoặc chung sống như vợ chồng
+134	hc	xp-antt	8	Cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, bị hại không phải thành viên gia đình
+134	hc	xp-antt	37	đánh đập hoặc hành vi cố ý khác xâm hại đến sức khỏe, tính mạng thành viên gia đình nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, bị hại là thành viên gia đình
+134	bt	bldan-su	590	Chi phí hợp lý cho việc cứu chữa, bồi dưỡng, phục hồi sức khỏe	Bị hại yêu cầu bồi thường: hướng dẫn cung cấp hóa đơn, tài liệu về chi phí điều trị, thu nhập bị mất
+173	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản bị trộm không phải là tiền: xác định giá trị để xem có đủ mức xử lý hình sự và định khung
+173	cc	nd-250-2025	19	là bản chính hoặc bản sao đóng dấu bút lục hoặc giáp lai	Chuẩn bị hồ sơ gửi kèm yêu cầu định giá
+173	dh	nd-96-2016	29		Tài sản bị trộm đem cầm ở tiệm cầm đồ: kiểm tra sổ sách, giấy tờ mà cơ sở phải lưu
+173	hc	xp-antt	18	Trộm cắp tài sản nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+173	hc	xp-antt	15	Nhận cầm cố tài sản do trộm cắp, lừa đảo, chiếm đoạt hoặc do người khác phạm tội mà có	Cơ sở cầm đồ đã nhận tài sản bị trộm nhưng không đủ dấu hiệu Điều 323
+173	hc	xp-antt	18	Mua, bán, cất giữ hoặc sử dụng tài sản của người khác mà biết rõ tài sản đó do vi phạm pháp luật mà có	Người mua, cất giữ tài sản bị trộm nhưng không đủ dấu hiệu Điều 323
+173	bt	bldan-su	167	chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất	Tài sản đã bán cho người mua ngay tình: xem xét trả lại chủ sở hữu
+173	bt	bldan-su	589	Tài sản bị mất, bị hủy hoại hoặc bị hư hỏng	Không thu hồi được tài sản hoặc tài sản đã hư hỏng
+174	tq	tt-11-2025	12	trong trường hợp đối tượng lợi dụng tư cách pháp nhân của cơ quan, tổ chức, doanh nghiệp ký kết hợp đồng kinh tế để phạm tội	Lấy danh nghĩa công ty, tổ chức ký hợp đồng để lừa đảo: xem phần việc của Phòng Cảnh sát kinh tế
+174	tq	tt-11-2025	21	trường hợp hành vi phạm tội có liên quan đến sử dụng mạng internet, mạng máy tính, mạng viễn thông, phương tiện điện tử	Lừa đảo qua mạng, điện thoại, mạng xã hội: xem thẩm quyền của lực lượng an ninh mạng
+174	dh	bldan-su	127	Lừa dối trong giao dịch dân sự là hành vi cố ý của một bên hoặc của người thứ ba	Có hợp đồng, giấy vay, giấy bán: phân biệt gian dối để chiếm đoạt với tranh chấp dân sự
+174	dh	bldan-su	463	Hợp đồng vay tài sản là sự thỏa thuận giữa các bên	Nhận tiền dưới hình thức vay: đối chiếu thỏa thuận vay, thời điểm nảy sinh ý định chiếm đoạt
+174	dh	bldan-su	471	Họ, hụi, biêu, phường	Nhận tiền dưới hình thức chơi họ, hụi
+174	dh	dat-dai-2024	45	Có Giấy chứng nhận quyền sử dụng đất	Lừa bán, chuyển nhượng đất: đối chiếu thửa đất có đủ điều kiện chuyển nhượng không
+174	dh	kd-bds	24		Thu tiền bán nhà, công trình chưa xây xong hoặc dự án chưa đủ điều kiện
+174	dh	ld-nuoc-ngoai	7		Nhận tiền hứa đưa đi làm việc ở nước ngoài
+174	dh	an-ninh-mang	13	Giả mạo trang thông tin điện tử của cơ quan, tổ chức, cá nhân	Dùng trang mạng, tài khoản, hình ảnh giả để lừa
+174	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền chuyển qua ngân hàng: yêu cầu cung cấp thông tin tài khoản, sao kê
+174	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản bị chiếm đoạt không phải là tiền
+174	hc	xp-antt	18	Lừa đảo chiếm đoạt tài sản nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+174	hc	xp-ngan-hang	30	mua, bán thông tin tài khoản thanh toán với số lượng từ 01 tài khoản thanh toán đến dưới 10 tài khoản thanh toán	Người bán, cho thuê tài khoản ngân hàng để nhận tiền lừa đảo nhưng không đồng phạm, không đủ dấu hiệu Điều 291
+174	bt	thanh-toan	11	Khi có quyết định hoặc yêu cầu bằng văn bản của cơ quan có thẩm quyền theo quy định của pháp luật	Tiền còn trong tài khoản: phong tỏa để thu hồi
+251	tq	tt-11-2025	13	tội phạm quy định tại Chương XX của Bộ luật Hình sự	Mọi vụ: xem phần việc của Phòng Cảnh sát điều tra tội phạm về ma túy Công an cấp tỉnh
+251	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Bộ đội biên phòng phát hiện, bắt giữ
+251	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Cảnh sát biển phát hiện, bắt giữ
+251	dh	ma-tuy	2	Chất ma túy là chất gây nghiện, chất hướng thần được quy định trong danh mục chất ma túy do Chính phủ ban hành	Mọi vụ: căn cứ xác định thế nào là chất ma túy
+251	dh	nd-28-2026	1		Mọi vụ: đối chiếu tên chất trong kết luận giám định với các danh mục kèm theo
+251	dh	ma-tuy	13	Hoạt động hợp pháp liên quan đến ma túy là hoạt động được cơ quan quản lý nhà nước có thẩm quyền cho phép	Người bị xem xét là cơ sở, nhân viên y tế, dược hoặc khai có giấy phép
+251	cc	nd-127-2017	8		Mọi vụ: niêm phong ma túy thu giữ
+251	cc	ttlt-02-2026	7	Mẫu được thu phải có tính đại diện cho toàn bộ vật chứng, đối tượng cần giám định	Ma túy số lượng lớn, nhiều gói: thu mẫu đại diện để giám định
+251	cc	ma-tuy	23	có căn cứ cho rằng có hành vi sử dụng trái phép chất ma túy	Người bị bắt có biểu hiện sử dụng ma túy
+251	hc	xp-antt	30	Tàng trữ, vận chuyển trái phép hoặc chiếm đoạt chất ma túy nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không chứng minh được việc mua bán và lượng ma túy chưa đủ mức của Điều 249, 250
+251	hc	xp-antt	30	Sử dụng trái phép chất ma túy nhưng không bị truy cứu trách nhiệm hình sự	Người mua về dùng, không bị xử lý hình sự
+260	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276	Cảnh sát giao thông là đơn vị phát hiện vụ việc
+260	tq	ttatgt	83	Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự	Mọi vụ: trình tự điều tra, giải quyết tai nạn
+260	dh	ttatgt	9		Người lái có nồng độ cồn, ma túy, không có giấy phép lái xe, lạng lách, dùng điện thoại
+260	dh	ttatgt	11		Vượt đèn đỏ, đi sai biển báo, vạch kẻ đường
+260	dh	ttatgt	12		Chạy quá tốc độ, không giữ khoảng cách, không giảm tốc độ
+260	dh	ttatgt	13		Đi sai làn đường, phần đường
+260	dh	ttatgt	14		Tai nạn khi vượt xe
+260	dh	ttatgt	15		Tai nạn khi rẽ, quay đầu xe
+260	dh	ttatgt	22		Tai nạn ở ngã ba, ngã tư
+260	dh	ttatgt	18		Tai nạn do xe dừng, đỗ
+260	dh	ttatgt	25		Tai nạn trên đường cao tốc
+260	dh	ttatgt	35	Bảo đảm chất lượng an toàn kỹ thuật và bảo vệ môi trường theo quy định của pháp luật	Nghi do hỏng phanh, lốp, xe hết hạn đăng kiểm
+260	dh	ttatgt	56	có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loạ	Mọi vụ: kiểm tra giấy phép lái xe, tuổi, sức khỏe người lái (tình tiết khoản 2)
+260	dh	ttatgt	80	Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn	Người gây tai nạn bỏ chạy hoặc không cứu giúp (tình tiết khoản 2)
+260	cc	ttatgt	81	thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện	Người lái được đưa đi cấp cứu: thu kết quả hoặc mẫu máu xét nghiệm
+260	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương: trưng cầu giám định thương tích
+260	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có thiệt hại về xe, tài sản: định giá để xem có đủ mức xử lý hình sự và định khung
+260	hc	xp-giao-thong	6	mà gây tai nạn giao thông	Không đủ dấu hiệu tội phạm, người vi phạm lái ô tô
+260	hc	xp-giao-thong	7	mà gây tai nạn giao thông	Không đủ dấu hiệu tội phạm, người vi phạm lái mô tô, xe gắn máy
+260	hc	nd-238-2026	2		Áp dụng Điều 6 Nghị định 168/2024: kiểm tra phần đã được sửa đổi từ 15/8/2026
+260	bt	bldan-su	601	Chủ sở hữu nguồn nguy hiểm cao độ phải bồi thường thiệt hại do nguồn nguy hiểm cao độ gây ra	Người lái không phải chủ xe: xác định ai phải bồi thường
+290	tq	tt-11-2025	21	phát hiện sự việc có dấu hiệu tội phạm quy định tại Chương XIII, Chương XXVI, Mục 2 Chương XXI	Lực lượng an ninh mạng là đơn vị phát hiện vụ việc
+290	dh	an-ninh-mang	13	làm giả, lưu hành, trộm cắp, mua bán, thu thập, trao đổi trái phép thông tin thẻ tín dụng, tài khoản ngân hàng của người khác	Lấy, dùng thông tin thẻ, tài khoản của người khác; lập trang mạng giả
+290	dh	thanh-toan	8	Xâm nhập hoặc tìm cách xâm nhập, đánh cắp dữ liệu, phá hoại, làm thay đổi trái phép chương trình phần mềm, dữ liệu điện tử sử dụng trong thanh toán	Can thiệp vào hệ thống ngân hàng, ví điện tử
+290	dh	giao-dich-dien-tu	6	chiếm đoạt hoặc sử dụng trái pháp luật tài khoản giao dịch điện tử, chứng thư điện tử	Dùng chữ ký số, chứng thư, tài khoản giao dịch của người khác
+290	dh	dinh-danh	6	Sử dụng dữ liệu sinh trắc học giả, hình ảnh giả tạo bằng công nghệ	Dùng khuôn mặt, giọng nói giả hoặc danh tính điện tử của người khác để qua xác thực
+290	dh	cncns	46		Tài sản bị chiếm đoạt là tiền mã hóa, tài sản số
+290	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Mọi vụ có tiền qua ngân hàng: yêu cầu thông tin tài khoản, sao kê, nhật ký truy cập
+290	hc	xp-an-ninh-mang	14	Sử dụng không gian mạng can thiệp, thay đổi hoặc làm sai lệch thông tin giao dịch, thông tin tài khoản nhận tiền	Không đủ dấu hiệu tội phạm
+290	hc	xp-an-ninh-mang	14	bán, cho thuê, cho mượn, tặng cho thông tin tài khoản số của mình	Người bán, cho thuê tài khoản nhận tiền nhưng không đồng phạm, không đủ dấu hiệu Điều 291
+290	bt	thanh-toan	11	Khi có quyết định hoặc yêu cầu bằng văn bản của cơ quan có thẩm quyền theo quy định của pháp luật	Tiền còn trong tài khoản: phong tỏa để thu hồi
+321	tq	tt-11-2025	21	trường hợp hành vi phạm tội có liên quan đến sử dụng mạng internet, mạng máy tính, mạng viễn thông, phương tiện điện tử	Đánh bạc qua mạng, ứng dụng
+321	dh	an-ninh-mang	13	tổ chức đánh bạc, đánh bạc qua mạng Internet	Đánh bạc qua mạng, ứng dụng
+321	dh	thanh-toan	8	để đánh bạc, tổ chức đánh bạc	Chuyển tiền đánh bạc qua tài khoản ngân hàng, ví điện tử
+321	dh	xp-dat-cuoc	32		Chơi tại nơi kinh doanh trò chơi có thưởng được cấp phép: phân biệt với đánh bạc trái phép
+321	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền thắng thua qua ngân hàng: yêu cầu sao kê để tính số tiền đánh bạc
+321	hc	xp-antt	36	với mục đích được, thua bằng tiền, tài sản, hiện vật nhưng chưa đến mức truy cứu trách nhiệm hình sự	Số tiền chưa đủ mức xử lý hình sự và chưa bị xử phạt, kết án về hành vi này
+321	hc	xp-antt	36	Giúp sức, che giấu việc đánh bạc trái phép	Người canh gác, cho vay, cầm đồ tại sòng bạc nhưng không bị xử lý hình sự
+341	dh	can-cuoc	7	Làm giả, sửa chữa, cố ý làm sai lệch nội dung thẻ căn cước, căn cước điện tử, giấy chứng nhận căn cước	Chỉ khi giấy tờ giả là thẻ căn cước, giấy chứng nhận căn cước
+341	dh	cu-tru	7	Làm giả giấy tờ, tài liệu, dữ liệu về cư trú	Chỉ khi giấy tờ giả là giấy tờ về cư trú
+341	dh	xnc-cong-dan	4	Làm giả, sử dụng giấy tờ xuất nhập cảnh giả	Chỉ khi giấy tờ giả là hộ chiếu, giấy thông hành
+341	dh	ttatgt	57	Giấy phép lái xe do cơ quan có thẩm quyền của Việt Nam cấp	Chỉ khi giấy tờ giả là giấy phép lái xe
+341	dh	dat-dai-2024	136		Chỉ khi giấy tờ giả là sổ đỏ, sổ hồng: xác định cơ quan có thẩm quyền cấp để xác minh
+341	dh	an-ninh-mang	13	làm giả con dấu, tài liệu hoặc giấy tờ khác của cơ quan, tổ chức	Rao bán, đặt mua giấy tờ giả qua mạng
+341	cc	ttlt-02-2026	6	phải chuẩn bị đủ đối tượng cần giám định, tài liệu có liên quan và mẫu so sánh (nếu có)	Mọi vụ: gửi con dấu, tài liệu nghi giả kèm mẫu so sánh thu từ cơ quan có thẩm quyền cấp
+341	hc	xp-antt	16	Sử dụng con dấu giả	Không đủ dấu hiệu tội phạm, vi phạm về con dấu
+341	hc	xp-antt	11	Sử dụng thẻ căn cước công dân giả, thẻ căn cước giả	Không đủ dấu hiệu tội phạm, giấy tờ giả là thẻ căn cước
+341	hc	xp-antt	10	Làm giả dữ liệu, sử dụng dữ liệu giả về cư trú	Không đủ dấu hiệu tội phạm, giấy tờ giả về cư trú
+341	hc	xp-antt	21	Sử dụng hộ chiếu giả, giấy thông hành giả	Không đủ dấu hiệu tội phạm, giấy tờ giả là hộ chiếu, giấy thông hành
+341	hc	xp-giao-thong	18	sử dụng giấy phép lái xe không do cơ quan có thẩm quyền cấp	Không đủ dấu hiệu tội phạm, giấy tờ giả là giấy phép lái xe
+341	hc	xp-giao-thong	32	sử dụng các giấy tờ, tài liệu giả để được cấp lại biển số xe, chứng nhận đăng ký xe	Không đủ dấu hiệu tội phạm, giấy tờ giả dùng để đăng ký xe, lấy biển số
+353	tq	tt-11-2025	12	các chương XVIII, XIX, XXIII	Mọi vụ: xem phần việc của Phòng Cảnh sát kinh tế Công an cấp tỉnh
+353	dh	pctn	2	Tham ô tài sản	Mọi vụ: xác định khu vực nhà nước hay ngoài nhà nước
+353	dh	can-bo-cc	14	Có hành vi tham ô, tham nhũng	Người bị xem xét là cán bộ, công chức
+353	dh	vien-chuc	10	Có hành vi tham ô, tham nhũng	Người bị xem xét là viên chức
+353	dh	doanh-nghiep	165		Người bị xem xét là người quản lý công ty cổ phần
+353	dh	tai-san-cong	10	Lợi dụng, lạm dụng chức vụ, quyền hạn chiếm đoạt, chiếm giữ và sử dụng trái phép tài sản công	Tài sản bị chiếm đoạt là tài sản công
+353	dh	ngan-sach	18	Lợi dụng chức vụ, quyền hạn để chiếm đoạt hoặc thiếu trách nhiệm làm thiệt hại đến nguồn thu ngân sách nhà nước	Tiền bị chiếm đoạt là tiền ngân sách
+353	dh	ke-toan	13	Giả mạo, khai man hoặc thỏa thuận, ép buộc người khác giả mạo, khai man, tẩy xóa chứng từ kế toán	Lập khống, sửa chứng từ, để ngoài sổ sách
+353	cc	ke-toan	18	Người lập, người duyệt và những người khác ký tên trên chứng từ kế toán phải chịu trách nhiệm về nội dung của chứng từ kế toán	Mọi vụ: xác định người lập, người duyệt, người ký chứng từ
+353	cc	ke-toan	40	Trường hợp có chênh lệch giữa số liệu thực tế kiểm kê với số liệu ghi trên sổ kế toán	Thiếu quỹ, thiếu hàng trong kho: yêu cầu kiểm kê, đối chiếu sổ
+353	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản bị chiếm đoạt không phải là tiền
+353	bt	nd-pctn	43	Có văn bản yêu cầu của Cơ quan thanh tra, Kiểm toán nhà nước, Cơ quan điều tra	Người bị xem xét còn đang giữ chức vụ, có thể gây khó khăn cho việc xác minh
+353	bt	nq-61-2026	7		Vụ án không ra được bản án kết tội (bị can chết, bỏ trốn, hết thời hiệu): xem xét thu hồi tài sản

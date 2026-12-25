@@ -51,7 +51,7 @@ test.describe('Gợi ý nghiên cứu, áp dụng', () => {
     t.assertClean();
   });
 
-  test('chuyên ngành: tội danh, việc cần làm; trang tội danh có đủ gợi ý, pháp nhân, xử phạt hành chính', async ({ page }) => {
+  test('chuyên ngành: tội danh, việc cần làm; trang tội danh có đủ gợi ý, pháp nhân', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#thu-vien/moi-truong');
     await page.locator('.tv-mucs a', { hasText: 'Việc và mẫu' }).click();
@@ -64,7 +64,6 @@ test.describe('Gợi ý nghiên cứu, áp dụng', () => {
     await page.click('[data-tv-toi-viec]');
     await expect(ad(page).locator('h2')).toBeInViewport();
     await expect(ad(page).locator('a', { hasText: 'Quyết định khởi tố bị can đối với pháp nhân' }).first()).toBeVisible();
-    await expect(ad(page)).toContainText('412/2026/NĐ-CP');
     t.assertClean();
   });
 

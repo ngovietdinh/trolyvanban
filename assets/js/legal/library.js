@@ -37,7 +37,8 @@ export async function loadCatalog() {
   return CAT;
 }
 export const loadTitles = () => json('thu-vien/muc-luc.json');
-export const loadRelated = () => json('thu-vien/lien-quan.json');
+/** Gợi ý theo tội danh: tay = chọn tay (goi-y.json), dan = chỗ văn bản nêu đích danh điều BLHS (lien-quan.json). */
+export const loadSuggestData = () => Promise.all([json('thu-vien/goi-y.json'), json('thu-vien/lien-quan.json')]).then(([tay, dan]) => ({ tay, dan }));
 export const loadDoc = (doc) => json(dataPath(doc));
 
 const pad = (n) => String(n).padStart(2, '0');

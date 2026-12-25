@@ -2,10 +2,11 @@
 // Bộ luật Tố tụng hình sự. Quy tắc ở legal/apply-guide.js; phần này chỉ hiển thị và dựng đường dẫn mở mẫu.
 import { icon, escapeHtml } from '../ui.js';
 import { findCrime, ALL_CRIMES } from '../legal/engine.js';
-import { loadCatalog, loadTitles, loadRelated, todayIso } from '../legal/library.js';
+import { loadCatalog, loadTitles, todayIso } from '../legal/library.js';
+import { loadSuggest } from '../legal/suggest.js';
 import { loadMap, loadVersion, mapNumber, frameSummary, penaltyText } from '../legal/law-versions.js';
-import { TT, CTN, MAU_DEN, ANQG, LOAI_TOI, DIEU_CHUNG, loadMauDieu, mauBySo, mauOfDieu, dieuOfMau, crimeGuide, fieldGuide, xuPhatOf, khungOf } from '../legal/apply-guide.js';
-import { docHref, relatedTable } from './thu-vien.js';
+import { TT, CTN, MAU_DEN, ANQG, LOAI_TOI, DIEU_CHUNG, loadMauDieu, mauBySo, mauOfDieu, dieuOfMau, crimeGuide, fieldGuide, khungOf } from '../legal/apply-guide.js';
+import { docHref, suggestTable, soatHtml } from './thu-vien.js';
 
 const FAM_2015 = new Set(['blhs-2015', 'blhs-2015-2017']);
 const enc = encodeURIComponent;
@@ -24,7 +25,7 @@ export function mauDenHtml(day = todayIso()) {
     : '';
 }
 
-const loadAll = () => Promise.all([loadMauDieu(), loadCatalog(), loadTitles(), loadRelated()]).then(([data, cat, titles, rel]) => ({ data, cat, titles, rel, so: mauBySo(data) }));
+const loadAll = () => Promise.all([loadMauDieu(), loadCatalog(), loadTitles(), loadSuggest()]).then(([data, cat, titles, sug]) => ({ data, cat, titles, sug, so: mauBySo(data) }));
 
 function canHtml(d, can) {
   const by = [];
@@ -76,18 +77,18 @@ function khungHtml(khung, dieu) {
     <p class="hint">Theo Điều 9 BLHS, <a href="#thu-vien/vb/${TT}/172">Điều 172</a>, <a href="#thu-vien/vb/${TT}/173">Điều 173</a> BLTTHS 2015. ${note.join(' ')}</p>`;
 }
 
-/** Nội dung khung gợi ý của một tội danh. o: { so (số điều để hiện), vu (id hồ sơ), done (Set id mẫu đã lập), open } */
+/** Nội dung khung gợi ý của một tội danh. o: { so (số điều để hiện), vu (id hồ sơ), done (Set id mẫu đã lập), vanBan: kèm bảng văn bản chuyên ngành, open } */
 export function crimeGuideHtml(d, crime, article, o = {}) {
   const G = crimeGuide(crime, article, { law: o.law });
   // Phân loại tội phạm ở Điều 9 là của BLHS 2015 trở đi: BLHS 1985, 1999 không hiện bảng thời hạn.
   if (/^blhs-(1985|1999)/.test(o.law || '')) G.khung = [];
-  const xp = xuPhatOf(crime.dieu, d.rel);
+  const vb = o.vanBan && d.sug.map[crime.dieu];
   const q = { dieu: crime.dieu, vu: o.vu || '' };
   const fold = (ten, n, html, open) => `<details class="ag-grp"${open ? ' open' : ''}><summary>${escapeHtml(ten)}${n ? ` <small>${n}</small>` : ''}</summary>${html}</details>`;
   return `${mauDenHtml()}
     ${G.khung.length ? fold('Khung hình phạt và thời hạn', '', khungHtml(G.khung, crime.dieu), true) : ''}
     ${G.nhom.map((g) => fold(g.ten, `${g.rows.length} việc`, rowsHtml(d, g.rows, q, o.done), o.open)).join('')}
-    ${xp.length ? fold('Đối chiếu với xử phạt hành chính', `${xp.length} nghị định`, `<p class="hint">Hành vi chưa đủ dấu hiệu của khoản 1 thì đối chiếu mức xử phạt hành chính cùng lĩnh vực. Điều nêu dưới đây do phần mềm chọn, đọc nguyên văn trước khi viện dẫn.</p>${relatedTable(d.cat, d.titles, xp)}`, o.open) : ''}`;
+    ${vb ? fold('Văn bản chuyên ngành liên quan', `${vb.length} điều`, `${soatHtml(d.sug.soat.has(String(crime.dieu)))}${suggestTable(d.cat, d.titles, vb)}`, o.open) : ''}`;
 }
 
 /** Vẽ khung gợi ý vào box. Lỗi tải: để trống, trang chính vẫn dùng được. */
@@ -160,7 +161,7 @@ export async function fieldPanelHtml(lv, muc) {
           .map(({ c, a }) => {
             const f = khungOf(a);
             const max = a && (frameSummary(a)?.max?.p || f[f.length - 1]?.p);
-            return `<tr><td><a href="#thu-vien/toi/${enc(c.dieu)}">Điều ${escapeHtml(c.dieu)}. ${escapeHtml(a?.ten || c.ten)}</a>${c.phapNhan ? '<small>Pháp nhân thương mại cũng chịu trách nhiệm hình sự</small>' : ''}</td><td>${escapeHtml(penaltyText(max))}</td><td class="num">${d.rel[c.dieu]?.length || 0}</td></tr>`;
+            return `<tr><td><a href="#thu-vien/toi/${enc(c.dieu)}">Điều ${escapeHtml(c.dieu)}. ${escapeHtml(a?.ten || c.ten)}</a>${c.phapNhan ? '<small>Pháp nhân thương mại cũng chịu trách nhiệm hình sự</small>' : ''}</td><td>${escapeHtml(penaltyText(max))}</td><td class="num">${d.sug.map[c.dieu]?.length || 0}</td></tr>`;
           })
           .join('')}`,
       )

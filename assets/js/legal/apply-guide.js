@@ -85,20 +85,6 @@ const DAC_BIET = { 'an ninh quốc gia': range('108-121'), 'ma túy': range('247
 export const ANQG = new Set(DAC_BIET['an ninh quốc gia']);
 export const dacBietOf = (dieu) => Object.keys(DAC_BIET).find((k) => DAC_BIET[k].includes(String(dieu))) || '';
 
-/** Hành vi tương ứng bị xử phạt hành chính theo NĐ 282/2025/NĐ-CP (an ninh, trật tự): điều BLHS → điều Nghị định. */
-const XP_ANTT = Object.fromEntries(
-  Object.entries({ 8: '134 155 318', 12: '304 305 306', 18: '172 173 174 176 178', 21: '347-350', 22: '337 338', 26: '330', 30: '247 249 250 255 256 256a', 32: '329', 34: '327 328', 36: '321 322', 37: '140 185', 43: '186' }).flatMap(([nd, b]) => range(b).map((x) => [x, nd])),
-);
-
-/** Nghị định xử phạt cùng lĩnh vực với tội danh: [[docId, [số điều]]]. rel: lien-quan.json. */
-export function xuPhatOf(dieu, rel = {}) {
-  const l = (rel[dieu] || []).filter(([id]) => id.startsWith('xp-') && id !== 'xp-antt').map(([id, sos]) => [id, sos]);
-  const nd = XP_ANTT[dieu];
-  const cu = (rel[dieu] || []).find(([id]) => id === 'xp-antt');
-  if (nd || cu) l.unshift(['xp-antt', nd ? [nd] : cu[1]]);
-  return l;
-}
-
 /* ---------------- Mức hình phạt → loại tội phạm, thời hạn ---------------- */
 // Điều 9 BLHS; Điều 172, 173 BLTTHS 2015.
 export const LOAI_TOI = {
@@ -148,7 +134,7 @@ export function crimeGuide(crime, article, { day = todayIso(), law = 'blhs-2015'
   const it = khung.filter((f) => f.loai === 'it');
   const chet = /làm chết|chết \d+ người|chết người/iu.test(text) || (+dieu >= 123 && +dieu <= 131);
   const thuong = /tổn thương cơ thể|thương tích/iu.test(text);
-  const taiSan = /trị giá|giá trị|thiệt hại về tài sản|thiệt hại tài sản|thu lợi bất chính/iu.test(text);
+  const taiSan = /trị giá|giá trị|thiệt hại về tài sản|thiệt hại tài sản/iu.test(text);
   const phat = [/phạt tiền/iu.test(text) && 'phạt tiền', /tịch thu/iu.test(text) && 'tịch thu tài sản'].filter(Boolean).join(' và ');
   const db = dacBietOf(dieu);
   const dienTu = has(crime, 'cntt', 'ma-tuy', 'tai-chinh', 'ngan-hang', 'chung-khoan-bao-hiem', 'an-ninh', 'thue-hoa-don') || dieu === '174';

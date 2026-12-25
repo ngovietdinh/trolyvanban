@@ -3,6 +3,7 @@ import { $, $$, icon, toast, escapeHtml, copyText, downloadBlob, debounce, need,
 import { parseRef, scoreText, everydayOf, highlightTokens, markHtml } from '../legal/law-search.js';
 import { fillAnLe } from './an-le-related.js';
 import { fillGuide } from './apply-guide.js';
+import { fillSuggestAi } from './suggest-ai.js';
 import { fillLibrary } from './library-related.js';
 import { DOMAINS, findCrime, searchCrimes, generatePlan, planToText, SOURCE_LABELS, LEGAL_DISCLAIMER, ALL_CRIMES, crimeWithCustomActs, localFollowUps, CATALOG_STATUS, BUOC } from '../legal/engine.js';
 import { CATALOG } from '../legal/blhs-catalog.js';
@@ -417,6 +418,7 @@ export function render(ctx, params = []) {
       <div class="lg-anle" data-lg-ad></div>
       <div class="lg-anle" data-lg-anle></div>
       <div class="lg-anle" data-lg-tv></div>
+      <div class="lg-anle" data-lg-gyai></div>
 
       <div class="lg-steps">
         <section class="lg-step">
@@ -469,6 +471,7 @@ export function render(ctx, params = []) {
     // Án lệ liên quan: theo điều luật án lệ viện dẫn và theo nội dung (tên tội, hành vi, dấu hiệu) — dữ liệu có sẵn.
     fillAnLe(ctx, $('[data-lg-anle]', root), { dieu2015: crime.dieu, text: [crime.ten, ...crime.hanhVi.map((h) => h.ten), ...crime.dauHieu].join('. '), title: `Điều ${D(crime.dieu)}` }, () => sel.dieu === crime.dieu);
     fillLibrary($('[data-lg-tv]', root), crime.dieu, `Điều ${D(crime.dieu)}`, () => sel.dieu === crime.dieu);
+    fillSuggestAi(ctx, $('[data-lg-gyai]', root), { toi: `${edLabel(crime.dieu)} — ${T(crime)}`, alive: () => sel.dieu === crime.dieu });
     fillGuide($('[data-lg-ad]', root), crime, { article: edArt(crime.dieu), law: edArt(crime.dieu)?.id, title: `Điều ${D(crime.dieu)}`, alive: () => sel.dieu === crime.dieu });
   }
 

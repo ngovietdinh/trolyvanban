@@ -18,6 +18,7 @@ import { openNextStatement, hasPrevious } from './next-statement.js';
 import { qaToText } from '../legal/record.js';
 import { anLeForDieu, findAnLe } from '../legal/an-le-catalog.js';
 import { fillGuide } from './apply-guide.js';
+import { fillSuggestAi } from './suggest-ai.js';
 import { loadAnLeData, suggestAnLe } from '../legal/an-le-data.js';
 import { openAnLeView, exportAnLeWord, cap1 } from './an-le-view.js';
 import { desktop, isDesktop } from '../lib/platform.js';
@@ -305,9 +306,10 @@ export function render(ctx, params = []) {
       $('[data-edit-td]', body).addEventListener('click', () => $('[data-edit]', ctx.view).click());
       return;
     }
-    body.innerHTML = `${head}<div class="ag-hs"><p class="hint">Mở mẫu từ đây thì tên vụ, tội danh, điều luật của hồ sơ được điền sẵn. Mẫu đã lập trong hồ sơ có chữ “đã lập”.</p>${toi.map(() => '<div data-ad></div>').join('')}</div>`;
+    body.innerHTML = `${head}<div class="ag-hs"><p class="hint">Mở mẫu từ đây thì tên vụ, tội danh, điều luật của hồ sơ được điền sẵn. Mẫu đã lập trong hồ sơ có chữ “đã lập”.</p>${toi.map(() => '<div data-ad></div>').join('')}<div data-gyai></div></div>`;
     const boxes = body.querySelectorAll('[data-ad]');
-    toi.forEach((x, i) => fillGuide(boxes[i], x, { article: edArt(x.dieu), law: edArt(x.dieu)?.id, title: `Điều ${edNo(x.dieu)}`, vu: c.id, done }));
+    toi.forEach((x, i) => fillGuide(boxes[i], x, { article: edArt(x.dieu), law: edArt(x.dieu)?.id, title: `Điều ${edNo(x.dieu)}`, vu: c.id, done, vanBan: true }));
+    fillSuggestAi(ctx, $('[data-gyai]', body), { toi: toi.map((x) => `Điều ${edNo(x.dieu)}. ${x.ten}`).join('; '), text: c.tomTat || '' });
   }
 
   /** Tab Án lệ liên quan: theo tội danh và theo nội dung biên bản; xem, xuất Word. */

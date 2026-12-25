@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { matchDocs, splitRef, statusOf, weightOf, citation, unitLabel } from '../../assets/js/legal/library.js';
+import { VIEC } from '../../assets/js/legal/suggest.js';
 import { LibrarySearcher } from '../../assets/js/legal/library-search.js';
 import { parseQuery, markQuery, rank, prepare } from '../../assets/js/legal/library-rank.js';
 
@@ -10,7 +11,6 @@ const D = new URL('../../assets/data/', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, D), 'utf8'));
 const cat = json('thu-vien/danh-muc.json');
 const muc = json('thu-vien/muc-luc.json');
-const rel = json('thu-vien/lien-quan.json');
 const byId = new Map(cat.docs.map((d) => [d.id, d]));
 const read = (d) => json(`${d.kho === 'luat' ? 'luat' : 'thu-vien'}/${d.id}.json`);
 const esc = (s) => s;
@@ -94,18 +94,57 @@ test('tìm toàn văn: văn bản đúng đứng đầu', async () => {
   assert.equal(s.scan('qwertyzz', docs).total, 0);
 });
 
-test('gợi ý theo tội danh: mã văn bản, số điều đều có thật; các tội chuyên ngành có văn bản chính', () => {
-  for (const [toi, list] of Object.entries(rel))
-    for (const [id, sos] of list) {
-      assert.ok(byId.has(id), `Điều ${toi}: ${id}`);
-      for (const so of sos) assert.ok((muc[id] || []).some((x) => x[0] === so), `Điều ${toi}: ${id} không có Điều ${so}`);
+/** Các dòng của một khoản (k) hoặc điểm (d) trong điều; k, d rỗng: cả điều. */
+const doan = (vb, k, d) => {
+  let kk = '';
+  let dd = '';
+  return vb.filter((v) => {
+    const m = v.match(/^(\d+[a-zđ]?)\./);
+    if (m) [kk, dd] = [m[1], ''];
+    const n = v.match(/^([a-zđ]{1,2})\)/);
+    if (n) dd = n[1];
+    return kk === k && dd === d;
+  });
+};
+
+test('gợi ý theo tội danh: từng dòng có điều thật, câu trích đúng khoản đúng điểm, ghi rõ khi nào cần xem', () => {
+  const tay = json('thu-vien/goi-y.json');
+  const nhom = new Set(VIEC.map((x) => x[0]));
+  const docs = {};
+  assert.ok(Object.keys(tay).length >= 10);
+  for (const [toi, l] of Object.entries(tay)) {
+    const seen = new Set();
+    for (const [viec, id, so, k, d, trich, khi] of l) {
+      const ten = `Điều ${toi}: ${id} ${so}`;
+      assert.ok(byId.has(id) && nhom.has(viec), ten);
+      const kho = byId.get(id).kho === 'luat' ? `luat/${id}.json` : `thu-vien/${id}.json`;
+      const a = (docs[id] ||= json(kho).articles).find((x) => x.so === so);
+      assert.ok(a, `${ten} không có`);
+      assert.ok((muc[id] || []).some((x) => x[0] === so), `${ten} thiếu trong mục lục`);
+      assert.ok(khi.length > 12, `${ten} chưa ghi khi nào xem`);
+      if (trich) assert.ok(doan(a.vb, k, d).some((v) => v.includes(trich)), `${ten} câu trích không ở khoản ${k} điểm ${d}`);
+      const key = [viec, id, so, khi].join('|');
+      assert.ok(!seen.has(key), `${ten} lặp`);
+      seen.add(key);
     }
-  for (const [toi, id] of [['235', 'bvmt'], ['200', 'quan-ly-thue'], ['222', 'dau-thau'], ['324', 'rua-tien'], ['260', 'ttatgt'], ['229', 'dat-dai-2024'], ['249', 'ma-tuy']])
-    assert.ok(rel[toi]?.some((x) => x[0] === id), `Điều ${toi} thiếu ${id}`);
+  }
+});
+
+test('Điều 341: văn bản về căn cước chỉ hiện kèm điều kiện giấy tờ giả là thẻ căn cước', () => {
+  const l = json('thu-vien/goi-y.json')['341'];
+  const cc = l.filter((x) => x[1] === 'can-cuoc');
+  assert.ok(cc.length && cc.every((x) => /khi giấy tờ giả là thẻ căn cước/.test(x[6])));
+  assert.ok(!l.some((x) => x[1] === 'dinh-danh'));
 });
 
 test('trích dẫn ghi đủ số điều, tên và số hiệu', () => {
   const d = byId.get('dat-dai-2024');
   assert.match(citation(d, { so: '9' }), /Điều 9.*Luật Đất đai.*31\/2024\/QH15/);
   assert.equal(unitLabel({ so: 'pl1', nhan: 'Phụ lục I' }), 'Phụ lục I');
+});
+
+test('điều nào cũng có tên, trừ ba điều văn bản gốc không đặt tên', () => {
+  const trong = [];
+  for (const d of cat.docs.filter((x) => x.kho !== 'luat')) for (const a of read(d).articles) if (!a.nhan && !String(a.ten || '').replace(/⁽.*?⁾/g, '').trim()) trong.push(`${d.id} ${a.so}`);
+  assert.deepEqual(trong.sort(), ['nd-347-2026 39', 'nd-bvmt 1', 'nd-dat-dai 14']);
 });

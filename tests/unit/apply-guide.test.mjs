@@ -3,14 +3,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ALL_CRIMES, findCrime } from '../../assets/js/legal/engine.js';
-import { crimeGuide, fieldGuide, LINH_VUC, linhVucOf, mauBySo, mauOfDieu, dieuOfMau, xuPhatOf, draftFor, loaiOf, khungOf, xlvphcAt, YEU_CAU_BI_HAI, PHAP_NHAN_2026, DIEU_CHUNG, TT } from '../../assets/js/legal/apply-guide.js';
+import { crimeGuide, fieldGuide, LINH_VUC, linhVucOf, mauBySo, mauOfDieu, dieuOfMau, draftFor, loaiOf, khungOf, xlvphcAt, YEU_CAU_BI_HAI, PHAP_NHAN_2026, DIEU_CHUNG, TT } from '../../assets/js/legal/apply-guide.js';
 
 const json = (p) => JSON.parse(readFileSync(new URL(`../../assets/data/${p}`, import.meta.url)));
 const M = json('mau-dieu.json');
 const B15 = json('luat/blhs-2015.json');
 const B26 = json('luat/blhs-2026.json');
 const T = json('thu-vien/muc-luc.json');
-const rel = json('thu-vien/lien-quan.json');
 const cat = json('thu-vien/danh-muc.json');
 const so = mauBySo(M);
 const art = (b, s) => b.articles.find((a) => a.so === s);
@@ -33,7 +32,7 @@ test('dữ liệu mẫu: đủ 309 mẫu, điều dẫn có thật, mẫu nối 
   assert.ok(m27.chung.every(([, s]) => DIEU_CHUNG.has(s)));
 });
 
-test('mọi tội danh: căn cứ, mẫu, nghị định xử phạt trong gợi ý đều có thật', () => {
+test('mọi tội danh: căn cứ, mẫu trong gợi ý đều có thật', () => {
   for (const c of ALL_CRIMES) {
     const g = crimeGuide(c, art(B15, c.dieu));
     assert.ok(g.khung.length || ['424', '425'].includes(c.dieu), `Điều ${c.dieu} không có khung`);
@@ -42,7 +41,6 @@ test('mọi tội danh: căn cứ, mẫu, nghị định xử phạt trong gợi
       r.can.forEach(([l, s]) => assert.ok(coDieu(l, s), `Điều ${c.dieu}: ${l} ${s}`));
       r.mau.forEach((x) => assert.ok(so.has(x), `Điều ${c.dieu}: mẫu ${x}`));
     }
-    xuPhatOf(c.dieu, rel).forEach(([d, l]) => l.forEach((s) => assert.ok(coDieu(d, s), `${d} ${s}`)));
   }
 });
 
@@ -102,4 +100,10 @@ test('Luật Xử lý vi phạm hành chính theo ngày', () => {
 test('không gợi ý mẫu chỉ dành cho Cơ quan điều tra quân sự hoặc cơ quan được giao một số hoạt động điều tra', () => {
   const rows = [...ALL_CRIMES.flatMap((c) => viec(crimeGuide(c, art(B15, c.dieu)))), ...Object.keys(LINH_VUC).flatMap((k) => fieldGuide(k, ALL_CRIMES).rows)];
   for (const m of new Set(rows.flatMap((r) => r.mau))) assert.doesNotMatch(so.get(m).ten, /Sử dụng cho/, m);
+});
+
+test('định giá tài sản chỉ gợi ý khi điều luật tính theo giá trị, thiệt hại tài sản', () => {
+  const co = (d) => viec(crimeGuide(ALL_CRIMES.find((c) => c.dieu === d), art(B15, d))).some((r) => r.viec.includes('Hội đồng định giá'));
+  for (const d of ['173', '174', '178', '260']) assert.ok(co(d), d);
+  for (const d of ['341', '327', '201', '123']) assert.ok(!co(d), d);
 });

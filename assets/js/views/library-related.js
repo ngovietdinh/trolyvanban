@@ -1,12 +1,12 @@
-// Phần "Văn bản chuyên ngành liên quan" gắn vào tội danh: Cây hỏi đáp và trang đọc từng điều BLHS. Dữ liệu dựng sẵn
-// (assets/data/thu-vien/lien-quan.json, đánh số theo BLHS 2015); điều của bộ luật khác được đổi số trước khi tra.
+// Phần "Văn bản chuyên ngành liên quan" gắn vào tội danh: Cây hỏi đáp và trang đọc từng điều BLHS. Dữ liệu dựng sẵn, đánh số theo
+// BLHS 2015 (legal/suggest.js); điều của bộ luật khác được đổi số trước khi tra.
 import { icon, escapeHtml } from '../ui.js';
-import { loadCatalog, loadTitles, loadRelated } from '../legal/library.js';
+import { loadCatalog, loadTitles } from '../legal/library.js';
+import { loadSuggest } from '../legal/suggest.js';
 import { loadMap, mapNumber } from '../legal/law-versions.js';
-import { relatedTable } from './thu-vien.js';
+import { suggestTable, soatHtml } from './thu-vien.js';
 
 const FAM_2015 = new Set(['blhs-2015', 'blhs-2015-2017']);
-const SHOW = 6;
 
 /** Vẽ vào box. so2015: số điều theo BLHS 2015; title: "Điều 235". Không có gợi ý hoặc lỗi tải: để trống. */
 export async function fillLibrary(box, so2015, title, alive = () => true) {
@@ -14,21 +14,18 @@ export async function fillLibrary(box, so2015, title, alive = () => true) {
   box.innerHTML = '';
   let data;
   try {
-    data = await Promise.all([loadRelated(), loadCatalog(), loadTitles()]);
+    data = await Promise.all([loadSuggest(), loadCatalog(), loadTitles()]);
   } catch {
     return; // phần phụ trợ: mất mạng thì trang chính vẫn dùng bình thường
   }
   if (!alive() || !box.isConnected) return;
-  const [rel, cat, titles] = data;
-  const rows = (rel[so2015] || []).filter(([id]) => cat.byId.has(id));
-  if (!rows.length) return;
-  const href = `#thu-vien/toi/${encodeURIComponent(so2015)}`;
-  const top = rows.filter((r) => !r[2]);
-  const first = (top.length ? top : rows).slice(0, SHOW);
-  box.innerHTML = `<section class="al-rel-sec tv-rel-sec" data-no-law-link><h2>${icon('layers', 'ic-sm')}Văn bản chuyên ngành liên quan ${escapeHtml(title)} <small>${rows.length} văn bản</small></h2>
-    <p class="hint">Phần mềm gợi ý từ Thư viện pháp luật theo tên tội và dấu hiệu — đọc nguyên văn trước khi viện dẫn.</p>
-    ${relatedTable(cat, titles, first)}
-    <p class="hint"><a href="${href}">${rows.length > first.length ? `Xem cả ${rows.length} văn bản` : 'Mở trong Thư viện pháp luật'}</a></p></section>`;
+  const [{ map, soat }, cat, titles] = data;
+  const rows = map[so2015];
+  if (!rows) return;
+  box.innerHTML = `<section class="al-rel-sec tv-rel-sec" data-no-law-link><h2>${icon('layers', 'ic-sm')}Văn bản chuyên ngành liên quan ${escapeHtml(title)} <small>${rows.length} điều</small></h2>
+    ${soatHtml(soat.has(so2015))}
+    ${suggestTable(cat, titles, rows)}
+    <p class="hint"><a href="#thu-vien/toi/${encodeURIComponent(so2015)}">Mở trong Thư viện pháp luật</a></p></section>`;
 }
 
 export async function libraryForArticle(box, lawId, so, alive) {
