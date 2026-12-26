@@ -28,6 +28,7 @@ LV = [('to-tung', 'Tố tụng, thi hành án hình sự', 'Điều tra, truy t�
       ('ma-tuy', 'Ma túy', 'Danh mục chất, cai nghiện, hoạt động hợp pháp'),
       ('giao-thong', 'Giao thông', 'Đường bộ, đường sắt, đường thủy, hàng hải, hàng không'),
       ('trat-tu', 'An ninh, trật tự, xã hội', 'Vũ khí, cháy nổ, cư trú, xuất nhập cảnh, lao động, gia đình, mua bán người'),
+      ('hanh-chinh', 'Quản lý hành chính, quốc phòng', 'Con dấu, chứng thực, hộ tịch, bầu cử, tôn giáo, xuất bản, di sản, nghĩa vụ quân sự, biên giới'),
       ('y-te', 'Y tế, dược, an toàn thực phẩm', 'Khám chữa bệnh, thuốc, thực phẩm, hiến ghép mô tạng')]
 ORD = {x[0]: i for i, x in enumerate(LV)}
 

@@ -862,8 +862,8 @@
 337	dh	bi-mat-nn	10		Mọi vụ: kiểm tra việc xác định bí mật và độ mật của tài liệu
 337,338	dh	bi-mat-nn	22		Tài liệu có thể đã được giải mật
 337	dh	bi-mat-nn	5	Truyền đưa bí mật nhà nước trên mạng máy tính	Gửi, đăng qua mạng
-338	dh	bi-mat-nn	2	Lộ bí mật nhà nước là trường hợp người không có trách nhiệm biết được bí mật nhà nước	Làm lộ
-338	dh	bi-mat-nn	2	Mất bí mật nhà nước là trường hợp tài liệu, vật chứa bí mật nhà nước không còn thuộc sự quản lý	Làm mất
+338	dh	bi-mat-nn	2	Lộ bí mật nhà nước là trường hợp người không có trách nhiệm biết được bí mật nhà nước	Hành vi làm lộ: xác định thế nào là lộ bí mật
+338	dh	bi-mat-nn	2	Mất bí mật nhà nước là trường hợp tài liệu, vật chứa bí mật nhà nước không còn thuộc sự quản lý	Hành vi làm mất: xác định thế nào là mất bí mật
 338	dh	bi-mat-nn	10		Mọi vụ: kiểm tra việc xác định bí mật và độ mật của tài liệu
 338	dh	bi-mat-nn	26		Mọi vụ: trách nhiệm của người tiếp cận, người quản lý bí mật
 337	hc	xp-antt	22	Cung cấp, chuyển giao bí mật nhà nước không đúng quy định của pháp luật	Không đủ dấu hiệu tội phạm, cung cấp sai quy định
@@ -995,3 +995,115 @@
 424,425	dh	xnc-cong-dan	4	Xuất cảnh, nhập cảnh trái phép; tổ chức, môi giới, giúp đỡ, chứa chấp, che giấu	Có việc xuất cảnh trái phép
 424,425	cc	tuong-tro-hs	21		Hành vi xảy ra ở nước ngoài: lập yêu cầu tương trợ tư pháp
 424,425	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền công, tiền chuyển qua ngân hàng: yêu cầu sao kê
+157,158,159,160,161,162,163,164,165,166,167	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
+310	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
+160	dh	bau-cu	95	Người nào dùng thủ đoạn lừa gạt, mua chuộc hoặc cưỡng ép làm trở ngại việc bầu cử, ứng cử của công dân	Bầu cử đại biểu Quốc hội, Hội đồng nhân dân: đối chiếu hành vi vi phạm
+160	dh	bau-cu	2	đủ mười tám tuổi trở lên có quyền bầu cử và đủ hai mươi mốt tuổi trở lên có quyền ứng cử	Xác định người bị xâm phạm có quyền bầu cử, quyền ứng cử
+160	dh	bau-cu	30	Người đang bị tước quyền bầu cử theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật	Người bị gạch tên, không được ghi tên vào danh sách cử tri: kiểm tra có đúng trường hợp luật định
+160	dh	bau-cu	69	Cử tri phải tự mình đi bầu cử, không được nhờ người khác bầu cử thay	Bị ép bỏ phiếu theo ý người khác hoặc bị người khác bỏ phiếu thay
+160	dh	bau-cu	68	Sử dụng hoặc hứa tặng, cho, ủng hộ tiền, tài sản hoặc lợi ích vật chất để lôi kéo, mua chuộc cử tri	Dùng tiền, quà để mua chuộc cử tri khi vận động bầu cử
+160	dh	trung-cau	13	Dùng thủ đoạn lừa gạt, mua chuộc, cưỡng ép, cản trở làm cho cử tri không thực hiện hoặc thực hiện việc bỏ phiếu trưng cầu ý dân trái với mong muốn của mình	Việc xảy ra khi trưng cầu ý dân
+161	dh	bau-cu	95	người có trách nhiệm trong công tác bầu cử mà giả mạo giấy tờ, gian lận phiếu bầu hoặc dùng thủ đoạn khác để làm sai lệch kết quả bầu cử	Mọi vụ về bầu cử: xác định người vi phạm có trách nhiệm trong công tác bầu cử
+161	dh	bau-cu	73	Việc kiểm phiếu phải được tiến hành tại phòng bỏ phiếu ngay sau khi cuộc bỏ phiếu kết thúc	Kiểm tra trình tự kiểm phiếu, người chứng kiến
+161	cc	bau-cu	76	Sau khi kiểm phiếu xong, Tổ bầu cử phải lập các loại biên bản sau đây	Thu biên bản kiểm phiếu, đối chiếu số phiếu phát ra, thu vào, hợp lệ
+161	dh	trung-cau	13	Giả mạo giấy tờ, gian lận hoặc dùng thủ đoạn khác để làm sai lệch kết quả trưng cầu ý dân	Việc xảy ra khi trưng cầu ý dân
+161	cc	trung-cau	43	Sau khi kiểm phiếu xong, Tổ trưng cầu ý dân phải lập biên bản kết quả kiểm phiếu	Trưng cầu ý dân: thu biên bản kiểm phiếu để đối chiếu
+161	bt	bau-cu	81	hủy bỏ kết quả bầu cử ở khu vực bỏ phiếu, đơn vị bầu cử có vi phạm pháp luật nghiêm trọng	Kết quả bị làm sai lệch: thẩm quyền hủy kết quả, bầu cử lại
+163	dh	hoi	5	Tự nguyện, tự quản	Bị ép vào hội hoặc bị ngăn không cho vào hội
+163	dh	hoi	10		Xác định việc lập hội bị ngăn cản có đủ điều kiện thành lập
+163	dh	hoi	23		Hội đã được thành lập: xác định quyền bị cản trở
+163	hc	hoi	30	Người nào vi phạm quyền lập hội, lợi dụng danh nghĩa hội để hoạt động trái pháp luật	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử lý kỷ luật, xử phạt trước đó
+164	dh	ton-giao	7	Ép buộc, mua chuộc hoặc cản trở người khác theo hoặc không theo tín ngưỡng, tôn giáo	Hành vi từ ngày 01/01/2027. Trước ngày đó xem Luật Tín ngưỡng, tôn giáo năm 2016
+164	dh	ton-giao	9	Mọi người có quyền tự do tín ngưỡng, tôn giáo, theo hoặc không theo một tôn giáo nào	Hành vi từ ngày 01/01/2027: xác định quyền bị xâm phạm
+116	dh	ton-giao	7	Chia rẽ dân tộc; chia rẽ tôn giáo; chia rẽ giữa người theo tín ngưỡng, tôn giáo với người không theo tín ngưỡng, tôn giáo	Lợi dụng tôn giáo để chia rẽ, hành vi từ ngày 01/01/2027
+310	dh	nang-luong-nguyen-tu	9	Vi phạm quy định về bảo đảm an toàn bức xạ, an toàn hạt nhân và an ninh hạt nhân, thanh sát hạt nhân	Mọi vụ: đối chiếu hành vi bị cấm
+309,310	dh	nang-luong-nguyen-tu	4	Vật liệu phóng xạ là chất phóng xạ, vật liệu hạt nhân, vật liệu hạt nhân nguồn, chất thải phóng xạ	Mọi vụ: xác định tang vật là chất phóng xạ hay vật liệu hạt nhân
+309	dh	nang-luong-nguyen-tu	9	Chiếm đoạt, phá hoại, chuyển giao bất hợp pháp vật liệu phóng xạ, thiết bị hạt nhân	Mọi vụ: đối chiếu hành vi bị cấm
+309,310	dh	nang-luong-nguyen-tu	56	Tổ chức, cá nhân tiến hành công việc bức xạ quy định tại Điều 14 của Luật này phải có giấy phép	Kiểm tra người, cơ sở giữ nguồn có giấy phép
+310	dh	nang-luong-nguyen-tu	19	Kiểm đếm nguồn phóng xạ định kỳ	Mất nguồn phóng xạ: xác định người có trách nhiệm quản lý
+309	bt	nang-luong-nguyen-tu	19	Phối hợp với cơ quan, tổ chức, cá nhân có liên quan tổ chức tìm kiếm, thu hồi	Nguồn phóng xạ chưa thu hồi được: phối hợp tìm kiếm
+310	hc	xp-nang-luong-nguyen-tu	17	để rơi vãi vật liệu phóng xạ trong quá trình vận chuyển	Không đủ dấu hiệu tội phạm, vi phạm khi vận chuyển
+310	hc	xp-nang-luong-nguyen-tu	27	làm mất, làm thất lạc nguồn phóng xạ	Không đủ dấu hiệu tội phạm, làm mất nguồn phóng xạ
+309	hc	xp-nang-luong-nguyen-tu	28	chiếm đoạt, chuyển giao bất hợp pháp vật liệu hạt nhân	Không đủ dấu hiệu tội phạm
+190,191	dh	phao	3	Pháo nổ là sản phẩm được chế tạo, sản xuất thủ công hoặc công nghiệp	Hàng là pháo: phân biệt pháo nổ với pháo hoa
+190,191	dh	nd-58-2026	3	tàng trữ, vận chuyển, sử dụng hoặc chiếm đoạt pháo nổ; trừ trường hợp tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng	Hàng là pháo nổ: hành vi bị cấm theo bản sửa đổi năm 2026
+190,191	cc	phao	8	Phòng Kỹ thuật hình sự thuộc Công an cấp tỉnh	Hàng là pháo, thuốc pháo: nơi giám định
+318	dh	nd-58-2026	3	tàng trữ, vận chuyển, sử dụng hoặc chiếm đoạt pháo nổ; trừ trường hợp tổ chức, doanh nghiệp thuộc Bộ Công an, Bộ Quốc phòng	Gây rối bằng việc đốt pháo nổ: xác định hành vi bị cấm
+318	cc	phao	8	Phòng Kỹ thuật hình sự thuộc Công an cấp tỉnh	Thu được pháo, xác pháo: nơi giám định
+314	dh	dien-luc	9	Vi phạm quy định về bảo vệ công trình điện lực, an toàn điện và an toàn đập, hồ chứa thủy điện	Mọi vụ: đối chiếu hành vi bị cấm
+314	dh	dien-luc	69	Lắp đặt biển cấm, biển báo, tín hiệu cảnh báo về an toàn điện	Xác định trách nhiệm của đơn vị quản lý, vận hành công trình điện
+314	dh	nd-62-2025	9		Vi phạm hành lang bảo vệ đường dây trên không: xác định ranh giới hành lang
+314	dh	nd-62-2025	23		Người bị nạn, người gây tai nạn là lao động làm việc với điện: kiểm tra việc huấn luyện, cấp thẻ an toàn điện
+314	dh	nd-62-2025	19		Đã xảy ra tai nạn điện: xác định trách nhiệm cấp cứu, khắc phục của đơn vị điện lực
+314	hc	xp-dien-luc	17		Không đủ dấu hiệu tội phạm, vi phạm về bảo vệ công trình điện lực
+314	hc	xp-dien-luc	18		Không đủ dấu hiệu tội phạm, vi phạm về an toàn trong phát điện, truyền tải, phân phối điện
+303	dh	dien-luc	9	Phá hoại phương tiện, trang thiết bị điện, công trình điện lực	Công trình bị phá là công trình điện lực
+173	dh	dien-luc	9	Trộm cắp điện	Tài sản bị trộm là điện
+173	dh	xp-dien-luc	13	Khi phát hiện hành vi trộm cắp điện với giá trị sản lượng điện trộm cắp từ 2.000.000 đồng trở lên	Trộm cắp điện: căn cứ chuyển hồ sơ sang cơ quan tố tụng hình sự
+173	hc	xp-dien-luc	13	Phạt tiền đối với hành vi trộm cắp điện dưới mọi hình thức như sau	Trộm cắp điện nhưng không đủ dấu hiệu tội phạm
+123,128	dh	dien-luc	9	Sử dụng điện làm phương tiện bảo vệ trực tiếp	Nạn nhân chết do bẫy điện, hàng rào điện
+293	dh	tan-so	9	Sử dụng tần số vô tuyến điện dành riêng cho mục đích cấp cứu, an toàn, tìm kiếm, cứu hộ, cứu nạn, quốc phòng, an ninh vào mục đích khác	Mọi vụ: đối chiếu hành vi bị cấm
+294	dh	tan-so	9	Cố ý gây nhiễu có hại, cản trở trái pháp luật hoạt động của hệ thống thông tin vô tuyến điện	Mọi vụ: đối chiếu hành vi bị cấm
+294	cc	tan-so	38	đề nghị cơ quan quản lý chuyên ngành tần số vô tuyến điện giải quyết nhiễu có hại phải cung cấp đầy đủ thông t	Lấy tài liệu của cơ quan quản lý tần số về nguồn gây nhiễu
+181	hc	xp-tu-phap	62	Cưỡng ép kết hôn hoặc lừa dối kết hôn; cưỡng ép ly hôn hoặc lừa dối ly hôn	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+182	hc	xp-tu-phap	62	Đang có vợ hoặc đang có chồng mà chung sống như vợ chồng với người khác	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+184	hc	xp-tu-phap	62	Kết hôn hoặc chung sống như vợ chồng giữa những người cùng dòng máu về trực hệ	Không có quan hệ tình dục, chỉ có việc kết hôn hoặc chung sống như vợ chồng
+336	dh	ho-tich-2014	12	đều không có giá trị và phải thu hồi, hủy bỏ	Đăng ký trước ngày 01/3/2027: xác định giấy tờ hộ tịch cấp trái pháp luật
+336	dh	ho-tich-2014	7		Đăng ký trước ngày 01/3/2027: kiểm tra thẩm quyền đăng ký hộ tịch
+336	dh	ho-tich	13	Người có thẩm quyền quyết định đăng ký hộ tịch thực hiện việc đăng ký hộ tịch cho bản thân	Đăng ký từ ngày 01/3/2027: đối chiếu hành vi bị cấm
+336	dh	ho-tich	8		Đăng ký từ ngày 01/3/2027: kiểm tra thẩm quyền đăng ký hộ tịch
+336	bt	ho-tich	14	phải được sửa chữa, khắc phục hoặc thu hồi, hủy bỏ	Giấy tờ hộ tịch cấp trái pháp luật, xử lý từ ngày 01/3/2027
+336	hc	xp-tu-phap	45	Cung cấp thông tin, tài liệu sai sự thật để được đăng ký việc hộ tịch khác	Người đi đăng ký khai sai, không đủ dấu hiệu tội phạm
+332	dh	nvqs	10	Trốn tránh thực hiện nghĩa vụ quân sự	Mọi vụ: đối chiếu hành vi bị cấm
+332	dh	nvqs	34	Quyết định gọi nhập ngũ, gọi thực hiện nghĩa vụ tham gia Công an nhân dân phải được giao cho công dân trước thời gian ghi trong quyết định 15 ngày	Không chấp hành lệnh gọi nhập ngũ: kiểm tra thẩm quyền ký và ngày giao quyết định
+332	dh	nvqs	35	trường hợp có lý do chính đáng mà không thể đến đúng thời gian, địa điểm thì phải có xác nhận	Người vi phạm nêu lý do vắng mặt
+332	dh	nvqs	41	Tạm hoãn gọi nhập ngũ đối với những công dân sau đây	Kiểm tra người vi phạm có thuộc diện tạm hoãn, miễn gọi nhập ngũ
+332	dh	nvqs	13	Công dân thuộc một trong các trường hợp sau đây không được đăng ký nghĩa vụ quân sự	Kiểm tra người vi phạm có thuộc diện không được đăng ký
+332	hc	xp-quoc-phong	8		Vi phạm về đăng ký: không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+332	hc	xp-quoc-phong	9	Người được khám sức khỏe có hành vi gian dối làm sai lệch kết quả phân loại sức khỏe của mình	Vi phạm về khám sức khỏe: không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+332	hc	xp-quoc-phong	10	không có mặt đúng thời gian hoặc địa điểm tập trung ghi trong quyết định gọi nhập ngũ	Vi phạm về nhập ngũ: không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+333	dh	nvqs	46	Khi có lệnh tổng động viên hoặc động viên cục bộ, việc gọi nhập ngũ thực hiện theo quyết định của Thủ tướng Chính phủ và lệnh của Bộ trưởng Bộ Quốc phòng	Mọi vụ: xác định lệnh gọi ban hành khi có lệnh động viên hoặc trường hợp luật định
+333	dh	nvqs	24		Xác định người vi phạm là quân nhân dự bị
+333	dh	nvqs	25	Công dân nam đến hết 45 tuổi	Kiểm tra tuổi phục vụ trong ngạch dự bị của hạ sĩ quan, binh sĩ
+333	dh	si-quan	38		Người vi phạm là sĩ quan dự bị: kiểm tra tuổi phục vụ
+333	hc	xp-quoc-phong	14	không có mặt đúng thời gian hoặc địa điểm ghi trong lệnh gọi tập trung huấn luyện	Không chấp hành lệnh gọi huấn luyện, diễn tập, không đủ dấu hiệu tội phạm
+334	dh	nvqs	10	Lợi dụng chức vụ, quyền hạn làm trái quy định về nghĩa vụ quân sự	Mọi vụ: đối chiếu hành vi bị cấm
+334	dh	nvqs	31	Công dân được gọi nhập ngũ khi có đủ các tiêu chuẩn sau đây	Gọi nhập ngũ người không đủ tiêu chuẩn hoặc bỏ sót người đủ tiêu chuẩn
+334	dh	nvqs	41	Danh sách công dân thuộc diện được tạm hoãn gọi nhập ngũ, được miễn gọi nhập ngũ phải được niêm yết công khai	Cho tạm hoãn, miễn gọi nhập ngũ sai đối tượng
+334	dh	nvqs	35	đủ số lượng, đúng đối tượng, tiêu chuẩn, thời gian theo quy định của pháp luật	Xác định trách nhiệm của người tuyển chọn, gọi nhập ngũ
+335	dh	nvqs	10	Chống đối, cản trở việc thực hiện nghĩa vụ quân sự	Mọi vụ: đối chiếu hành vi bị cấm
+335	hc	xp-quoc-phong	10	Cản trở công dân thực hiện quyết định gọi nhập ngũ	Không đủ dấu hiệu tội phạm
+394	dh	si-quan	27	nếu sĩ quan có căn cứ cho là mệnh lệnh đó trái pháp luật thì phải báo cáo ngay với người ra mệnh lệnh	Người không chấp hành là sĩ quan, nêu lý do mệnh lệnh trái pháp luật
+341	dh	con-dau	6	Làm giả con dấu, sử dụng con dấu giả	Có con dấu giả: đối chiếu hành vi bị cấm
+341,359	cc	nd-58-2026	2	Phòng Cảnh sát quản lý hành chính về trật tự xã hội Công an tỉnh, thành phố có trách nhiệm đăng ký mẫu con dấu	Cần mẫu con dấu thật để so sánh: xác định cơ quan giữ hồ sơ đăng ký mẫu con dấu
+341	dh	van-thu	33	Khi đóng dấu lên chữ ký, dấu đóng phải trùm lên khoảng 1/3 chữ ký về phía bên trái	Tài liệu nghi giả là văn bản của cơ quan, tổ chức: đối chiếu cách đóng dấu
+341	dh	chung-thuc	19	Người yêu cầu chứng thực bản sao phải chịu trách nhiệm về nội dung, tính hợp lệ, hợp pháp của bản chính	Đem giấy tờ giả đi chứng thực bản sao
+341	dh	ho-tich-2014	12	làm hoặc sử dụng giấy tờ giả, giấy tờ của người khác để đăng ký hộ tịch	Giấy tờ giả dùng để đăng ký hộ tịch trước ngày 01/3/2027
+341	dh	ho-tich	13	làm hoặc sử dụng giấy tờ giả, sử dụng giấy tờ của người khác để đăng ký hộ tịch	Giấy tờ giả dùng để đăng ký hộ tịch từ ngày 01/3/2027
+341	hc	xp-tu-phap	20	sử dụng giấy tờ giả của cá nhân để được chứng thực giao dịch	Không đủ dấu hiệu tội phạm, dùng giấy tờ giả để chứng thực giao dịch
+340	dh	chung-thuc	22	Bản chính bị tẩy xóa, sửa chữa, thêm, bớt nội dung không hợp lệ	Giấy tờ bị sửa chữa đã đem chứng thực bản sao
+340	dh	ho-tich-2014	12	Làm giả, sửa chữa, làm sai lệch nội dung giấy tờ hộ tịch	Giấy tờ bị sửa chữa là giấy khai sinh, đăng ký kết hôn, trích lục khai tử, trước ngày 01/3/2027
+340	dh	ho-tich	13	Làm giả, sửa chữa trái pháp luật, làm sai lệch nội dung giấy tờ hộ tịch	Giấy tờ bị sửa chữa là giấy tờ hộ tịch, từ ngày 01/3/2027
+340	hc	xp-tu-phap	45	hành vi tẩy xoá, sửa chữa làm sai lệch nội dung giấy tờ hộ tịch	Không đủ dấu hiệu tội phạm, giấy tờ bị sửa chữa là giấy tờ hộ tịch
+340	hc	xp-tu-phap	19	tẩy xoá, sửa chữa làm sai lệch nội dung của bản chính để yêu cầu chứng thực bản sao	Không đủ dấu hiệu tội phạm, đem giấy tờ đã sửa đi chứng thực
+342	dh	con-dau	6	Mua bán con dấu, tiêu hủy trái phép con dấu	Đối tượng là con dấu: đối chiếu hành vi bị cấm
+342	dh	con-dau	6	Chiếm giữ trái phép, chiếm đoạt con dấu	Con dấu bị chiếm giữ, chiếm đoạt
+342	cc	nd-58-2026	2	bị mất con dấu, giấy chứng nhận đăng ký mẫu con dấu trong thời hạn 02 ngày	Con dấu bị mất: thu thông báo mất con dấu của cơ quan, tổ chức
+342	dh	van-thu	32	Chỉ giao con dấu, thiết bị lưu khóa bí mật của cơ quan, tổ chức cho người khác khi được phép bằng văn bản	Xác định người được giao quản lý con dấu
+359	dh	con-dau	6	Đóng dấu lên chữ ký của người không có thẩm quyền	Giả mạo bằng việc đóng dấu vào văn bản ký sai thẩm quyền
+359	dh	van-thu	32	Chỉ được đóng dấu, ký số của cơ quan, tổ chức vào văn bản đã có chữ ký của người có thẩm quyền	Người vi phạm là văn thư, người giữ con dấu
+359	dh	chung-thuc	9	Chịu trách nhiệm trước pháp luật về việc chứng thực của mình	Người vi phạm là người thực hiện chứng thực
+344	dh	xuat-ban	10	In lậu, in giả, in nối bản trái phép xuất bản phẩm	Mọi vụ: đối chiếu hành vi bị cấm
+344	dh	xuat-ban	10	Xuất bản mà không đăng ký, không có quyết định xuất bản hoặc không có giấy phép xuất bản	Xuất bản không đăng ký, không có giấy phép
+344	dh	xuat-ban	31	Cơ sở in chỉ được in xuất bản phẩm sau khi được cấp giấy phép hoạt động in xuất bản phẩm	Người vi phạm là cơ sở in: kiểm tra giấy phép
+344	bt	xuat-ban	11	bị thu hồi, tịch thu, cấm lưu hành, tiêu hủy	Xử lý số xuất bản phẩm vi phạm đã thu giữ
+345	dh	di-san	9	Xâm hại, hủy hoại hoặc gây nguy cơ hủy hoại di sản văn hóa và cảnh quan văn hóa của di tích	Mọi vụ: đối chiếu hành vi bị cấm
+345	dh	di-san	27	Khu vực bảo vệ I là vùng có yếu tố gốc cấu thành di tích phải được bảo vệ nguyên trạng	Mọi vụ: xác định vị trí xâm phạm nằm trong khu vực bảo vệ nào
+345	hc	xp-van-hoa	26	Xâm hại, hủy hoại hoặc gây nguy cơ hủy hoại di sản văn hóa và cảnh quan văn hóa của di tích	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+173	dh	di-san	41	Giám định di vật, cổ vật là việc sử dụng kiến thức, phương tiện, phương pháp khoa học	Tài sản bị trộm là di vật, cổ vật: cần giám định
+346	dh	bien-phong	8	Xâm phạm chủ quyền, lãnh thổ quốc gia; phá hoại, gây mất ổn định an ninh, trật tự, an toàn xã hội ở khu vực biên giới, cửa khẩu	Mọi vụ: đối chiếu hành vi bị cấm
+346	dh	bien-phong	11	Các trường hợp được hạn chế hoặc tạm dừng bao gồm	Vi phạm khi khu vực biên giới đang bị hạn chế, tạm dừng hoạt động
+346	hc	xp-bien-gioi	9		Không đủ dấu hiệu tội phạm hoặc kiểm tra lần bị xử phạt trước đó, khu vực biên giới đất liền
+346	hc	xp-bien-gioi	11		Không đủ dấu hiệu tội phạm hoặc kiểm tra lần bị xử phạt trước đó, khu vực biên giới biển
+347,348	cc	bien-phong	15	Trực tiếp truy đuổi, bắt giữ người, phương tiện vi phạm pháp luật từ biên giới vào nội địa	Bộ đội Biên phòng bắt giữ, chuyển giao người: thu hồ sơ ban đầu
+183	hc	xp-tu-phap	61	hành vi tổ chức lấy vợ, lấy chồng cho người chưa đủ tuổi kết hôn	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó

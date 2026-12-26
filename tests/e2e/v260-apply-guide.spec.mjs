@@ -67,11 +67,11 @@ test.describe('Gợi ý nghiên cứu, áp dụng', () => {
     t.assertClean();
   });
 
-  test('cả 15 chuyên ngành đều có tội danh và việc cần làm', async ({ page }) => {
+  test('cả 16 chuyên ngành đều có tội danh và việc cần làm', async ({ page }) => {
     const t = trackErrors(page);
     await freshApp(page, '#thu-vien');
     const ids = await page.locator('.tv-fields a[href^="#thu-vien/"]').evaluateAll((l) => [...new Set(l.map((a) => a.getAttribute('href')))]);
-    expect(ids.length).toBe(15);
+    expect(ids.length).toBe(16);
     for (const h of ids) {
       await go(page, `${h}?muc=viec`);
       await expect(page.locator('.ag-table tbody tr').first()).toBeVisible();

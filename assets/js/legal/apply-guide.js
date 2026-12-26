@@ -51,7 +51,7 @@ const range = (s) =>
   });
 
 /**
- * 15 chuyên ngành của Thư viện pháp luật ↔ điều BLHS 2015 (xếp theo khách thể của tội danh) và nhóm chuyên môn.
+ * 16 chuyên ngành của Thư viện pháp luật ↔ điều BLHS 2015 (xếp theo khách thể của tội danh) và nhóm chuyên môn.
  * Một tội danh có thể thuộc nhiều lĩnh vực.
  */
 export const LINH_VUC = {
@@ -69,6 +69,7 @@ export const LINH_VUC = {
   'ma-tuy': { toi: range('247-256 256a 257-259'), nhom: ['ma-tuy'] },
   'giao-thong': { toi: range('260-263 265-275 277-284'), nhom: ['giao-thong', 'phap-y'] },
   'trat-tu': { toi: range('108-121 123-147 150-153 157 158 168-173 176-178 180-187 295-297 299-308 312-314 318-323 325 327-330 332-336 339-342 346-350'), nhom: ['hien-truong', 'phap-y', 'vu-khi', 'lao-dong-pccc', 'tai-lieu'] },
+  'hanh-chinh': { toi: range('160 161 163 164 332-336 339-342 344-347 359'), nhom: ['tai-lieu', 'cong-vu'] },
   'y-te': { toi: range('148 149 154 193 194 215 240 241 315 317'), nhom: ['y-duoc', 'thuc-pham'] },
 };
 export const linhVucOf = (dieu) => Object.keys(LINH_VUC).filter((k) => LINH_VUC[k].toi.includes(String(dieu)));

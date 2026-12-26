@@ -44,7 +44,7 @@ test('mọi tội danh: căn cứ, mẫu trong gợi ý đều có thật', () =
   }
 });
 
-test('15 chuyên ngành: có tội danh và việc; tội danh trong danh sách có thật', () => {
+test('16 chuyên ngành: có tội danh và việc; tội danh trong danh sách có thật', () => {
   assert.deepEqual(Object.keys(LINH_VUC).sort(), cat.linhVuc.map((x) => x.id).sort());
   for (const l of cat.linhVuc) {
     const g = fieldGuide(l.id, ALL_CRIMES);

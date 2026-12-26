@@ -13,7 +13,7 @@ TAY = {
                  '628': 'Di chúc bằng văn bản', '658': 'Thứ tự ưu tiên thanh toán'},
     'xlvphc-2026': {'103': 'Các biện pháp ngăn chặn và bảo đảm xử lý vi phạm hành chính'}, 'bvmt': {'97': 'Hệ thống quy chuẩn kỹ thuật môi trường'},
     'canh-tranh': {'27': 'Hành vi lạm dụng vị trí thống lĩnh thị trường, lạm dụng vị trí độc quyền bị cấm'},
-    'kiem-toan-nn': {'9': 'Chức năng của Kiểm toán nhà nước', '73': 'Quy định chi tiết'}, 'nd-lam-nghiep': {'1': 'Phạm vi điều chỉnh', '2': 'Đối tượng áp dụng'}, 'tre-em': {'105': 'Xử lý vi phạm'},
+    'kiem-toan-nn': {'9': 'Chức năng của Kiểm toán nhà nước', '73': 'Quy định chi tiết'}, 'nd-lam-nghiep': {'1': 'Phạm vi điều chỉnh', '2': 'Đối tượng áp dụng'}, 'tre-em': {'105': 'Xử lý vi phạm'}, 'ho-tich-2014': {'68': 'Trách nhiệm của Bộ Công an'},
 }
 # Đoạn đầu trọn vẹn là tên điều (nội dung sau đó không chia khoản).
 TRON = {('xp-moi-truong-2022', '75'), ('xp-moi-truong', '84'), ('dat-dai-2024', '138'), ('dat-dai-2024', '228'), ('dat-dai-2024', '250'), ('ma-tuy', '22'), ('nd-96-2016', '45'), ('nd-163-2025', '118'), ('nd-170-2026', '43')}

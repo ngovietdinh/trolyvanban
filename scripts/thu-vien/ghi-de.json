@@ -157,7 +157,11 @@
   "ghiChu": "Nguyên văn bản ban hành năm 2020. Các điều được sửa đổi, bổ sung từ năm 2025 xem Nghị định 245/2025/NĐ-CP."
  },
  "nd-96-2016": {
-  "ghiChu": "Nguyên văn bản ban hành năm 2016, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn."
+  "ghiChu": "Nguyên văn bản ban hành năm 2016, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn.",
+  "sua": [
+   "nd-56-2023",
+   "nd-58-2026"
+  ]
  },
  "nd-49-2026": {
   "ky": "2026-01-31",
@@ -221,5 +225,47 @@
  },
  "thuoc-la-2026": {
   "luuY": "riêng khoản 9 Điều 1 từ 01/03/2027, khoản 11 Điều 1 từ 01/01/2028"
+ },
+ "con-dau": {
+  "sua": [
+   "nd-56-2023",
+   "nd-58-2026"
+  ],
+  "ghiChu": "Nguyên văn bản ban hành năm 2016, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn."
+ },
+ "phao": {
+  "sua": [
+   "nd-56-2023",
+   "nd-58-2026"
+  ],
+  "ghiChu": "Nguyên văn bản ban hành năm 2020, chưa gồm các lần sửa đổi sau đó. Đối chiếu văn bản sửa đổi trước khi viện dẫn."
+ },
+ "ho-tich-2014": {
+  "ten": "Luật Hộ tịch 2014",
+  "den": "2027-02-28",
+  "thay": "ho-tich"
+ },
+ "ho-tich": {
+  "ten": "Luật Hộ tịch 2026",
+  "moTa": ""
+ },
+ "ton-giao": {
+  "ten": "Luật Tín ngưỡng, tôn giáo 2026",
+  "moTa": ""
+ },
+ "tan-so": {
+  "ghiChu": "Bản hợp nhất đã gồm phần sửa đổi của Luật số 20/2026/QH16, có hiệu lực từ 01/3/2027. Xem chú thích cuối điều để biết đoạn nào chưa áp dụng."
+ },
+ "nd-62-2025": {
+  "tu": "2025-03-04"
+ },
+ "van-thu": {
+  "tu": "2020-03-05"
+ },
+ "dien-luc": {
+  "tu": "2025-02-01"
+ },
+ "nvqs": {
+  "tu": "2016-01-01"
  }
 }

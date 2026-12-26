@@ -514,7 +514,7 @@ export const GUIDES = [
     route: '#thu-vien',
     icon: 'folder',
     title: 'Thư viện pháp luật',
-    summary: 'Nguyên văn luật, nghị định, thông tư phục vụ điều tra hình sự, chia theo 15 chuyên ngành; tìm trong toàn bộ nội dung; gợi ý văn bản và điều nên xem theo từng tội danh.',
+    summary: 'Nguyên văn luật, nghị định, thông tư phục vụ điều tra hình sự, chia theo 16 chuyên ngành; tìm trong toàn bộ nội dung; gợi ý văn bản và điều nên xem theo từng tội danh.',
     time: '4 phút',
     when: ['Vụ án liên quan lĩnh vực chuyên ngành: thuế, ngân hàng, hải quan, chứng khoán, môi trường, đất đai, đấu thầu…', 'Cần trích đúng điều luật quy định nghĩa vụ mà bị can vi phạm', 'Không nhớ văn bản nào đang thay thế văn bản cũ'],
     steps: [
