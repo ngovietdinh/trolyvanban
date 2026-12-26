@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { maskText, unmask } from '../../assets/js/legal/mask.js';
-import { vanBanChon, traDieu, trichDieu, timTrich, kiemGoiY } from '../../assets/js/legal/suggest-ai.js';
+import { vanBanChon, traDieu, trichDieu, timTrich, kiemGoiY, mucGui, rutDanhMuc, promptTinhTiet, promptChon } from '../../assets/js/legal/suggest-ai.js';
+import { estTokens } from '../../assets/js/lib/groq-quota.js';
 
 const D = new URL('../../assets/data/', import.meta.url);
 const json = (p) => JSON.parse(readFileSync(new URL(p, D), 'utf8'));
@@ -73,4 +74,24 @@ test('điều dài: phần gửi đi giữ khoản có cụm cần tra và là n
   const s = trichDieu(a.vb, ['con dấu giả'], 900);
   assert.ok(s.length <= 1000 && s.includes('con dấu giả') && s.includes('[…]'));
   s.split('\n').filter((x) => x !== '[…]').forEach((x) => assert.ok(a.vb.includes(x)));
+});
+
+test('AI trên máy, Groq nhận ít chữ: danh mục rút gọn vẫn giữ văn bản đúng việc, hai lần gửi đều trong giới hạn', () => {
+  const docs = vanBanChon({ docs: cat.docs }, '2026-12-25');
+  const tay = json('thu-vien/goi-y.json');
+  const vuViec = 'Kiểm tra trên quốc lộ, tổ công tác phát hiện lái xe dùng giấy phép lái xe có dấu hiệu làm giả, thu giữ một con dấu.';
+  assert.equal(rutDanhMuc(docs, { toi: 'Điều 341', vuViec, tay }, Infinity).length, docs.length);
+  for (const [ai, token] of [[{ provider: 'local' }, 4000], [{ provider: 'groq' }, 7000]]) {
+    const muc = mucGui(ai);
+    const l = rutDanhMuc(docs, { toi: 'Điều 341. Tội làm giả con dấu', vuViec, tay }, muc.vanBan);
+    assert.equal(l.length, muc.vanBan);
+    for (const id of ['ttatgt', 'con-dau', 'can-cuoc', 'xp-antt']) assert.ok(l.some((d) => d.id === id), `${ai.provider} thiếu ${id}`);
+    const day = 'x'.repeat(muc.vuViec);
+    assert.ok(estTokens(promptTinhTiet(l, { toi: '', vuViec: day })) < token, `${ai.provider} lần 1`);
+    const dieu = Array.from({ length: muc.dieu }, () => ({ id: 'ttatgt', so: '57', ten: 'Giấy phép lái xe', gui: 'x'.repeat(muc.chu) }));
+    assert.ok(estTokens(promptChon(dieu, { byId }, { toi: '', vuViec: day })) < token, `${ai.provider} lần 2`);
+  }
+  assert.equal(mucGui({ provider: 'anthropic' }).dieu, 32);
+  // Không ghi tội danh vẫn tìm được văn bản theo chữ trong vụ việc.
+  assert.ok(rutDanhMuc(docs, { vuViec: 'Phát hiện cơ sở xả nước thải, khai thác khoáng sản trái phép.', tay }, 70).some((d) => d.id === 'khoang-san' || d.id === 'dia-chat'));
 });

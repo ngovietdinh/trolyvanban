@@ -3,12 +3,16 @@
 import { $, icon, escapeHtml } from '../ui.js';
 import { loadCatalog, loadTitles } from '../legal/library.js';
 import { maskText, unmask } from '../legal/mask.js';
-import { goiYTheoVuViec } from '../legal/suggest-ai.js';
+import { goiYTheoVuViec, mucGui } from '../legal/suggest-ai.js';
 import { suggestTable } from './thu-vien.js';
 
 const MIN = 40;
 let seq = 0;
 
+const daiQua = (ai, t) => {
+  const max = mucGui(ai).vuViec;
+  return t.length > max ? `Nội dung dài ${t.length.toLocaleString('vi-VN')} ký tự, ${ai.label} nhận tối đa ${max.toLocaleString('vi-VN')}. Bỏ bớt phần thủ tục, giữ hành vi, giấy tờ, tài sản và vật chứng.` : '';
+};
 const demChu = (dem) => {
   const l = Object.entries(dem).map(([loai, n]) => `${n} ${loai}`);
   return l.length > 1 ? `${l.slice(0, -1).join(', ')} và ${l.at(-1)}` : l[0] || '';
@@ -83,7 +87,7 @@ export function fillSuggestAi(ctx, box, { toi = '', text = '', alive = () => tru
     $('[data-gyai-nhap]', box)?.addEventListener('submit', (e) => {
       e.preventDefault();
       s.goc = $(`#${id}-goc`, box).value.trim();
-      s.loi = s.goc.length < MIN ? 'Tóm tắt quá ngắn để tra. Ghi ít nhất một, hai câu về hành vi và vật chứng.' : '';
+      s.loi = s.goc.length < MIN ? 'Tóm tắt quá ngắn để tra. Ghi ít nhất một, hai câu về hành vi và vật chứng.' : daiQua(ai, s.goc);
       if (s.loi) {
         draw();
         return $(`#${id}-goc`, box).focus();
@@ -99,7 +103,10 @@ export function fillSuggestAi(ctx, box, { toi = '', text = '', alive = () => tru
     $('[data-gyai-gui]', box)?.addEventListener('submit', (e) => {
       e.preventDefault();
       s.gui = $(`#${id}-gui`, box).value.trim();
-      if (s.gui) chay(ai);
+      if (!s.gui) return;
+      s.loi = daiQua(ai, s.gui);
+      if (s.loi) return draw();
+      chay(ai);
     });
     $('[data-gyai-sua]', box)?.addEventListener('click', () => {
       Object.assign(s, { buoc: 'nhap', loi: '' });

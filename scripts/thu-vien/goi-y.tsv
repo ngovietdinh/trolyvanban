@@ -1107,3 +1107,9 @@
 346	hc	xp-bien-gioi	11		Không đủ dấu hiệu tội phạm hoặc kiểm tra lần bị xử phạt trước đó, khu vực biên giới biển
 347,348	cc	bien-phong	15	Trực tiếp truy đuổi, bắt giữ người, phương tiện vi phạm pháp luật từ biên giới vào nội địa	Bộ đội Biên phòng bắt giữ, chuyển giao người: thu hồ sơ ban đầu
 183	hc	xp-tu-phap	61	hành vi tổ chức lấy vợ, lấy chồng cho người chưa đủ tuổi kết hôn	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+199	dh	dien-luc	9	Đóng điện, cắt điện trái quy định của pháp luật	Mọi vụ: đối chiếu hành vi bị cấm
+199	dh	dien-luc	49	Các trường hợp ngừng, giảm cung cấp điện bao gồm	Mọi vụ: kiểm tra việc ngừng, giảm cung cấp điện có đúng trường hợp, đúng thời hạn báo trước
+199	hc	xp-dien-luc	10	Không thực hiện ngừng, giảm mức cung cấp điện theo quy định về trình tự ngừng, giảm mức cung cấp điện	Không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+380	hc	xp-tu-phap	65	Trì hoãn thực hiện nghĩa vụ thi hành án trong trường hợp có điều kiện thi hành án	Bản án dân sự hoặc phần dân sự: không đủ dấu hiệu tội phạm, hoặc kiểm tra lần bị xử phạt trước đó
+381	hc	xp-tu-phap	65	Lợi dụng chức vụ, quyền hạn cản trở việc cung cấp thông tin về tài khoản, thu nhập của người phải thi hành án	Cản trở thi hành án dân sự, không đủ dấu hiệu tội phạm
+385	hc	xp-tu-phap	65	Phá hủy niêm phong tài sản đã kê biên	Tài sản do cơ quan thi hành án dân sự kê biên, không đủ dấu hiệu tội phạm

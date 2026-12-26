@@ -271,10 +271,10 @@ y-te	nd-165-2026	165/2026/NĐ-CP	15/05/2026	240
 moi-truong	nang-luong-nguyen-tu	94/2025/QH15	27/06/2025	310,309
 moi-truong	xp-nang-luong-nguyen-tu	71/2026/NĐ-CP	09/03/2026	310,309
 an-ninh-mang	tan-so	42/2009/QH12	23/11/2009	293,294
-trat-tu	dien-luc	61/2024/QH15	30/11/2024	314,303,173,123,128
+trat-tu	dien-luc	61/2024/QH15	30/11/2024	314,303,173,123,128,199
 trat-tu	phao	137/2020/NĐ-CP	27/11/2020	190,191,318
 trat-tu	nd-58-2026	58/2026/NĐ-CP	13/02/2026	190,191,318,341,359,342
-trat-tu	xp-dien-luc	133/2026/NĐ-CP	06/04/2026	314,173
+trat-tu	xp-dien-luc	133/2026/NĐ-CP	06/04/2026	314,173,199
 trat-tu	nd-62-2025	62/2025/NĐ-CP	04/03/2025	314
 hanh-chinh	ho-tich-2014	60/2014/QH13	20/11/2014	336,341,340
 hanh-chinh	trung-cau	96/2015/QH13	25/11/2015	160,161
@@ -292,5 +292,5 @@ hanh-chinh	van-thu	30/2020/NĐ-CP	05/03/2020	341,342,359
 hanh-chinh	xp-bien-gioi	79/2026/NĐ-CP	18/03/2026	346
 hanh-chinh	hoi	126/2024/NĐ-CP	08/10/2024	163
 hanh-chinh	xp-quoc-phong	218/2025/NĐ-CP	05/08/2025	332,333,335
-hanh-chinh	xp-tu-phap	109/2026/NĐ-CP	01/04/2026	181,182,184,336,341,340,183
+hanh-chinh	xp-tu-phap	109/2026/NĐ-CP	01/04/2026	181,182,183,184,336,340,341,380,381,385
 hanh-chinh	xp-van-hoa	87/2026/NĐ-CP	27/03/2026	345

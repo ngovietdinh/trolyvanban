@@ -4,12 +4,21 @@
 //   3. AI chọn điều nên xem trong số điều tìm được, kèm câu trích;
 //   4. phần mềm đối chiếu câu trích với nguyên văn: không khớp, không có điều đó hoặc câu mang tính kết luận tội thì bỏ.
 import { streamClaude, extractJson } from '../lib/ai.js';
-import { loadCatalog, loadTitles, loadDoc, statusOf } from './library.js';
+import { loadCatalog, loadTitles, loadSuggestData, loadDoc, statusOf } from './library.js';
 import { rank, prepare } from './library-rank.js';
 import { VIEC } from './suggest.js';
+import { linhVucOf } from './apply-guide.js';
+import { isTight } from '../lib/ai-chunk.js';
 
 const MAX_DIEU = 32;
 const MAX_CHU = 2600;
+/** Lượng chữ mỗi lần gửi. AI trên máy (ngữ cảnh mặc định khoảng 4.000 token) và Groq miễn phí (8.000 token/phút) nhận ít hơn nhiều. */
+const MUC = {
+  rong: { dieu: MAX_DIEU, chu: MAX_CHU, vanBan: Infinity, vuViec: 20000 },
+  chat: { dieu: 8, chu: 1200, vanBan: 120, vuViec: 5000 },
+  may: { dieu: 6, chu: 800, vanBan: 70, vuViec: 3000 },
+};
+export const mucGui = (ai) => (ai?.local || ai?.provider === 'local' ? MUC.may : isTight(ai) ? MUC.chat : MUC.rong);
 const VIEC_AI = VIEC.filter(([id]) => id !== 'dc');
 
 const SYSTEM = `Bạn giúp điều tra viên của Cơ quan điều tra Việt Nam tìm điều luật nên đọc cho một vụ việc. Phần mềm đã có sẵn nguyên văn các văn bản.
@@ -22,6 +31,21 @@ const KET_LUAN = /(đã phạm tội|phạm vào tội|có tội(?! phạm)|đ�
 
 /** Văn bản AI được chọn: đang có hiệu lực, trừ các bản BLHS (đã có Cây hỏi đáp). */
 export const vanBanChon = (cat, today) => cat.docs.filter((d) => ['dang', 'sap'].includes(statusOf(d, today).k) && !/^blhs-/.test(d.id));
+
+/** Danh mục rút gọn cho dịch vụ nhận ít chữ: văn bản đã chọn tay cho tội danh, cùng lĩnh vực, tên có cụm chữ của vụ việc xếp trước. */
+export function rutDanhMuc(docs, { toi = '', vuViec = '', tay = {} }, max) {
+  if (docs.length <= max) return docs;
+  const dieu = toi.match(/Điều (\d+[a-zđ]?)/)?.[1] || '';
+  const chon = new Set((tay[dieu] || []).map((x) => x[1]));
+  const lv = new Set(linhVucOf(dieu));
+  const noi = ` ${tachTu(vuViec).join(' ')} `;
+  const diem = (d) => {
+    const w = tachTu(`${d.ten} ${d.moTa || ''}`);
+    const cum = new Set(w.slice(1).map((x, i) => `${w[i]} ${x}`));
+    return (chon.has(d.id) ? 6 : 0) + (lv.has(d.lv) ? 1.5 : 0) + [...cum].filter((c) => noi.includes(` ${c} `)).length;
+  };
+  return docs.map((d, i) => ({ d, i, n: diem(d) })).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, max).map((x) => x.d);
+}
 
 export const promptTinhTiet = (docs, { toi, vuViec }) => `DANH MỤC VĂN BẢN (mã | tên | số hiệu)
 ${docs.map((d) => `${d.id} | ${d.ten} | ${d.so}`).join('\n')}
@@ -185,7 +209,8 @@ export function kiemGoiY(list, dieu) {
  * Chỉ gửi tới đúng dịch vụ người dùng đã đồng ý (noFallback), không tự chuyển sang dịch vụ khác.
  */
 export async function goiYTheoVuViec({ ai, toi, vuViec, fresh = false, signal, onStep = () => {} }) {
-  const [cat, titles] = await Promise.all([loadCatalog(), loadTitles()]);
+  const muc = mucGui(ai);
+  const [cat, titles, { tay }] = await Promise.all([loadCatalog(), loadTitles(), loadSuggestData()]);
   const docs = vanBanChon(cat);
   const ask = async (content) => {
     const out = await streamClaude({ ...ai, system: SYSTEM, effort: 'medium', cache: true, noFallback: true, fresh, signal, messages: [{ role: 'user', content }] });
@@ -194,7 +219,7 @@ export async function goiYTheoVuViec({ ai, toi, vuViec, fresh = false, signal, o
     return j;
   };
   onStep('AI đang đọc vụ việc, chọn văn bản cần tra…');
-  const j1 = await ask(promptTinhTiet(docs, { toi, vuViec }));
+  const j1 = await ask(promptTinhTiet(rutDanhMuc(docs, { toi, vuViec, tay }, muc.vanBan), { toi, vuViec }));
   const chuoi = (l) => (Array.isArray(l) ? l : []).filter((s) => typeof s === 'string' && s.trim()).map((s) => s.trim());
   const tinhTiet = (Array.isArray(j1.tinhTiet) ? j1.tinhTiet : []).slice(0, 8).map((t) => ({ moTa: gon(t?.moTa), vanBan: chuoi(t?.vanBan).slice(0, 4), tuKhoa: chuoi(t?.tuKhoa).slice(0, 4) }));
   if (!tinhTiet.some((t) => t.tuKhoa.length)) return { rows: [], bo: { khongCo: 0, saiTrich: 0, ketLuan: 0 }, daTra: 0 };
@@ -206,11 +231,11 @@ export async function goiYTheoVuViec({ ai, toi, vuViec, fresh = false, signal, o
   };
   const ok = new Set(docs.map((d) => d.id));
   await Promise.all([...new Set(tinhTiet.flatMap((t) => t.vanBan))].filter((id) => ok.has(id)).map(nap));
-  const tim = traDieu(tinhTiet, docs, titles, arts);
+  const tim = traDieu(tinhTiet, docs, titles, arts, muc.dieu);
   await Promise.all([...new Set(tim.map((x) => x.id))].map(nap));
   const dieu = tim.flatMap((x) => {
     const a = arts.get(x.id)?.find((y) => y.so === x.so && !y.nhan);
-    return a ? [{ ...x, ten: a.ten || '', vb: a.vb, gui: trichDieu(a.vb, x.tu) }] : [];
+    return a ? [{ ...x, ten: a.ten || '', vb: a.vb, gui: trichDieu(a.vb, x.tu, muc.chu) }] : [];
   });
   if (!dieu.length) return { rows: [], bo: { khongCo: 0, saiTrich: 0, ketLuan: 0 }, daTra: 0 };
 
