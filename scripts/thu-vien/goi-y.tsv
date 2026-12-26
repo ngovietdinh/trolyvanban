@@ -45,7 +45,7 @@
 251	cc	ma-tuy	23	có căn cứ cho rằng có hành vi sử dụng trái phép chất ma túy	Người bị bắt có biểu hiện sử dụng ma túy
 251	hc	xp-antt	30	Tàng trữ, vận chuyển trái phép hoặc chiếm đoạt chất ma túy nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không chứng minh được việc mua bán và lượng ma túy chưa đủ mức của Điều 249, 250
 251	hc	xp-antt	30	Sử dụng trái phép chất ma túy nhưng không bị truy cứu trách nhiệm hình sự	Người mua về dùng, không bị xử lý hình sự
-260	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276	Cảnh sát giao thông là đơn vị phát hiện vụ việc
+260	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276 và Điều 281	Cảnh sát giao thông là đơn vị phát hiện vụ việc
 260	tq	ttatgt	83	Đối với tai nạn giao thông đường bộ có dấu hiệu tội phạm, việc điều tra, giải quyết thực hiện theo quy định của pháp luật về hình sự và pháp luật về tố tụng hình sự	Mọi vụ: trình tự điều tra, giải quyết tai nạn
 260	dh	ttatgt	9		Người lái có nồng độ cồn, ma túy, không có giấy phép lái xe, lạng lách, dùng điện thoại
 260	dh	ttatgt	11		Vượt đèn đỏ, đi sai biển báo, vạch kẻ đường
@@ -621,8 +621,8 @@
 257,258	hc	xp-antt	30	Môi giới, giúp sức hoặc hành vi khác giúp người khác sử dụng trái phép chất ma túy	Không đủ dấu hiệu tội phạm
 259	hc	xp-antt	30	Vi phạm quy định về phân phối, mua bán, trao đổi chất ma túy, tiền chất	Không đủ dấu hiệu tội phạm, vi phạm về phân phối, mua bán, trao đổi
 259	hc	xp-antt	30	Vi phạm quy định về cấp phát, cho phép sử dụng chất ma túy	Không đủ dấu hiệu tội phạm, vi phạm về cấp phát, cho phép sử dụng
-261,262,263,265,266,267,268,269,270,271,272,273,274,275,281	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276	Cảnh sát giao thông là đơn vị phát hiện vụ việc
-277,278,279,280	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+261,262,263,265,266,267,268,269,270,271,272,273,274,275,281	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276 và Điều 281	Cảnh sát giao thông là đơn vị phát hiện vụ việc
+277,278,279,280	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
 272,273,282,284	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
 261,262,263,265,266,267,268,269,270,271,272,273,274,275,277,278,279,280,281	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương hoặc chết: trưng cầu giám định thương tích, nguyên nhân chết
 261,262,263,266,267,268,269,270,271,272,273,274,275,277,278,279,280,281	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có thiệt hại về phương tiện, tài sản: định giá để xem có đủ mức xử lý
@@ -712,7 +712,7 @@
 293,294	dh	vien-thong	9	Cản trở trái pháp luật việc thiết lập cơ sở hạ tầng viễn thông, gây rối, phá hoại	Mọi vụ: đối chiếu hành vi bị cấm
 293	hc	xp-vien-thong	66		Không đủ dấu hiệu tội phạm, sử dụng tần số không có giấy phép
 294	hc	xp-vien-thong	78		Không đủ dấu hiệu tội phạm, gây nhiễu có hại
-295,296,297,298,301,302,308,314,315,317,318,319,320,322,323,324,325,327,328,329,330	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+295,296,297,298,301,302,308,314,315,317,318,319,320,322,323,324,325,327,328,329,330	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
 303,304,305,306,309	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
 303,304,305,309,311	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
 299,300,303,304,305,309,337,338,347,348,349,350	tq	tccqdt	17	các tội phạm quy định tại các điều 207, 208, 282, 283, 284, 299, 300, 303, 304, 305, 309, 337, 338, 347, 348, 349 và 350	Mọi vụ: xem phần việc của Cơ quan An ninh điều tra
@@ -842,7 +842,7 @@
 328	dh	an-ninh-mang	13	môi giới mại dâm	Môi giới qua mạng
 328	hc	xp-antt	34	Môi giới mua dâm, bán dâm nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
 329	hc	xp-antt	32	hành vi mua dâm	Người bán dâm từ đủ 18 tuổi trở lên
-331,332,333,334,335,336,339,340,342,343,344,345	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+331,332,333,334,335,336,339,340,342,343,344,345	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
 330,337,338,346,347,348,349,350	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
 346,347,348	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
 345	tq	tccqdt	34	tội phạm quy định tại các điều 232, 243, 244, 245, 313 và 345 của Bộ luật Hình sự	Kiểm lâm phát hiện vụ việc trong rừng
@@ -931,7 +931,7 @@
 364,365	hc	xp-antt	26	Đưa, môi giới, nhận hối lộ nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
 354	hc	xp-antt	26	Đưa, môi giới, nhận hối lộ nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
 368,369,370,371,372,373,374,375,376,377,378,379	tq	tccqdt	30	Tiến hành điều tra tội phạm xâm phạm hoạt động tư pháp, tội phạm về tham nhũng, chức vụ quy định tại Chương XXIII và Chương XXIV	Mọi vụ: người phạm tội là cán bộ cơ quan điều tra, tòa án, viện kiểm sát, thi hành án
-380,381,382,383,384,385,386,387,389,390,391	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+380,381,382,383,384,385,386,387,389,390,391	tq	tt-11-2025	11	tội phạm quy định tại các chương XIV, XV, XVI, XVII, XXI, XXII và XXIV	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: xem phần việc của Phòng Cảnh sát hình sự
 376,378,386,387	tq	tt-11-2025	22	Trại giam thuộc Bộ Công an trong khi làm nhiệm vụ mà phát hiện tội phạm liên quan đến công tác	Trại giam là đơn vị phát hiện vụ việc
 368,369,371,372,375	dh	tccqdt	14	Làm sai lệch hồ sơ vụ án; truy cứu trách nhiệm hình sự người không có hành vi phạm tội	Người bị xem xét làm việc trong cơ quan điều tra
 373,374	dh	tccqdt	14	Bức cung, dùng nhục hình và các hình thức tra tấn	Người bị xem xét làm việc trong cơ quan điều tra

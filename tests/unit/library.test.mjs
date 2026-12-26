@@ -148,3 +148,31 @@ test('điều nào cũng có tên, trừ ba điều văn bản gốc không đ�
   for (const d of cat.docs.filter((x) => x.kho !== 'luat')) for (const a of read(d).articles) if (!a.nhan && !String(a.ten || '').replace(/⁽.*?⁾/g, '').trim()) trong.push(`${d.id} ${a.so}`);
   assert.deepEqual(trong.sort(), ['nd-347-2026 39', 'nd-bvmt 1', 'nd-dat-dai 14']);
 });
+
+test('gợi ý: câu trích liệt kê điều, chương của BLHS thì phải có đúng tội đang xem', () => {
+  const LA = { I: 1, V: 5, X: 10 };
+  const so = (s) => [...s].reduce((n, c, i, a) => n + (LA[c] < (LA[a[i + 1]] || 0) ? -LA[c] : LA[c]), 0);
+  const chuong = new Map(json('luat/blhs-2015.json').articles.map((a) => [a.so, so(a.chuong || '')]));
+  const sai = [];
+  let dem = 0;
+  for (const [toi, l] of Object.entries(json('thu-vien/goi-y.json'))) {
+    const k = parseInt(toi, 10);
+    for (const [, id, dieu, , , q] of l) {
+      const t = q.replace(/Điều \d+ (?:Bộ luật Tố tụng|Luật)[^,;]*/g, '');
+      let co = false;
+      let neu = false;
+      for (const m of t.matchAll(/[đĐ]iều (?:từ Điều )?(\d{3}[a-z]?(?:(?:, | và | và Điều | đến Điều | hoặc )\d{3}[a-z]?)*)/g)) {
+        neu = true;
+        for (const x of m[1].matchAll(/(\d{3})[a-z]?(?: đến Điều (\d{3}))?/g)) co ||= k >= +x[1] && k <= +(x[2] || x[1]);
+      }
+      for (const m of t.matchAll(/[cC]hương ((?:[IVX]+(?:, | và )?)+)/g)) {
+        neu = true;
+        co ||= m[1].match(/[IVX]+/g).some((x) => so(x) === chuong.get(toi));
+      }
+      if (neu) dem++;
+      if (neu && !co) sai.push(`${toi}: ${id} Điều ${dieu}`);
+    }
+  }
+  assert.ok(dem > 200, `chỉ soát được ${dem} dòng`);
+  assert.deepEqual(sai, []);
+});

@@ -5707,7 +5707,7 @@ body.dg-lock { overflow: hidden; }
   .tv-docs .cf-cap, .tv-docs .cf-cap th { display: block; }
   .tv-rel tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .tv-rel td:first-child { width: auto; display: block; }
-  .tv-rel td > a { display: flex; align-items: center; min-height: 44px; }
+  .tv-rel td > a { display: flex; align-items: center; min-height: 44px; margin-block: 0; }
   .tv-rel td q { margin-top: 0; }
   .tv-rel .cf-cap, .tv-rel .cf-cap th { display: block; }
   .tv-rel .cf-cap { padding: 0; border: 0; }
