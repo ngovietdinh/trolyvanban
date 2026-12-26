@@ -574,7 +574,6 @@ p {
   width: min(92vw, 420px);
 }
 .toast {
-  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -618,6 +617,16 @@ p {
     opacity: 0;
     transform: translateY(8px) scale(0.97);
   }
+}
+
+/* Hộp thoại đang mở: thông báo lên giữa phía trên để không đè nút Lưu, Hủy ở cuối hộp thoại. */
+html body:has(> .modal-backdrop) .toasts {
+  top: calc(16px + env(safe-area-inset-top));
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  align-items: center;
 }
 
 /* ---------- Modal ---------- */
@@ -667,6 +676,7 @@ p {
   }
 }
 .toast-action {
+  pointer-events: auto;
   margin-left: auto;
   border: 0;
   background: transparent;

@@ -15,6 +15,9 @@ test.describe('v2.36 — đọc tệp Word cũ (.doc), báo rõ còn thiếu gì
     await expect(page.locator('[data-ru-save]')).toBeEnabled();
     await page.click('[data-ru-save]');
     await expect(warn(page)).toContainText('Chưa có biên bản để lưu');
+    // Thông báo hiện 6 giây: không được đè lên nút Lưu.
+    const [tb, nut] = await Promise.all([warn(page).boundingBox(), page.locator('[data-ru-save]').boundingBox()]);
+    expect(tb.y + tb.height <= nut.y || tb.y >= nut.y + nut.height, 'thông báo đè nút Lưu').toBe(true);
     // Chọn tệp Word cũ .doc → tự đọc, không cần bấm “Đọc biên bản”.
     await page.locator('.modal [data-file]').setInputFiles(join(fx, 'bien-ban.doc'));
     await expect(page.locator('[data-ru-preview]')).toContainText('2 lượt hỏi – đáp');
