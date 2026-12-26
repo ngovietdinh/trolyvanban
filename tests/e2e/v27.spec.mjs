@@ -40,6 +40,7 @@ test.describe('Trung tâm hướng dẫn', () => {
     await expect(page).toHaveURL(/#interview$/);
     // Đã nắm → không hiện gợi ý; F1 mở đúng hướng dẫn.
     await expect(page.locator('[data-help-hint]')).toBeHidden();
+    await expect(page.locator('.gd-head')).toHaveCount(0); // màn hình mới đã vẽ xong, không chỉ đổi địa chỉ
     await page.keyboard.press('F1');
     await expect(page.locator('.modal-drawer .modal-title')).toHaveText('Ghi lời khai');
     await page.keyboard.press('Escape');
