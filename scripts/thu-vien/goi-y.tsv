@@ -514,3 +514,110 @@
 234	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Loài định khung theo giá trị: xác định giá trị
 169	cc	vien-thong	6	Khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định của pháp luật	Đòi tiền chuộc qua điện thoại, tin nhắn: yêu cầu cung cấp thông tin thuê bao
 170	cc	vien-thong	6	Khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định của pháp luật	Đe dọa qua điện thoại, tin nhắn: yêu cầu cung cấp thông tin thuê bao
+235,236,237,238,239,240,241,242,243,244,245,246	tq	tt-11-2025	20	Chương XIX và các điều 193, 194, 195, 227, 228, 229, 232, 233, 234, 315 và 317	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của Phòng Cảnh sát môi trường
+235,236,242	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
+235,236,237,242	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
+243,244,245	tq	tccqdt	34	tội phạm quy định tại các điều 232, 243, 244, 245, 313 và 345 của Bộ luật Hình sự	Kiểm lâm phát hiện: nhận hồ sơ do cơ quan Kiểm lâm khởi tố, chuyển đến
+235,236,237	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Mọi vụ: bắt buộc trưng cầu giám định mức độ ô nhiễm môi trường
+235	dh	bvmt	6	Vận chuyển, chôn, lấp, đổ, thải, đốt chất thải rắn, chất thải nguy hại không đúng quy trình kỹ thuật	Chôn, lấp, đổ, thải chất thải rắn, chất thải nguy hại
+235	dh	bvmt	6	Xả nước thải, xả khí thải chưa được xử lý đạt quy chuẩn kỹ thuật môi trường ra môi trường	Xả nước thải, khí thải
+235,236	dh	bvmt	83		Chất thải nguy hại: trách nhiệm của chủ nguồn thải, người vận chuyển
+236	dh	bvmt	84		Mọi vụ: điều kiện của cơ sở xử lý chất thải nguy hại
+235	cc	tt-27-2025	3		Vụ việc về khí thải công nghiệp: cách thu mẫu, đo kiểm định
+235	cc	bvmt	111		Cơ sở có quan trắc nước thải tự động: thu dữ liệu quan trắc
+235	cc	bvmt	112		Cơ sở có quan trắc khí thải tự động: thu dữ liệu quan trắc
+235	hc	xp-moi-truong	18		Không đủ dấu hiệu tội phạm, xả nước thải có thông số môi trường thông thường
+235	hc	xp-moi-truong	19		Không đủ dấu hiệu tội phạm, xả nước thải có thông số môi trường nguy hại
+235	hc	xp-moi-truong	21		Không đủ dấu hiệu tội phạm, thải khí có thông số môi trường nguy hại
+235,236	hc	xp-moi-truong	30		Không đủ dấu hiệu tội phạm, vi phạm của chủ nguồn thải chất thải nguy hại
+236	hc	xp-moi-truong	32		Không đủ dấu hiệu tội phạm, vi phạm của cơ sở xử lý chất thải nguy hại
+235,237	bt	bvmt	130		Xác định thiệt hại do ô nhiễm và người phải bồi thường
+235,237	cc	bvmt	135		Có thiệt hại do suy giảm chức năng, tính hữu ích của môi trường: giám định thiệt hại
+237	dh	bvmt	122		Mọi vụ: trách nhiệm phòng ngừa sự cố môi trường của chủ cơ sở
+237	dh	bvmt	125		Đã xảy ra sự cố: trách nhiệm tổ chức ứng phó
+237	dh	bvmt	6	Không thực hiện công trình, biện pháp, hoạt động phòng ngừa, ứng phó, khắc phục sự cố môi trường	Mọi vụ: đối chiếu hành vi bị cấm
+237	hc	xp-moi-truong	40		Không đủ dấu hiệu tội phạm, sự cố tràn dầu
+237	hc	xp-moi-truong	41		Không đủ dấu hiệu tội phạm, sự cố chất thải
+238	dh	de-dieu	7		Xâm phạm đê điều, bãi sông, lòng sông
+238	dh	thuy-loi	8		Xâm phạm công trình thủy lợi
+238	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Công trình, tài sản bị hư hỏng: xác định giá trị thiệt hại
+239	dh	bvmt	6	Nhập khẩu, tạm nhập, tái xuất, quá cảnh chất thải từ nước ngoài dưới mọi hình thức	Mọi vụ: đối chiếu hành vi bị cấm
+239	dh	bvmt	71		Người nhập khẩu khai là phế liệu làm nguyên liệu sản xuất: kiểm tra điều kiện
+239	cc	ttlt-02-2026	7		Khối lượng lớn: lấy mẫu đại diện để giám định
+239	cc	hai-quan	18		Hàng qua cửa khẩu: xác định nghĩa vụ của người khai hải quan
+239	hc	xp-moi-truong	28		Không đủ dấu hiệu tội phạm, đưa chất thải vào Việt Nam
+240	dh	phong-benh	15		Mọi vụ: xác định bệnh thuộc nhóm nào, đã công bố dịch chưa
+240	dh	phong-benh	19		Có hành vi trốn, không chấp hành cách ly y tế
+240	dh	phong-benh	8	Cố ý khai báo, thông tin giả mạo, sai lệch, sai sự thật về phòng bệnh	Khai báo gian dối
+240	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Thu hồ sơ xét nghiệm, điều trị của người làm lây bệnh và người bị lây
+240	hc	xp-y-te	11		Không đủ dấu hiệu tội phạm, vi phạm cách ly y tế
+240	hc	xp-y-te	12		Không đủ dấu hiệu tội phạm, vi phạm biện pháp chống dịch
+241	dh	thu-y	13	Che giấu, không khai báo hoặc khai báo không kịp thời động vật mắc bệnh	Che giấu dịch bệnh động vật
+241	dh	thu-y	13	Vứt động vật mắc bệnh, chết và sản phẩm của chúng, xả nước thải, chất thải mang mầm bệnh ra môi trường	Vứt xác động vật, xả thải mang mầm bệnh
+241	dh	thu-y	13	Trốn tránh việc kiểm dịch	Vận chuyển động vật, sản phẩm động vật không qua kiểm dịch
+241	dh	thu-y	26		Mọi vụ: dịch bệnh động vật trên cạn đã được công bố chưa
+241	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Xác định giá trị động vật, sản phẩm bị thiệt hại, tiêu hủy
+242	dh	thuy-san	7	Hủy hoại nguồn lợi thủy sản, hệ sinh thái thủy sinh	Mọi vụ: đối chiếu hành vi bị cấm
+242	dh	thuy-san	7	Sử dụng chất, hóa chất cấm, chất độc, chất nổ, xung điện, dòng điện	Dùng chất nổ, chất độc, xung điện để khai thác
+242	dh	thuy-san	60		Khai thác thủy sản bất hợp pháp
+242	hc	xp-thuy-san	29		Không đủ dấu hiệu tội phạm, dùng xung điện, dòng điện
+242	hc	xp-thuy-san	30		Không đủ dấu hiệu tội phạm, dùng chất cấm, hóa chất cấm
+242	hc	xp-thuy-san	8		Không đủ dấu hiệu tội phạm, khai thác loài thủy sản nguy cấp, quý, hiếm
+243	dh	lam-nghiep	9	Chặt, phá, khai thác, lấn, chiếm rừng trái quy định của pháp luật	Chặt phá rừng
+243	dh	lam-nghiep	9	Hủy hoại tài nguyên rừng, hệ sinh thái rừng	Đốt rừng, hủy hoại rừng bằng cách khác
+243	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Xác định giá trị lâm sản, thiệt hại về rừng
+243	hc	xp-lam-nghiep	23		Không đủ dấu hiệu tội phạm
+244	dh	loai-uu-tien	7		Mọi vụ: xác định loài có trong Danh mục ưu tiên bảo vệ không
+244	dh	loai-uu-tien	12		Người bị kiểm tra xuất trình giấy phép mua bán, lưu giữ, vận chuyển
+244	dh	nd-06-2019	4		Mọi vụ: xác định loài thuộc nhóm IB, phụ lục I CITES
+244	dh	da-dang-sinh-hoc	7	Săn bắt, đánh bắt, khai thác bộ phận cơ thể, giết, tiêu thụ, vận chuyển, mua, bán trái phép loài thuộc Danh mục	Mọi vụ: đối chiếu hành vi bị cấm
+244	dh	an-ninh-mang	13	Tuyên truyền, quảng cáo, mua bán trái phép vũ khí, vật liệu nổ, công cụ hỗ trợ, pháo nổ; ma túy, tiền chất ma túy, chất gây nghiện, chất hướng thần; động vật hoang dã	Rao bán qua mạng
+244	cc	loai-uu-tien	14		Cá thể còn sống: cứu hộ, đưa vào cơ sở bảo tồn
+244	cc	nd-06-2019	10		Xử lý mẫu vật sau khi tịch thu
+245	dh	da-dang-sinh-hoc	7		Mọi vụ: đối chiếu hành vi bị cấm trong khu bảo tồn
+245	hc	xp-moi-truong	57		Không đủ dấu hiệu tội phạm
+246	dh	da-dang-sinh-hoc	7	Nhập khẩu, phát triển loài ngoại lai xâm hại	Mọi vụ: đối chiếu hành vi bị cấm
+246	dh	da-dang-sinh-hoc	50		Mọi vụ: xác định loài có trong Danh mục loài ngoại lai xâm hại
+246	dh	da-dang-sinh-hoc	51		Có hành vi nhập khẩu loài ngoại lai xâm hại
+246	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Xác định giá trị hàng hóa, thiệt hại
+247,248,249,250,252,253,254,255,256,256a,257,258,259	tq	tt-11-2025	13	tội phạm quy định tại Chương XX của Bộ luật Hình sự	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của Phòng Cảnh sát điều tra tội phạm về ma túy
+247,248,249,250,252,253,254,255,256	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
+249,250,252,253,254	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
+247,248,249,250,252,259	dh	nd-28-2026	1		Mọi vụ: xác định tang vật có trong danh mục chất ma túy, tiền chất
+253	dh	nd-28-2026	pl5		Mọi vụ: xác định tang vật có trong danh mục tiền chất
+247,248,249,250,252,253	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Mọi vụ: bắt buộc trưng cầu giám định chất ma túy, tiền chất
+248,249,250,252,253	cc	ttlt-02-2026	7		Tang vật số lượng lớn: lấy mẫu đại diện để giám định
+248,249,250,252,253,254	cc	nd-127-2017	8		Mọi vụ: niêm phong tang vật ma túy
+247	dh	ma-tuy	5	Trồng cây có chứa chất ma túy, hướng dẫn trồng cây có chứa chất ma túy	Mọi vụ: đối chiếu hành vi bị cấm
+247	dh	ma-tuy	2	Cây có chứa chất ma túy là cây thuốc phiện, cây côca, cây cần sa	Mọi vụ: xác định loại cây
+247	hc	xp-antt	30	hành vi trồng cây có chứa chất ma túy	Không đủ dấu hiệu tội phạm
+248	dh	ma-tuy	5	Nghiên cứu, giám định, kiểm nghiệm, kiểm định, sản xuất, tàng trữ, vận chuyển, bảo quản, tồn trữ, mua bán	Mọi vụ: đối chiếu hành vi bị cấm
+249,250	dh	ma-tuy	5	Nghiên cứu, giám định, kiểm nghiệm, kiểm định, sản xuất, tàng trữ, vận chuyển, bảo quản, tồn trữ, mua bán	Mọi vụ: đối chiếu hành vi bị cấm
+249,255,256,256a,257,258	cc	ma-tuy	23		Người bị bắt có biểu hiện sử dụng ma túy: xét nghiệm chất ma túy trong cơ thể
+248,249,250,252	dh	an-ninh-mang	13	Tuyên truyền, quảng cáo, mua bán trái phép vũ khí, vật liệu nổ, công cụ hỗ trợ, pháo nổ; ma túy, tiền chất ma túy, chất gây nghiện, chất hướng thần; động vật hoang dã	Mua bán, quảng cáo ma túy qua mạng
+249,250	hc	xp-antt	30	Tàng trữ, vận chuyển trái phép hoặc chiếm đoạt chất ma túy nhưng chưa đến mức truy cứu trách nhiệm hình sự	Khối lượng dưới mức truy cứu trách nhiệm hình sự
+252	dh	ma-tuy	5	Chiếm đoạt chất ma túy, tiền chất, thuốc gây nghiện, thuốc hướng thần	Mọi vụ: đối chiếu hành vi bị cấm
+253	dh	ma-tuy	2	Tiền chất là hóa chất thường được sử dụng trong quá trình điều chế, sản xuất chất ma túy	Mọi vụ: xác định thế nào là tiền chất
+253	dh	nd-163-2026	31		Người bị kiểm tra xuất trình giấy phép vận chuyển tiền chất
+253	dh	nd-163-2026	35		Tiền chất công nghiệp nhập khẩu, xuất khẩu: kiểm tra giấy phép
+254	dh	ma-tuy	5	Sản xuất, tàng trữ, vận chuyển, mua bán phương tiện, dụng cụ	Mọi vụ: đối chiếu hành vi bị cấm
+254	hc	xp-antt	30	Sản xuất, tàng trữ, vận chuyển, mua bán phương tiện, dụng cụ dùng vào việc sản xuất hoặc sử dụng trái phép chất ma túy	Không đủ dấu hiệu tội phạm
+255,256,257,258	dh	ma-tuy	5	Sử dụng, tổ chức sử dụng trái phép chất ma túy; cưỡng bức, lôi kéo người khác sử dụng trái phép chất ma túy	Mọi vụ: đối chiếu hành vi bị cấm
+255	hc	xp-antt	30	Môi giới, giúp sức hoặc hành vi khác giúp người khác sử dụng trái phép chất ma túy	Không đủ dấu hiệu tội phạm
+256	hc	xp-antt	30	cung cấp địa điểm, phương tiện cho người khác tàng trữ	Không đủ dấu hiệu tội phạm
+256	dh	nd-96-2016	25	Không sử dụng cơ sở kinh doanh để thực hiện các hoạt động trái quy định của pháp luật	Địa điểm là cơ sở kinh doanh có điều kiện về an ninh, trật tự
+255,257,258	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Người sử dụng ma túy có thể dưới 18 tuổi
+256a	dh	ma-tuy	2	Người sử dụng trái phép chất ma túy là người có hành vi sử dụng chất ma túy mà không được sự cho phép	Mọi vụ: xác định người sử dụng trái phép chất ma túy
+256a	dh	ma-tuy	40		Người vi phạm đang cai nghiện hoặc đang bị quản lý sau cai nghiện
+256a	cc	nd-163-2026	59		Thu quyết định áp dụng biện pháp quản lý người sử dụng trái phép chất ma túy
+256a	cc	nd-166-2026	3		Thu hồ sơ xác định tình trạng nghiện ma túy
+256a	cc	ma-tuy	48		Đối chiếu danh sách người nghiện ma túy
+259	dh	ma-tuy	14		Mọi vụ: quy định kiểm soát chất ma túy, tiền chất
+259	dh	ma-tuy	5	Giao nhận, quản lý, kiểm soát, lưu giữ, cấp phát, bảo quản chất ma túy, tiền chất trái quy định	Mọi vụ: đối chiếu hành vi bị cấm
+259	dh	xp-y-te	65		Vi phạm trong cơ sở y tế, nhà thuốc về thuốc phải kiểm soát đặc biệt
+256	hc	xp-antt	30	Người đứng đầu, người đại diện theo pháp luật, người được giao quản lý cơ sở kinh doanh, dịch vụ	Không đủ dấu hiệu tội phạm, để xảy ra sử dụng ma túy tại cơ sở kinh doanh, trên phương tiện
+252	hc	xp-antt	30	Tàng trữ, vận chuyển trái phép hoặc chiếm đoạt chất ma túy nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, chiếm đoạt chất ma túy
+253	hc	xp-antt	30	Chiếm đoạt tiền chất dùng vào việc sản xuất trái phép chất ma túy	Không đủ dấu hiệu tội phạm
+257,258	hc	xp-antt	30	Môi giới, giúp sức hoặc hành vi khác giúp người khác sử dụng trái phép chất ma túy	Không đủ dấu hiệu tội phạm
+259	hc	xp-antt	30	Vi phạm quy định về phân phối, mua bán, trao đổi chất ma túy, tiền chất	Không đủ dấu hiệu tội phạm, vi phạm về phân phối, mua bán, trao đổi
+259	hc	xp-antt	30	Vi phạm quy định về cấp phát, cho phép sử dụng chất ma túy	Không đủ dấu hiệu tội phạm, vi phạm về cấp phát, cho phép sử dụng
