@@ -621,3 +621,273 @@
 257,258	hc	xp-antt	30	Môi giới, giúp sức hoặc hành vi khác giúp người khác sử dụng trái phép chất ma túy	Không đủ dấu hiệu tội phạm
 259	hc	xp-antt	30	Vi phạm quy định về phân phối, mua bán, trao đổi chất ma túy, tiền chất	Không đủ dấu hiệu tội phạm, vi phạm về phân phối, mua bán, trao đổi
 259	hc	xp-antt	30	Vi phạm quy định về cấp phát, cho phép sử dụng chất ma túy	Không đủ dấu hiệu tội phạm, vi phạm về cấp phát, cho phép sử dụng
+261,262,263,265,266,267,268,269,270,271,272,273,274,275,281	tq	tt-11-2025	18	Phòng Cảnh sát giao thông Công an cấp tỉnh trong khi làm nhiệm vụ mà phát hiện sự việc có dấu hiệu tội phạm quy định tại các điều từ Điều 260 đến Điều 276	Cảnh sát giao thông là đơn vị phát hiện vụ việc
+277,278,279,280	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+272,273,282,284	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
+261,262,263,265,266,267,268,269,270,271,272,273,274,275,277,278,279,280,281	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương hoặc chết: trưng cầu giám định thương tích, nguyên nhân chết
+261,262,263,266,267,268,269,270,271,272,273,274,275,277,278,279,280,281	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có thiệt hại về phương tiện, tài sản: định giá để xem có đủ mức xử lý
+261	dh	ttatgt	9	Đặt, để chướng ngại vật, vật cản khác trái phép trên đường bộ; rải vật sắc nhọn, đổ chất gây trơn trượt trên đường bộ	Để vật cản, rải vật sắc nhọn, đổ chất trơn trên đường
+261	dh	duong-bo	7	Lấn, chiếm, sử dụng, xây dựng trái phép trong phạm vi bảo vệ kết cấu hạ tầng đường bộ	Đào, khoan, lấn chiếm đường
+261	dh	duong-bo	7	Lắp đặt, tháo dỡ, di chuyển, điều chỉnh, che khuất báo hiệu đường bộ trái quy định của pháp luật	Tháo dỡ, che khuất biển báo, tín hiệu
+261	dh	duong-bo	32		Thi công trên đường: kiểm tra việc bố trí biển báo, rào chắn
+261	hc	xp-giao-thong	12		Không đủ dấu hiệu tội phạm
+262	dh	ttatgt	9	Đưa xe cơ giới, xe máy chuyên dùng không bảo đảm quy định của pháp luật về an toàn kỹ thuật và bảo vệ môi trường	Mọi vụ: đối chiếu hành vi bị cấm
+262	dh	ttatgt	43		Người bị xem xét là đăng kiểm viên, chủ xe, cơ sở sửa chữa
+262	dh	ttatgt	42		Xe đã được đăng kiểm: xem quy định về kiểm định xe
+262	cc	ttatgt	81	thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện	Người lái được đưa đi cấp cứu: thu kết quả xét nghiệm nồng độ cồn, ma túy
+263	dh	ttatgt	9	Giao xe cơ giới, xe máy chuyên dùng cho người không đủ điều kiện theo quy định của pháp luật để điều khiển xe	Mọi vụ: đối chiếu hành vi bị cấm
+263	dh	ttatgt	56	có giấy phép lái xe đang còn điểm, còn hiệu lực phù hợp với loạ	Mọi vụ: người được giao xe có giấy phép lái xe, đủ tuổi, đủ sức khỏe không
+263	cc	ttatgt	81	thực hiện xét nghiệm nồng độ cồn, chất ma túy hoặc các chất kích thích khác trong máu của người điều khiển phương tiện	Người được giao xe đi cấp cứu: thu kết quả xét nghiệm nồng độ cồn, ma túy
+263	hc	xp-giao-thong	32		Không đủ dấu hiệu tội phạm, chủ xe giao xe cho người không đủ điều kiện
+263	bt	bldan-su	601	Chủ sở hữu nguồn nguy hiểm cao độ phải bồi thường thiệt hại do nguồn nguy hiểm cao độ gây ra	Xác định chủ xe hay người lái phải bồi thường
+265,266	dh	ttatgt	9	Đua xe, tổ chức đua xe, xúi giục, giúp sức, cổ vũ đua xe trái phép	Mọi vụ: đối chiếu hành vi bị cấm
+265,266	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Người tham gia có thể dưới 18 tuổi
+265,266	hc	xp-giao-thong	35		Không đủ dấu hiệu tội phạm
+267	dh	duong-sat	6	Điều khiển tàu chạy quá tốc độ quy định	Người lái tàu chạy quá tốc độ
+267,270	dh	duong-sat	6	Nhân viên đường sắt trong khi làm nhiệm vụ mà trong máu hoặc hơi thở có nồng độ cồn	Người bị xem xét là nhân viên đường sắt, có biểu hiện dùng rượu bia, ma túy
+267,269	dh	duong-sat	52		Mọi vụ: trách nhiệm quản lý an toàn đường sắt
+267,268	cc	duong-sat	53		Đã xảy ra tai nạn: trách nhiệm báo tin, giữ hiện trường, cung cấp thông tin
+268	dh	duong-sat	6	Tự ý để chướng ngại vật, chất dễ cháy, chất dễ nổ, chất độc hại trong phạm vi bảo vệ công trình đường sắt	Để chướng ngại vật trên đường sắt
+268	dh	duong-sat	6	tự mở lối đi qua đường sắt khi chưa được cơ quan có thẩm quyền cho phép	Tự mở lối đi qua đường sắt
+268	dh	duong-sat	6	Làm sai lệch, che lấp hệ thống báo hiệu, tín hiệu giao thông đường sắt	Làm sai lệch, che lấp tín hiệu
+270,271	dh	duong-sat	48	Người điều khiển phương tiện giao thông đường sắt phải có giấy phép lái tàu	Mọi vụ: kiểm tra giấy phép lái tàu
+272	dh	duong-thuy	8	Chở hàng hóa độc hại, dễ cháy, dễ nổ, động vật lớn chung với hành khách; chở quá sức chở người của phương tiện	Chở quá người, quá vạch mớn nước, chở hàng nguy hiểm chung với khách
+272	dh	duong-thuy	8	Thuyền viên, người lái phương tiện đang làm việc trên phương tiện mà trong máu hoặc hơi thở có nồng độ cồn	Người lái có nồng độ cồn, chất kích thích
+272	dh	duong-thuy	39		Hai phương tiện đâm va khi đi đối hướng
+272	dh	duong-thuy	40		Hai phương tiện đâm va khi cắt hướng
+272	dh	duong-thuy	42		Tai nạn khi vượt nhau
+272,275	dh	duong-thuy	35		Mọi vụ: chứng chỉ, điều kiện của người lái phương tiện
+272	cc	duong-thuy	98d		Đã xảy ra tai nạn: trách nhiệm cứu người, bảo vệ hiện trường, cung cấp thông tin
+272	cc	hang-hai	123		Tai nạn có tàu biển: khái niệm và việc điều tra tai nạn hàng hải
+272	dh	hang-hai	285		Tàu biển đâm va
+273	dh	duong-thuy	8	Phá hoại công trình giao thông đường thủy nội địa; tạo vật chướng ngại gây cản trở giao thông đường thủy nội địa	Trên đường thủy nội địa: đối chiếu hành vi bị cấm
+273	dh	duong-thuy	8	khai thác trái phép khoáng sản trong phạm vi luồng và hành lang bảo vệ luồng	Khai thác cát, đổ chất thải trong luồng
+273	dh	hang-hai	12	Cố ý tạo chướng ngại vật gây nguy hiểm hoặc làm cản trở giao thông hàng hải	Trên vùng biển, luồng hàng hải: đối chiếu hành vi bị cấm
+274	dh	duong-thuy	24		Phương tiện thủy nội địa: điều kiện hoạt động
+274	dh	duong-thuy	26		Phương tiện thủy nội địa: kiểm tra việc đăng kiểm
+274	dh	hang-hai	12	Sử dụng, khai thác tàu biển không đăng ký, đăng kiểm hoặc quá hạn đăng ký, đăng kiểm	Phương tiện là tàu biển
+275	dh	duong-thuy	8	Giao phương tiện cho người không đủ điều kiện điều khiển phương tiện	Mọi vụ: đối chiếu hành vi bị cấm
+275	dh	duong-thuy	29		Phương tiện phải có thuyền viên: chức danh, tiêu chuẩn thuyền viên
+277,278,279,280	cc	hang-khong	86		Đã xảy ra sự cố nghiêm trọng, tai nạn tàu bay: cơ quan điều tra tai nạn và phạm vi điều tra
+277,278,279,280	cc	hang-khong	87		Cần thông tin, tài liệu từ cơ quan điều tra tai nạn tàu bay
+277	dh	hang-khong	12	Nhân viên hàng không thực hiện nhiệm vụ mà trong cơ thể có nồng độ cồn hoặc các chất kích thích	Nhân viên hàng không có nồng độ cồn, chất kích thích
+277,280	dh	hang-khong	88		Mọi vụ: người bị xem xét có phải nhân viên hàng không, có giấy phép không
+278	dh	hang-khong	12	Đưa thiết bị, vật dụng hoặc các vật thể khác vào không trung gây ảnh hưởng đến an toàn bay	Thả diều, bóng bay, chiếu đèn, vật thể khác
+278	dh	hang-khong	12	Sử dụng thiết bị bay không người lái trái phép tại cảng hàng không	Dùng thiết bị bay không người lái
+278	dh	hang-khong	12	Xây dựng các công trình, lắp đặt các trang thiết bị khác ảnh hưởng đến an toàn bay	Xây dựng, lắp đặt công trình ảnh hưởng đến bay
+278	dh	hang-khong	43		Có chướng ngại vật quanh sân bay
+279	dh	hang-khong	14		Mọi vụ: tàu bay có giấy chứng nhận đủ điều kiện bay không
+279	dh	hang-khong	12	Ghi chép giả mạo, làm giả, cố tình làm sai lệch hồ sơ bảo dưỡng, khai thác tàu bay	Hồ sơ bảo dưỡng có dấu hiệu bị làm sai lệch
+281	dh	duong-bo	35		Công trình đường bộ: trách nhiệm bảo trì
+281	dh	duong-bo	32		Tai nạn ở nơi đang sửa chữa đường: yêu cầu bảo đảm an toàn khi thi công
+281	dh	duong-bo	37		Xác định đơn vị quản lý, bảo trì đoạn đường
+282,283,284	tq	tccqdt	17	các tội phạm quy định tại các điều 207, 208, 282, 283, 284, 299, 300, 303, 304, 305, 309, 337, 338, 347, 348, 349 và 350	Mọi vụ: xem phần việc của Cơ quan An ninh điều tra
+282	dh	hang-khong	12	Đe dọa, uy hiếp an toàn bay, gây nguy hiểm đến tính mạng, sức khỏe, tài sản của người khác trong tàu bay	Chiếm đoạt tàu bay
+282	dh	hang-hai	12	Xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm người trên tàu biển	Chiếm đoạt tàu thủy trên biển
+283	dh	hang-khong	42		Tàu bay vi phạm: việc cưỡng chế
+283	dh	hang-khong	25		Yêu cầu tàu bay hạ cánh để kiểm tra
+284	dh	hang-hai	12	Gây phương hại hoặc đe dọa gây phương hại đến chủ quyền và an ninh quốc gia	Mọi vụ: đối chiếu hành vi bị cấm
+285,286,287,288,289,291	tq	tt-11-2025	21	phát hiện sự việc có dấu hiệu tội phạm quy định tại Chương XIII, Chương XXVI, Mục 2 Chương XXI	Mọi vụ: lực lượng an ninh mạng là đơn vị phát hiện vụ việc
+293,294	tq	tt-11-2025	21	phát hiện sự việc có dấu hiệu tội phạm quy định tại Chương XIII, Chương XXVI, Mục 2 Chương XXI	Mọi vụ: lực lượng an ninh mạng là đơn vị phát hiện vụ việc
+285	dh	an-ninh-mang	7	Sản xuất, đưa vào sử dụng công cụ, phương tiện, phần mềm hoặc có hành vi cản trở, gây rối loạn	Mọi vụ: đối chiếu hành vi bị cấm
+285	dh	vien-thong	9	Sử dụng thiết bị, phần mềm gửi, truyền, nhận thông tin qua mạng viễn thông để thực hiện hành vi vi phạm pháp luật	Thiết bị phát sóng, gửi tin nhắn giả (trạm BTS giả)
+285	hc	xp-an-ninh-mang	16	Sản xuất, mua bán, trao đổi, tặng cho chương trình tin học, phần mềm công nghệ thông tin gây hại	Không đủ dấu hiệu tội phạm
+286,287	dh	an-ninh-mang	7	Sản xuất, đưa vào sử dụng công cụ, phương tiện, phần mềm hoặc có hành vi cản trở, gây rối loạn	Mọi vụ: đối chiếu hành vi bị cấm
+286	hc	xp-an-ninh-mang	16	Cung cấp, chia sẻ hoặc sử dụng chương trình tin học gây ảnh hưởng đến an toàn, ổn định	Không đủ dấu hiệu tội phạm
+287	dh	an-ninh-mang	18	Gây cản trở, rối loạn, làm tê liệt, gián đoạn, ngưng trệ hoạt động	Tấn công từ chối dịch vụ, làm tê liệt hệ thống
+287	hc	xp-an-ninh-mang	16	Thực hiện hành vi gây ảnh hưởng đến hoạt động bình thường của mạng viễn thông, Internet	Không đủ dấu hiệu tội phạm
+288	dh	du-lieu-ca-nhan	7	Mua, bán dữ liệu cá nhân, trừ trường hợp luật có quy định khác	Mua bán dữ liệu cá nhân
+288	dh	an-ninh-mang	7	Chiếm đoạt, mua bán, thu giữ, cố ý làm lộ thông tin thuộc bí mật nhà nước, bí mật công tác, bí mật kinh doanh	Đưa lên mạng bí mật kinh doanh, bí mật cá nhân
+288	hc	xp-an-ninh-mang	11		Không đủ dấu hiệu tội phạm, đăng tin sai sự thật
+289	dh	an-ninh-mang	7	Xâm nhập trái phép vào mạng viễn thông, mạng máy tính, hệ thống thông tin	Mọi vụ: đối chiếu hành vi bị cấm
+289	dh	vien-thong	9	trộm cắp, sử dụng trái phép tài nguyên viễn thông, mật khẩu, khóa mật mã và thông tin riêng	Lấy mật khẩu, nghe trộm, xem trộm
+289	hc	xp-an-ninh-mang	16	Truy cập, tác động hoặc can thiệp vào dữ liệu được lưu trữ, truyền đưa qua mạng	Không đủ dấu hiệu tội phạm
+285,286,287,288,289,291	cc	an-ninh-mang	25	cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an chậm nhất là 24 giờ	Cần thông tin người dùng, nhật ký truy cập từ doanh nghiệp dịch vụ mạng
+285,286,287,288,289,291	cc	vien-thong	6	Khi có yêu cầu của cơ quan nhà nước có thẩm quyền theo quy định của pháp luật	Cần thông tin thuê bao, dữ liệu viễn thông
+291	dh	an-ninh-mang	13	làm giả, lưu hành, trộm cắp, mua bán, thu thập, trao đổi trái phép thông tin thẻ tín dụng, tài khoản ngân hàng của người khác	Mọi vụ: đối chiếu hành vi bị cấm
+291	dh	thanh-toan	8	mua, bán, thuê, cho thuê	Mua bán, cho thuê tài khoản thanh toán, ví điện tử
+291	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Mọi vụ: yêu cầu ngân hàng cung cấp thông tin tài khoản, người mở tài khoản
+291	hc	xp-an-ninh-mang	14	bán, cho thuê, cho mượn, tặng cho thông tin tài khoản số của mình	Người bán, cho thuê tài khoản không đủ dấu hiệu tội phạm
+291	hc	xp-ngan-hang	30		Không đủ dấu hiệu tội phạm, vi phạm về tài khoản, dịch vụ thanh toán
+293,294	dh	vien-thong	9	Cản trở trái pháp luật việc thiết lập cơ sở hạ tầng viễn thông, gây rối, phá hoại	Mọi vụ: đối chiếu hành vi bị cấm
+293	hc	xp-vien-thong	66		Không đủ dấu hiệu tội phạm, sử dụng tần số không có giấy phép
+294	hc	xp-vien-thong	78		Không đủ dấu hiệu tội phạm, gây nhiễu có hại
+295,296,297,298,301,302,308,314,315,317,318,319,320,322,323,324,325,327,328,329,330	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+303,304,305,306,309	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
+303,304,305,309,311	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
+299,300,303,304,305,309,337,338,347,348,349,350	tq	tccqdt	17	các tội phạm quy định tại các điều 207, 208, 282, 283, 284, 299, 300, 303, 304, 305, 309, 337, 338, 347, 348, 349 và 350	Mọi vụ: xem phần việc của Cơ quan An ninh điều tra
+313	tq	tccqdt	34	tội phạm quy định tại các điều 232, 243, 244, 245, 313 và 345 của Bộ luật Hình sự	Cháy rừng do Kiểm lâm phát hiện
+305,307,311,312,313	tq	tt-11-2025	19	các điều 305, 307, 311, 312 và 313	Cảnh sát phòng cháy, chữa cháy là đơn vị phát hiện vụ việc
+315,317	tq	tt-11-2025	20	Chương XIX và các điều 193, 194, 195, 227, 228, 229, 232, 233, 234, 315 và 317	Phòng Cảnh sát môi trường là đơn vị phát hiện vụ việc
+326,328	tq	tt-11-2025	21	trường hợp hành vi phạm tội có liên quan đến sử dụng mạng internet, mạng máy tính, mạng viễn thông, phương tiện điện tử	Hành vi thực hiện qua mạng
+295,298,299,301,302,303,304,305,306,307,308,311,312,313,314,315,317,318,330	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương hoặc chết: trưng cầu giám định thương tích, nguyên nhân chết
+295,298,303,308,311,312,313,314,318,323,330	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có thiệt hại về tài sản: định giá để xem có đủ mức xử lý
+295	dh	atvsld	12	không thực hiện các yêu cầu, biện pháp bảo đảm an toàn, vệ sinh	Mọi vụ: đối chiếu hành vi bị cấm
+295	dh	atvsld	12	Sử dụng máy, thiết bị, vật tư có yêu cầu nghiêm ngặt về an toàn, vệ sinh lao động không được kiểm định	Tai nạn do máy, thiết bị: kiểm tra việc kiểm định
+295	dh	atvsld	12	khi chưa được huấn luyện về an toàn, vệ sinh lao động	Người bị nạn, người vận hành chưa được huấn luyện
+295	cc	atvsld	34		Mọi vụ tai nạn lao động: việc khai báo tai nạn
+295	cc	atvsld	35	Đoàn điều tra tai nạn lao động phải báo cáo bằng văn bản, kèm theo các tài liệu, chuyển giao đồ vật, phương tiện liên quan	Mọi vụ tai nạn lao động: phối hợp với đoàn điều tra tai nạn lao động
+295	dh	xay-dung	51		Tai nạn trên công trường xây dựng: ai chịu trách nhiệm về an toàn
+295	bt	atvsld	38		Trách nhiệm chi phí của người sử dụng lao động đối với người bị nạn
+296	dh	lao-dong	145	Người sử dụng lao động không được tuyển dụng và sử dụng người chưa đủ 13 tuổi làm việc	Người lao động dưới 15 tuổi
+296	dh	lao-dong	147		Người lao động từ đủ 15 tuổi: công việc, nơi làm việc bị cấm
+296	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Lấy lời khai người lao động dưới 18 tuổi
+297	dh	lao-dong	8	Ngược đãi người lao động, cưỡng bức lao động	Mọi vụ: đối chiếu hành vi bị cấm
+297	dh	lao-dong	3	Cưỡng bức lao động là việc dùng vũ lực, đe dọa dùng vũ lực hoặc các thủ đoạn khác	Mọi vụ: khái niệm cưỡng bức lao động
+297	dh	mua-ban-nguoi	2		Có dấu hiệu đưa người đi để bóc lột: phân biệt với mua bán người
+298	dh	xay-dung	15	Xây dựng công trình không phù hợp với quy chuẩn kỹ thuật, tiêu chuẩn được lựa chọn áp dụng	Mọi vụ: đối chiếu hành vi bị cấm
+298	dh	xay-dung	15	Tự ý thay đổi thiết kế xây dựng đã được thẩm định, phê duyệt	Thi công sai thiết kế
+298	dh	xay-dung	56		Người bị xem xét làm giám sát thi công
+298	dh	xay-dung	57		Người bị xem xét làm nghiệm thu
+298	cc	xay-dung	55		Công trình sập, hỏng: việc xử lý sự cố và xác định nguyên nhân
+299,300	dh	khung-bo	3	Tài trợ khủng bố là hành vi huy động, hỗ trợ tiền, tài sản dưới bất kỳ hình thức nào cho tổ chức, cá nhân khủng bố	Có việc đưa, nhận tiền, tài sản
+299	dh	khung-bo	3		Mọi vụ: khái niệm khủng bố
+299	tq	khung-bo	29		Tin báo, tố giác về khủng bố: việc tiếp nhận, xử lý
+299,300	cc	khung-bo	10		Có tiền, tài sản liên quan: việc tạm giữ, xử lý
+299	dh	an-ninh-mang	19		Hành vi khủng bố thực hiện qua mạng
+300	cc	khung-bo	33		Mọi vụ: nguồn tin về tài trợ khủng bố
+300	cc	rua-tien	45		Cần phong tỏa tài khoản, niêm phong tài sản
+300	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền đi qua ngân hàng: yêu cầu thông tin tài khoản, sao kê
+301	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Dùng vũ khí, hung khí: xác định loại vũ khí
+301	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Con tin là người dưới 18 tuổi: lấy lời khai
+302	dh	hang-hai	12	Xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm người trên tàu biển	Mọi vụ: đối chiếu hành vi bị cấm
+302	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Dùng vũ khí: xác định loại vũ khí
+303	dh	vien-thong	9	Cản trở trái pháp luật việc thiết lập cơ sở hạ tầng viễn thông, gây rối, phá hoại	Phá công trình viễn thông
+303	hc	xp-antt	20		Không đủ dấu hiệu tội phạm, làm hư hại công trình công cộng
+304,305,306	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Mọi vụ: xác định tang vật thuộc loại vũ khí, vật liệu nổ, công cụ hỗ trợ nào
+304,305,306,307,308	dh	vu-khi	4		Mọi vụ: đối chiếu hành vi bị cấm
+304,305,306	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Mọi vụ: bắt buộc trưng cầu giám định vũ khí, vật liệu nổ
+304,305,306	dh	an-ninh-mang	13	Tuyên truyền, quảng cáo, mua bán trái phép vũ khí, vật liệu nổ, công cụ hỗ trợ, pháo nổ	Mua bán, quảng cáo qua mạng
+304,305,306,308	cc	vu-khi	15		Vũ khí, vật liệu nổ được giao nộp, thu hồi: việc tiếp nhận
+304,305	hc	xp-antt	12	Chế tạo, sản xuất, mua, bán, xuất khẩu, nhập khẩu, tàng trữ, vận chuyển, sửa chữa, hoán cải, sử dụng trái phép hoặc chiếm đoạt vũ khí quân dụng, vật liệu nổ	Không bị truy cứu trách nhiệm hình sự
+306	hc	xp-antt	12	Chế tạo, tàng trữ, vận chuyển, sử dụng, mua, bán trái phép hoặc chiếm đoạt vũ khí thể thao, vũ khí thô sơ, công cụ hỗ trợ	Không đủ dấu hiệu tội phạm, vũ khí thô sơ, thể thao, công cụ hỗ trợ
+306	hc	xp-antt	12	Chế tạo, tàng trữ, vận chuyển, sử dụng, mua, bán hoặc chiếm đoạt súng săn	Không đủ dấu hiệu tội phạm, súng săn
+306	dh	xp-antt	8	Tàng trữ, cất giấu trong người, đồ vật hoặc phương tiện giao thông các loại công cụ, phương tiện sử dụng trong lao động	Vật mang theo là dao, công cụ lao động, sinh hoạt: phân biệt với vũ khí thô sơ
+307,308	dh	vu-khi	5		Người bị xem xét là người đứng đầu đơn vị được trang bị vũ khí
+307,308	dh	vu-khi	7		Người bị xem xét là người giữ kho, nơi cất giữ vũ khí
+307,308	dh	vu-khi	8		Mọi vụ: quy định về quản lý, bảo quản
+307	dh	vu-khi	42		Vật liệu nổ công nghiệp: trách nhiệm của doanh nghiệp
+308	dh	vu-khi	6		Người bị xem xét là người được giao sử dụng vũ khí
+307	hc	xp-antt	12	Bảo quản vũ khí, vật liệu nổ quân dụng, công cụ hỗ trợ không đúng quy định	Không đủ dấu hiệu tội phạm, bảo quản sai quy định
+308	hc	xp-antt	12	Mất vũ khí quân dụng, vũ khí thể thao được trang bị	Không đủ dấu hiệu tội phạm, làm mất vũ khí
+308	hc	xp-antt	12	Mất công cụ hỗ trợ được trang bị	Không đủ dấu hiệu tội phạm, làm mất công cụ hỗ trợ
+309,311,312	cc	ttlt-02-2026	7		Tang vật số lượng lớn: lấy mẫu đại diện để giám định
+311,312	dh	hoa-chat	3	sản xuất, kinh doanh, vận chuyển, tồn trữ, sử dụng, mua, bán	Tang vật là hóa chất: đối chiếu hành vi bị cấm
+311,312,313	dh	pccc	14	Sản xuất, tàng trữ, vận chuyển, sử dụng, mua bán trái phép hàng hóa, chất, vật phẩm nguy hiểm về cháy, nổ	Tang vật là xăng dầu, khí đốt, chất dễ cháy
+311	dh	hoa-chat	17		Hóa chất cần kiểm soát đặc biệt: hồ sơ mua bán
+312	dh	hoa-chat	13		Vi phạm khi vận chuyển hóa chất
+312	dh	hoa-chat	34		Mọi vụ: nghĩa vụ bảo đảm an toàn của người dùng, cất giữ hóa chất
+311,312	hc	xp-hoa-chat	20		Không đủ dấu hiệu tội phạm, vi phạm về hóa chất cần kiểm soát đặc biệt
+312	hc	xp-hoa-chat	32		Không đủ dấu hiệu tội phạm, vi phạm bảo đảm an toàn hóa chất
+312,313	hc	xp-pccc	16		Không đủ dấu hiệu tội phạm, vi phạm khi vận chuyển hàng nguy hiểm về cháy, nổ
+313	dh	pccc	8		Mọi vụ: trách nhiệm phòng cháy của người đứng đầu, chủ hộ, cá nhân
+313	dh	pccc	14	Chuyển đổi, bổ sung công năng sử dụng công trình, hạng mục công trình không bảo đảm an toàn phòng cháy	Công trình bị đổi công năng
+313	cc	pccc	30		Mọi vụ cháy: bảo vệ, khám nghiệm hiện trường, yêu cầu cung cấp thông tin
+313	hc	xp-pccc	13		Không đủ dấu hiệu tội phạm
+313	dh	lam-nghiep	9		Vụ cháy là cháy rừng
+315	dh	kham-chua-benh	7	Không tuân thủ quy định về chuyên môn kỹ thuật	Người bị xem xét là người hành nghề khám chữa bệnh
+315	dh	kham-chua-benh	7	Khám bệnh, chữa bệnh mà không đáp ứng điều kiện quy định tại Điều 19	Khám chữa bệnh không phép
+315	dh	kham-chua-benh	7	Từ chối hoặc cố ý chậm cấp cứu người bệnh	Có việc từ chối, chậm cấp cứu
+315	dh	kham-chua-benh	100		Mọi vụ khám chữa bệnh: căn cứ xác định sai sót chuyên môn
+315	cc	kham-chua-benh	101		Mọi vụ khám chữa bệnh: kết luận của Hội đồng chuyên môn
+315	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Mọi vụ khám chữa bệnh: thu hồ sơ bệnh án
+315	dh	duoc	6	Bán lẻ thuốc kê đơn mà không có đơn thuốc	Người bị xem xét bán thuốc
+315	dh	duoc	6	Cấp phát, bán thuốc đã hết hạn dùng	Bán, cấp phát thuốc hết hạn, bảo quản sai
+317	dh	attp	5	Sử dụng động vật chết do bệnh, dịch bệnh hoặc chết không rõ nguyên nhân	Dùng động vật chết, bị bệnh
+317	dh	attp	5	Sử dụng phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm đã quá thời hạn sử dụng, ngoài danh mục được phép sử dụng	Dùng phụ gia, chất cấm
+317	dh	attp	5	Thực phẩm có chứa chất độc hại hoặc nhiễm chất độc	Bán thực phẩm nhiễm độc
+317	dh	attp	5	Che dấu, làm sai lệch, xóa bỏ hiện trường, bằng chứng về sự cố an toàn thực phẩm	Có việc xóa dấu vết vụ ngộ độc
+317	cc	ttlt-02-2026	7		Hàng số lượng lớn: lấy mẫu đại diện để giám định, kiểm nghiệm
+317	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Có người ngộ độc nhập viện: thu hồ sơ bệnh án
+317	hc	xp-attp	4		Không đủ dấu hiệu tội phạm, vi phạm về nguyên liệu
+317	hc	xp-attp	5		Không đủ dấu hiệu tội phạm, vi phạm về phụ gia
+317	hc	xp-attp	6		Không đủ dấu hiệu tội phạm, dùng hóa chất, kháng sinh, thuốc thú y cấm
+318	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Mang theo vũ khí, hung khí: xác định loại
+318	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Người tham gia có thể dưới 18 tuổi
+318	hc	xp-antt	8	Gây rối trật tự công cộng hoặc tổ chức, thuê, giúp sức, xúi giục, lôi kéo, dụ dỗ, kích động người khác	Không đủ dấu hiệu tội phạm
+318	hc	xp-antt	8	Gây rối trật tự công cộng mà có mang theo các loại công cụ, đồ vật, phương tiện khác có khả năng sát thương	Không đủ dấu hiệu tội phạm, có mang hung khí
+319	dh	an-ninh-mang	13	Xúc phạm dân tộc, quốc kỳ, quốc huy, quốc ca	Hành vi thực hiện qua mạng
+319	hc	xp-an-ninh-mang	9	gây ảnh hưởng đến sự tôn nghiêm của dân tộc, quốc kỳ, quốc huy, quốc ca	Không đủ dấu hiệu tội phạm, đăng, chia sẻ qua mạng
+320	dh	kham-chua-benh	7	Sử dụng hình thức mê tín, dị đoan trong khám bệnh, chữa bệnh	Lấy danh nghĩa chữa bệnh
+320	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người chết: trưng cầu giám định nguyên nhân chết
+322	dh	an-ninh-mang	13	tổ chức đánh bạc, đánh bạc qua mạng Internet	Tổ chức đánh bạc qua mạng
+322	dh	thanh-toan	8	để đánh bạc, tổ chức đánh bạc	Tiền đánh bạc chuyển qua ngân hàng, ví điện tử
+322	dh	nd-96-2016	29		Có việc cầm đồ tại nơi đánh bạc
+322	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền đánh bạc qua ngân hàng: yêu cầu sao kê
+322	hc	xp-antt	36	Dùng nhà, chỗ ở, phương tiện, địa điểm khác của mình hoặc do mình quản lý để chứa chấp việc đánh bạc	Không đủ dấu hiệu tội phạm, cho dùng địa điểm
+322	hc	xp-antt	36	Làm chủ lô, đề nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, làm chủ lô, đề
+322	hc	xp-antt	36	Rủ rê, lôi kéo, tụ tập người khác để đánh bạc trái phép	Không đủ dấu hiệu tội phạm, rủ rê, tụ tập
+323	dh	bldan-su	167	chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất	Người mua khai mua ngay tình: quyền đòi lại tài sản của chủ sở hữu
+323	dh	nd-96-2016	29		Tài sản nằm tại hiệu cầm đồ
+323	hc	xp-antt	18	Mua, bán, cất giữ hoặc sử dụng tài sản của người khác mà biết rõ tài sản đó do vi phạm pháp luật mà có	Không đủ dấu hiệu tội phạm
+324	dh	rua-tien	3	Rửa tiền là hành vi của tổ chức, cá nhân nhằm hợp pháp hóa nguồn gốc của tài sản do phạm tội mà có	Mọi vụ: khái niệm rửa tiền
+324	dh	rua-tien	8	Thiết lập, duy trì tài khoản vô danh hoặc tài khoản sử dụng tên giả	Dùng tài khoản tên giả
+324	cc	rua-tien	26		Cần báo cáo giao dịch đáng ngờ
+324	cc	rua-tien	44		Cần trì hoãn giao dịch
+324	cc	rua-tien	45		Cần phong tỏa tài khoản, niêm phong tài sản
+324	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Mọi vụ có tiền qua ngân hàng: yêu cầu thông tin tài khoản, sao kê
+324	dh	cncns	46		Dùng tiền mã hóa, tài sản số
+325	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Mọi vụ: xác định tuổi của người bị dụ dỗ, ép buộc
+325	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Mọi vụ: lấy lời khai người dưới 18 tuổi
+326	dh	an-ninh-mang	13	truyền bá văn hóa phẩm đồi trụy; lạm dụng tình dục trẻ em	Phát tán qua mạng
+326	dh	tre-em	6		Người xem, người trong hình là trẻ em
+326	cc	an-ninh-mang	25	cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an chậm nhất là 24 giờ	Phát tán qua mạng: yêu cầu thông tin người dùng
+326	hc	xp-an-ninh-mang	15	nội dung khiêu dâm, đồi trụy lên các nền tảng mạng xã hội, ứng dụng nhắn tin	Không đủ dấu hiệu tội phạm, đăng, chia sẻ qua mạng
+327	dh	nd-96-2016	25	Không sử dụng cơ sở kinh doanh để thực hiện các hoạt động trái quy định của pháp luật	Địa điểm là khách sạn, nhà nghỉ, karaoke, massage
+327,328	dh	mua-ban-nguoi	2		Có người bị ép buộc, lừa gạt bán dâm: phân biệt với mua bán người
+327,328,329	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Người bán dâm có thể dưới 18 tuổi
+327,328,329	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Người bán dâm dưới 18 tuổi: lấy lời khai
+327	hc	xp-antt	35	hành vi sử dụng việc mua dâm, bán dâm và các hoạt động tình dục khác làm phương thức kinh doanh	Không đủ dấu hiệu tội phạm, cơ sở kinh doanh
+327	hc	xp-antt	34	hành vi che giấu, bảo kê cho các hành vi mua dâm, bán dâm	Không đủ dấu hiệu tội phạm, che giấu, bảo kê
+328	dh	an-ninh-mang	13	môi giới mại dâm	Môi giới qua mạng
+328	hc	xp-antt	34	Môi giới mua dâm, bán dâm nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+329	hc	xp-antt	32	hành vi mua dâm	Người bán dâm từ đủ 18 tuổi trở lên
+331,332,333,334,335,336,339,340,342,343,344,345	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+330,337,338,346,347,348,349,350	tq	tccqdt	32	Bộ đội biên phòng khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc ở khu vực biên giới, bờ biển, hải đảo do Biên phòng phát hiện
+346,347,348	tq	tccqdt	35	Các đơn vị thuộc lực lượng Cảnh sát biển khi thực hiện nhiệm vụ trong lĩnh vực quản lý của mình mà phát hiện tội phạm	Vụ việc xảy ra trên biển do Cảnh sát biển phát hiện
+345	tq	tccqdt	34	tội phạm quy định tại các điều 232, 243, 244, 245, 313 và 345 của Bộ luật Hình sự	Kiểm lâm phát hiện vụ việc trong rừng
+347,348,349,350	tq	tt-11-2025	22	các điều từ Điều 347 đến Điều 350	Phòng Quản lý xuất nhập cảnh là đơn vị phát hiện vụ việc
+330	dh	vu-khi	58		Người thi hành công vụ đã dùng công cụ hỗ trợ: xem việc dùng có đúng không
+330	dh	vu-khi	23		Người thi hành công vụ đã nổ súng: xem các trường hợp được nổ súng
+330	dh	ttatgt	9	Xúc phạm, đe dọa, cản trở, chống đối hoặc không chấp hành hiệu lệnh	Chống lại Cảnh sát giao thông
+330	hc	xp-antt	26	Cản trở hoặc không chấp hành yêu cầu thanh tra, kiểm tra, kiểm soát	Không đủ dấu hiệu tội phạm
+330	hc	xp-antt	26	Có lời nói, hành động đe dọa, lăng mạ, xúc phạm danh dự, nhân phẩm người thi hành công vụ	Không đủ dấu hiệu tội phạm, chỉ có lời nói, cử chỉ
+331	dh	an-ninh-mang	13		Đăng bài, phát trực tiếp trên mạng: đối chiếu các loại thông tin bị cấm
+331	dh	to-cao	8		Người bị xem xét lấy danh nghĩa tố cáo
+331	dh	khieu-nai	6		Người bị xem xét lấy danh nghĩa khiếu nại
+331	cc	an-ninh-mang	25	cung cấp thông tin người dùng cho lực lượng chuyên trách bảo vệ an ninh mạng thuộc Bộ Công an chậm nhất là 24 giờ	Hành vi trên mạng: yêu cầu thông tin người dùng
+331	hc	xp-an-ninh-mang	11		Không đủ dấu hiệu tội phạm, đăng tin sai sự thật
+337,338	dh	bi-mat-nn	2	Bí mật nhà nước là thông tin có nội dung quan trọng do người có thẩm quyền	Mọi vụ: thế nào là bí mật nhà nước
+337	dh	bi-mat-nn	5	Làm lộ, chiếm đoạt, mua, bán bí mật nhà nước	Mọi vụ: đối chiếu hành vi bị cấm
+337	dh	bi-mat-nn	10		Mọi vụ: kiểm tra việc xác định bí mật và độ mật của tài liệu
+337,338	dh	bi-mat-nn	22		Tài liệu có thể đã được giải mật
+337	dh	bi-mat-nn	5	Truyền đưa bí mật nhà nước trên mạng máy tính	Gửi, đăng qua mạng
+338	dh	bi-mat-nn	2	Lộ bí mật nhà nước là trường hợp người không có trách nhiệm biết được bí mật nhà nước	Làm lộ
+338	dh	bi-mat-nn	2	Mất bí mật nhà nước là trường hợp tài liệu, vật chứa bí mật nhà nước không còn thuộc sự quản lý	Làm mất
+338	dh	bi-mat-nn	10		Mọi vụ: kiểm tra việc xác định bí mật và độ mật của tài liệu
+338	dh	bi-mat-nn	26		Mọi vụ: trách nhiệm của người tiếp cận, người quản lý bí mật
+337	hc	xp-antt	22	Cung cấp, chuyển giao bí mật nhà nước không đúng quy định của pháp luật	Không đủ dấu hiệu tội phạm, cung cấp sai quy định
+337,338	hc	xp-antt	22	Đăng tải, phát tán bí mật nhà nước trên phương tiện thông tin đại chúng, mạng Internet	Không đủ dấu hiệu tội phạm, đăng tải lên mạng
+339	hc	xp-antt	23		Không đủ dấu hiệu tội phạm, dùng, mua bán trang phục, giấy chứng minh Công an nhân dân
+339	dh	can-cuoc	7		Có dùng thẻ căn cước giả, căn cước của người khác
+340	dh	xnc-cong-dan	4	Làm giả, sử dụng giấy tờ xuất nhập cảnh giả	Giấy tờ là hộ chiếu, giấy tờ xuất nhập cảnh
+340	dh	can-cuoc	7		Giấy tờ là thẻ căn cước
+340,342	cc	ttlt-02-2026	6	phải chuẩn bị đủ đối tượng cần giám định, tài liệu có liên quan và mẫu so sánh (nếu có)	Mọi vụ: thu mẫu so sánh để giám định tài liệu, con dấu
+342	hc	xp-antt	16	Chiếm đoạt, mua bán trái phép con dấu	Không đủ dấu hiệu tội phạm, chiếm đoạt, mua bán con dấu
+342	hc	xp-antt	16	Tiêu hủy trái phép con dấu	Không đủ dấu hiệu tội phạm, tiêu hủy con dấu
+343	dh	nha-o	3		Mọi vụ: đối chiếu hành vi bị cấm
+344	dh	shtt	201		Cần giám định quyền tác giả đối với xuất bản phẩm
+346,347	hc	xp-antt	21	Qua lại biên giới quốc gia mà không làm thủ tục xuất cảnh, nhập cảnh	Không đủ dấu hiệu tội phạm
+347,348	dh	xnc-nuoc-ngoai	5	Nhập cảnh, xuất cảnh, quá cảnh, cư trú trái phép tại Việt Nam	Người nước ngoài
+347,348,349,350	dh	xnc-cong-dan	4	Xuất cảnh, nhập cảnh trái phép; tổ chức, môi giới, giúp đỡ, chứa chấp, che giấu	Người Việt Nam
+347	dh	xnc-nuoc-ngoai	30		Người nước ngoài ở lại quá hạn: việc buộc xuất cảnh
+348	dh	xnc-nuoc-ngoai	33		Chủ cơ sở lưu trú, chủ nhà cho người nước ngoài ở: trách nhiệm khai báo tạm trú
+348	hc	xp-antt	21	Tổ chức, môi giới cho người khác xuất cảnh, nhập cảnh hoặc ở lại Việt Nam trái phép nhưng chưa đến mức truy cứu	Không đủ dấu hiệu tội phạm
+348,349,350	dh	mua-ban-nguoi	2		Có mục đích bóc lột, có người bị lừa, bị ép: phân biệt với mua bán người
+349,350	dh	ld-nuoc-ngoai	7		Đưa người đi dưới danh nghĩa lao động, học nghề: đối chiếu hành vi bị cấm
+348,349	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền công, tiền phí qua ngân hàng: yêu cầu sao kê
+347,349	dh	xnc-cong-dan	36		Người liên quan đang bị tạm hoãn xuất cảnh
+296	hc	xp-lao-dong	27		Không đủ dấu hiệu tội phạm, sử dụng lao động chưa thành niên sai quy định
+297	hc	xp-lao-dong	17		Không đủ dấu hiệu tội phạm, cưỡng bức, ngược đãi người lao động
+295	hc	xp-lao-dong	32		Không đủ dấu hiệu tội phạm, vi phạm biện pháp bảo đảm an toàn
+295	hc	xp-lao-dong	35		Không đủ dấu hiệu tội phạm, vi phạm về máy, thiết bị phải kiểm định
