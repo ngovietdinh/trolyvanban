@@ -891,3 +891,107 @@
 297	hc	xp-lao-dong	17		Không đủ dấu hiệu tội phạm, cưỡng bức, ngược đãi người lao động
 295	hc	xp-lao-dong	32		Không đủ dấu hiệu tội phạm, vi phạm biện pháp bảo đảm an toàn
 295	hc	xp-lao-dong	35		Không đủ dấu hiệu tội phạm, vi phạm về máy, thiết bị phải kiểm định
+354,355,356,357,358,359,360,361,362,364,365,366	tq	tt-11-2025	12	các chương XVIII, XIX, XXIII	Mọi vụ: xem phần việc của Phòng Cảnh sát kinh tế Công an cấp tỉnh
+363	tq	tt-11-2025	12	các chương XVIII, XIX, XXIII	Mọi vụ: xem phần việc của Phòng Cảnh sát kinh tế Công an cấp tỉnh
+354,355,356,357,358,359,360,364,365,366	tq	tccqdt	30	Tiến hành điều tra tội phạm xâm phạm hoạt động tư pháp, tội phạm về tham nhũng, chức vụ quy định tại Chương XXIII và Chương XXIV	Người phạm tội là cán bộ cơ quan điều tra, tòa án, viện kiểm sát, thi hành án
+354	dh	pctn	2	Nhận hối lộ	Mọi vụ: xác định khu vực nhà nước hay ngoài nhà nước
+355	dh	pctn	2	Lạm dụng chức vụ, quyền hạn chiếm đoạt tài sản	Mọi vụ: đối chiếu hành vi tham nhũng
+356	dh	pctn	2	Lợi dụng chức vụ, quyền hạn trong khi thi hành nhiệm vụ, công vụ vì vụ lợi	Mọi vụ: đối chiếu hành vi tham nhũng
+357	dh	pctn	2	Lạm quyền trong khi thi hành nhiệm vụ, công vụ vì vụ lợi	Mọi vụ: đối chiếu hành vi tham nhũng
+358	dh	pctn	2	Lợi dụng chức vụ, quyền hạn gây ảnh hưởng đối với người khác để trục lợi	Mọi vụ: đối chiếu hành vi tham nhũng
+359	dh	pctn	2	Giả mạo trong công tác vì vụ lợi	Mọi vụ: đối chiếu hành vi tham nhũng
+364,365	dh	pctn	2	Đưa hối lộ, môi giới hối lộ để giải quyết công việc của cơ quan, tổ chức, đơn vị hoặc địa phương vì vụ lợi	Người đưa, người môi giới là người có chức vụ
+354,364,365	dh	pctn	22		Người liên quan khai tiền, vật đã nhận là quà
+354	dh	nd-pctn	25		Người liên quan khai tiền, vật đã nhận là quà: quy định về nhận quà
+354	dh	nd-pctn	26		Người nhận khai đã báo cáo, nộp lại quà
+354,355,358	dh	can-bo-cc	14	Có hành vi tham ô, tham nhũng	Người bị xem xét là cán bộ, công chức
+354,355,358	dh	vien-chuc	10	Có hành vi tham ô, tham nhũng	Người bị xem xét là viên chức
+356,357	dh	can-bo-cc	14	Lợi dụng, lạm dụng nhiệm vụ, quyền hạn, sử dụng thông tin liên quan đến công vụ để trục lợi	Người bị xem xét là cán bộ, công chức
+356,357,360	dh	can-bo-cc	34		Người bị xem xét khai làm theo lệnh cấp trên, vì lợi ích chung: các trường hợp loại trừ, miễn trách nhiệm
+356,357,360	dh	vien-chuc	34		Viên chức khai làm theo chỉ đạo, vì lợi ích chung: các trường hợp loại trừ, miễn trách nhiệm
+360	dh	can-bo-cc	7		Mọi vụ công chức: nghĩa vụ trong thi hành công vụ
+360	dh	can-bo-cc	8		Người bị xem xét là người đứng đầu
+360	dh	vien-chuc	8		Người bị xem xét là viên chức
+360	dh	pctn	72		Để xảy ra tham nhũng trong cơ quan: trách nhiệm của người đứng đầu
+354,364,365	dh	thanh-tra	6	Nhận hối lộ, môi giới hối lộ, đưa hối lộ trong hoạt động thanh tra	Vụ việc xảy ra trong hoạt động thanh tra
+354,355,358,364,365,366	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền đi qua ngân hàng: yêu cầu thông tin tài khoản, sao kê
+355,360	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản bị chiếm đoạt, thiệt hại không phải là tiền
+354,355,356,357,358,359,360	bt	nd-pctn	43	Có văn bản yêu cầu của Cơ quan thanh tra, Kiểm toán nhà nước, Cơ quan điều tra	Người bị xem xét còn đang giữ chức vụ, có thể gây khó khăn cho việc xác minh
+354,355	bt	nq-61-2026	7		Vụ án không ra được bản án kết tội (bị can chết, bỏ trốn, hết thời hiệu): xem xét thu hồi tài sản
+356,357,360	bt	boi-thuong-nn	7		Người dân, tổ chức bị thiệt hại: căn cứ Nhà nước bồi thường
+359	dh	ke-toan	13	Giả mạo, khai man hoặc thỏa thuận, ép buộc người khác giả mạo, khai man, tẩy xóa chứng từ kế toán	Giả mạo chứng từ kế toán
+359	cc	ttlt-02-2026	6	phải chuẩn bị đủ đối tượng cần giám định, tài liệu có liên quan và mẫu so sánh (nếu có)	Mọi vụ: thu mẫu chữ ký, con dấu so sánh để giám định
+359	cc	ke-toan	18	Người lập, người duyệt và những người khác ký tên trên chứng từ kế toán phải chịu trách nhiệm về nội dung của chứng từ kế toán	Tài liệu giả là chứng từ kế toán: xác định người lập, người duyệt, người ký
+361,362	dh	bi-mat-nn	2	Bí mật nhà nước là thông tin có nội dung quan trọng do người có thẩm quyền	Mọi vụ: phân biệt bí mật công tác với bí mật nhà nước
+361	dh	an-ninh-mang	7	Chiếm đoạt, mua bán, thu giữ, cố ý làm lộ thông tin thuộc bí mật nhà nước, bí mật công tác, bí mật kinh doanh	Lấy, phát tán bí mật công tác qua mạng
+361	dh	to-cao	8	Tiết lộ họ tên, địa chỉ, bút tích của người tố cáo	Thông tin bị lộ là danh tính người tố cáo
+361	dh	thanh-tra	6	Tiết lộ thông tin, tài liệu liên quan đến cuộc thanh tra khi kết luận thanh tra chưa được công khai	Thông tin bị lộ thuộc cuộc thanh tra
+363	dh	can-bo-cc	14	tự ý nghỉ việc, bỏ việc	Người bị xem xét là cán bộ, công chức
+363	dh	vien-chuc	10	tự ý nghỉ việc, bỏ việc	Người bị xem xét là viên chức
+364,365	hc	xp-antt	26	Đưa, môi giới, nhận hối lộ nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+354	hc	xp-antt	26	Đưa, môi giới, nhận hối lộ nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+368,369,370,371,372,373,374,375,376,377,378,379	tq	tccqdt	30	Tiến hành điều tra tội phạm xâm phạm hoạt động tư pháp, tội phạm về tham nhũng, chức vụ quy định tại Chương XXIII và Chương XXIV	Mọi vụ: người phạm tội là cán bộ cơ quan điều tra, tòa án, viện kiểm sát, thi hành án
+380,381,382,383,384,385,386,387,389,390,391	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Vụ việc thuộc thẩm quyền Công an cấp tỉnh: phần việc của đội điều tra trọng án
+376,378,386,387	tq	tt-11-2025	22	Trại giam thuộc Bộ Công an trong khi làm nhiệm vụ mà phát hiện tội phạm liên quan đến công tác	Trại giam là đơn vị phát hiện vụ việc
+368,369,371,372,375	dh	tccqdt	14	Làm sai lệch hồ sơ vụ án; truy cứu trách nhiệm hình sự người không có hành vi phạm tội	Người bị xem xét làm việc trong cơ quan điều tra
+373,374	dh	tccqdt	14	Bức cung, dùng nhục hình và các hình thức tra tấn	Người bị xem xét làm việc trong cơ quan điều tra
+373,374	dh	bltths-2015	183	bức cung, dùng nhục hình đối với bị can thì phải chịu trách nhiệm hình sự	Xảy ra khi hỏi cung trước ngày 01/3/2027
+373,374	cc	bltths-2015	183	phải được ghi âm hoặc ghi hình có âm thanh	Thu dữ liệu ghi âm, ghi hình buổi hỏi cung
+373,374	dh	bltths-2026	200		Xảy ra khi hỏi cung từ ngày 01/3/2027
+373	dh	tam-giu-tam-giam	7	Tra tấn, truy bức, dùng nhục hình	Xảy ra tại nơi tạm giữ, tạm giam
+373	dh	thahs	7	Tra tấn và các hình thức đối xử hoặc trừng phạt tàn bạo	Xảy ra tại trại giam
+373	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Người bị hại có thương tích, chết: trưng cầu giám định
+370,371,372	dh	tctand	104		Người bị xem xét là Thẩm phán
+368,369,371,372	dh	tcvks	84		Người bị xem xét là Kiểm sát viên
+368,370,371,373,374,377	bt	boi-thuong-nn	18		Người bị oan, bị thiệt hại: các trường hợp Nhà nước bồi thường trong tố tụng hình sự
+370,371	bt	boi-thuong-nn	19		Vụ việc là án dân sự, hành chính: các trường hợp Nhà nước bồi thường
+368,370,373,374,377	bt	boi-thuong-nn	31		Người bị oan: phục hồi danh dự
+375	cc	ttlt-01-2026	35		Hồ sơ vụ án bị rút, thêm, sửa: đối chiếu bút lục, bảng thống kê tài liệu
+375	cc	ttlt-02-2026	6	phải chuẩn bị đủ đối tượng cần giám định, tài liệu có liên quan và mẫu so sánh (nếu có)	Tài liệu nghi bị sửa: thu mẫu so sánh để giám định
+376,386	cc	tam-giu-tam-giam	25		Người trốn đang bị tạm giữ, tạm giam: biên bản, việc truy bắt
+376,386	cc	thahs	40		Người trốn là phạm nhân: biên bản, việc truy bắt
+376	dh	tt-57-2026	16		Xảy ra tại nhà tạm giữ, trại tạm giam: quy định về canh gác
+376	dh	thahs	7	thiếu trách nhiệm trong việc quản lý, canh gác, áp giải thi hành án	Người trốn là người chấp hành án
+376,378	dh	tam-giu-tam-giam	7	vi phạm quy định trong quản lý, canh gác, áp giải người bị tạm giữ, người bị tạm giam	Người trốn, được tha là người bị tạm giữ, tạm giam
+377	dh	tam-giu-tam-giam	7	Giam giữ người trái pháp luật	Mọi vụ: đối chiếu hành vi bị cấm
+378	dh	thahs	7	Tha trái pháp luật người đang bị giam, người bị áp giải thi hành án	Người được tha là người chấp hành án
+379	dh	thahs	7	Không ra quyết định thi hành án hình sự	Bản án phần hình sự không được đưa ra thi hành
+380	dh	thahs	7	Không chấp hành quyết định thi hành án hình sự	Người không chấp hành là người bị kết án
+380	hc	xp-antt	17		Không đủ dấu hiệu tội phạm
+381	dh	thahs	7	cản trở hoặc chống lại việc thực hiện nội quy, quy chế về thi hành án hình sự	Cản trở việc thi hành án hình sự
+382,383	dh	bltths-2015	66	Người làm chứng khai báo gian dối hoặc từ chối khai báo, trốn tránh việc khai báo	Người làm chứng, trước ngày 01/3/2027
+382,383	dh	bltths-2026	70		Người làm chứng, từ ngày 01/3/2027
+382	dh	giam-dinh	9	Cố ý đưa ra kết luận giám định tư pháp sai sự thật	Người bị xem xét là người giám định
+383	dh	giam-dinh	9	Từ chối kết luận giám định tư pháp mà không vì lý do bất khả kháng	Người bị xem xét là người giám định
+383	dh	giam-dinh	38		Người giám định khai có lý do từ chối
+384	dh	giam-dinh	9	Xúi giục, đe dọa, ép buộc người giám định tư pháp đưa ra kết luận giám định tư pháp sai sự thật	Người bị mua chuộc, cưỡng ép là người giám định
+384	dh	luat-su	6	xúi giục người bị tạm giữ, bị can, bị cáo, đương sự, khách hàng khai sai sự thật	Người bị xem xét là luật sư, từ ngày 01/3/2027
+384	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền mua chuộc đi qua ngân hàng: yêu cầu sao kê
+385	dh	bltths-2015	128		Tài sản đang bị kê biên, trước ngày 01/3/2027
+385	dh	bltths-2015	129		Tài khoản đang bị phong tỏa, trước ngày 01/3/2027
+385	dh	bltths-2026	140		Tài sản đang bị kê biên, từ ngày 01/3/2027
+385	dh	bltths-2026	141		Tài khoản đang bị phong tỏa, từ ngày 01/3/2027
+385	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản đã bị tẩu tán, hủy hoại: xác định giá trị
+386,387	dh	tam-giu-tam-giam	7	tổ chức trốn hoặc trốn khỏi nơi giam giữ	Người trốn đang bị tạm giữ, tạm giam
+386,387	dh	thahs	7	tổ chức trốn hoặc trốn khỏi nơi quản lý, giam giữ	Người trốn là người chấp hành án
+389,390	dh	khung-bo	6	Che giấu, chứa chấp, không tố giác hành vi khủng bố, tài trợ khủng bố	Tội phạm được che giấu, không được tố giác là khủng bố
+389,390	dh	vu-khi	4	Che giấu, không tố giác, giúp người khác chế tạo, sản xuất, mua bán	Tội phạm được che giấu, không được tố giác về vũ khí, vật liệu nổ
+393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417	tq	tccqdt	28	tội phạm quy định tại các chương từ Chương XIV đến Chương XXV của Bộ luật Hình sự khi các tội phạm đó thuộc thẩm quyền xét xử của Tòa án quân sự	Mọi vụ: Cơ quan điều tra hình sự trong Quân đội điều tra
+393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417	tq	ttlt-07-2025	1		Có cả người trong và ngoài Quân đội: việc phối hợp giữa hai bên
+396,397,398,409,410,417	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương hoặc chết: trưng cầu giám định thương tích, nguyên nhân chết
+410,411,412	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Mọi vụ: xác định tang vật có phải vũ khí quân dụng
+410	dh	vu-khi	6		Người được giao sử dụng vũ khí: điều kiện, trách nhiệm
+410	dh	vu-khi	22		Người được giao vũ khí đã nổ súng: nguyên tắc sử dụng
+411	dh	vu-khi	4	Hủy hoại hoặc cố ý làm hư hỏng vũ khí, vật liệu nổ, tiền chất thuốc nổ, công cụ hỗ trợ được giao	Mọi vụ: đối chiếu hành vi bị cấm
+411,412	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Xác định giá trị vũ khí, phương tiện bị hủy hoại, làm mất, hư hỏng
+412	dh	vu-khi	8		Mọi vụ: quy định về quản lý, bảo quản
+404,405	dh	bi-mat-nn	2	Bí mật nhà nước là thông tin có nội dung quan trọng do người có thẩm quyền	Mọi vụ: phân biệt bí mật công tác quân sự với bí mật nhà nước
+404	dh	an-ninh-mang	7	Chiếm đoạt, mua bán, thu giữ, cố ý làm lộ thông tin thuộc bí mật nhà nước, bí mật công tác, bí mật kinh doanh	Lấy, phát tán bí mật qua mạng
+414,415	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có tài sản bị chiếm đoạt, hủy hoại: xác định giá trị
+421,422,423,424,425	tq	tccqdt	17	Tiến hành điều tra vụ án hình sự về các tội phạm quy định tại Chương XIII, Chương XXVI	Mọi vụ: Cơ quan An ninh điều tra
+421,422,423	tq	tccqdt	24	các tội phạm quy định tại Chương XIII, Chương XXVI	Vụ án thuộc thẩm quyền Tòa án quân sự: Cơ quan An ninh điều tra trong Quân đội
+422,423	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có người bị thương hoặc chết: trưng cầu giám định thương tích, nguyên nhân chết
+424	dh	mua-ban-nguoi	2		Có người bị lừa, bị ép đi: phân biệt với mua bán người
+424,425	dh	xnc-cong-dan	4	Xuất cảnh, nhập cảnh trái phép; tổ chức, môi giới, giúp đỡ, chứa chấp, che giấu	Có việc xuất cảnh trái phép
+424,425	cc	tuong-tro-hs	21		Hành vi xảy ra ở nước ngoài: lập yêu cầu tương trợ tư pháp
+424,425	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền công, tiền chuyển qua ngân hàng: yêu cầu sao kê
