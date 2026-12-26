@@ -1,4 +1,4 @@
-# toi	viec	van ban	dieu	trich nguyen van (de trong = ca dieu)	khi nao xem
+# toi (nhieu toi cach nhau dau phay)	viec	van ban	dieu	trich nguyen van (de trong = ca dieu)	khi nao xem
 123	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Mọi vụ: giết người là trọng án, xem phần việc của Phòng Cảnh sát hình sự Công an cấp tỉnh
 123	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Hung khí là súng săn, súng tự chế, vũ khí thô sơ hoặc dao: xác định có phải vũ khí quân dụng để xem xét thêm Điều 304
 123	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Nạn nhân đã được cấp cứu, điều trị trước khi chết, hoặc chưa chết: thu hồ sơ bệnh án
@@ -109,3 +109,179 @@
 353	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản bị chiếm đoạt không phải là tiền
 353	bt	nd-pctn	43	Có văn bản yêu cầu của Cơ quan thanh tra, Kiểm toán nhà nước, Cơ quan điều tra	Người bị xem xét còn đang giữ chức vụ, có thể gây khó khăn cho việc xác minh
 353	bt	nq-61-2026	7		Vụ án không ra được bản án kết tội (bị can chết, bỏ trốn, hết thời hiệu): xem xét thu hồi tài sản
+108,109,110,111,112,113,114,115,116,117,118,119,120,121	tq	tccqdt	17	Tiến hành điều tra vụ án hình sự về các tội phạm quy định tại Chương XIII, Chương XXVI	Mọi vụ: chuyển Cơ quan An ninh điều tra Công an cấp tỉnh theo thẩm quyền
+109,110,112,113,116,117,118	tq	tt-11-2025	21	trường hợp hành vi phạm tội có liên quan đến sử dụng mạng internet, mạng máy tính, mạng viễn thông, phương tiện điện tử	Lực lượng an ninh mạng là đơn vị phát hiện vụ việc
+109,112,117,118	dh	an-ninh-mang	13	Thông tin có nội dung tuyên truyền chống Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, kích động gây bạo loạn, phá rối an ninh, gây rối trật tự công cộng bao gồm	Hành vi thực hiện qua mạng: đối chiếu nội dung bài viết, hình ảnh, video đã đăng
+115	dh	an-ninh-mang	13	Kêu gọi, kích động phá hoại việc thực hiện các chính sách kinh tế - xã hội	Hành vi thực hiện qua mạng
+116	dh	an-ninh-mang	13	Kích động, gây hận thù, kỳ thị, chia rẽ, ly khai dân tộc	Hành vi thực hiện qua mạng, nhằm chia rẽ dân tộc, tôn giáo
+114	dh	an-ninh-mang	13	Kêu gọi, kích động phá hoại cơ sở vật chất - kỹ thuật	Kêu gọi, kích động qua mạng
+110	dh	bi-mat-nn	2	Bí mật nhà nước là thông tin có nội dung quan trọng	Tài liệu, thông tin bị thu thập, cung cấp có thể là bí mật nhà nước
+110	dh	an-ninh-mang	15	Hành vi gián điệp mạng; xâm phạm bí mật nhà nước	Thu thập, chuyển thông tin qua mạng
+113	dh	khung-bo	3	Khủng bố là một, một số hoặc tất cả hành vi sau đây	Mọi vụ: đối chiếu các hành vi được coi là khủng bố
+112,113	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Có sử dụng vũ khí, vật liệu nổ: xác định loại
+112,113,114	cc	vu-khi	16	Cơ quan có thẩm quyền giám định vũ khí, vật liệu nổ, công cụ hỗ trợ bao gồm	Thu giữ vũ khí, vật liệu nổ: chọn nơi giám định
+112,113	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Có người chết, bị thương hoặc thu giữ vũ khí quân dụng, vật liệu nổ, chất cháy, chất độc
+114	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Có tài sản bị phá hủy, hư hỏng: xác định giá trị thiệt hại
+113	cc	khung-bo	10		Phát hiện tiền, tài sản liên quan đến khủng bố
+120,121	dh	xnc-cong-dan	4	Làm giả, sử dụng giấy tờ xuất nhập cảnh giả	Dùng giấy tờ giả hoặc trốn qua biên giới để xuất cảnh
+124,125,126,127,128,129,130,131,132	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Mọi vụ có người chết: trưng cầu giám định để xác định nguyên nhân chết
+125,126,141,142,143,144	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Xem vụ việc có thuộc “trọng án” do Phòng Cảnh sát hình sự Công an cấp tỉnh điều tra
+124	dh	tre-em	6	Bỏ rơi, bỏ mặc, mua bán, bắt cóc, đánh tráo, chiếm đoạt trẻ em	Con bị vứt bỏ, không chăm sóc sau khi sinh
+124	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Người mẹ sinh hoặc đứa trẻ được cấp cứu tại cơ sở y tế: thu hồ sơ bệnh án để xác định thời điểm sinh, tình trạng của mẹ
+125,126,128,129,130	bt	bldan-su	591	Chi phí hợp lý cho việc mai táng	Hướng dẫn đại diện bị hại cung cấp tài liệu về các khoản thiệt hại
+126,136	bt	bldan-su	594	Người gây thiệt hại do vượt quá giới hạn phòng vệ chính đáng phải bồi thường cho người bị thiệt hại	Xác định vượt quá giới hạn phòng vệ chính đáng
+125,126,135,136	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Hung khí là súng, dao, vũ khí thô sơ: xác định loại vũ khí
+127,137	dh	vu-khi	22	Chỉ sử dụng vũ khí quân dụng khi không còn biện pháp nào khác để ngăn chặn hành vi của đối tượng	Người thi hành công vụ dùng súng, vũ khí quân dụng: kiểm tra có đúng nguyên tắc không
+127,137	dh	vu-khi	23	Người thi hành nhiệm vụ độc lập phải cảnh báo bằng hành động, mệnh lệnh lời nói hoặc bắn chỉ thiên trước khi nổ súng	Có nổ súng: kiểm tra trường hợp phải cảnh báo và trường hợp không cần cảnh báo
+127,137	dh	vu-khi	58	Người được giao công cụ hỗ trợ khi thực hiện nhiệm vụ phải tuân thủ quy định tại khoản 2 Điều 22	Người thi hành công vụ dùng công cụ hỗ trợ
+127,137	bt	bldan-su	598	Nhà nước có trách nhiệm bồi thường thiệt hại do hành vi trái pháp luật của người thi hành công vụ gây ra	Có yêu cầu bồi thường
+129,139	dh	kham-chua-benh	100	Người hành nghề có sai sót chuyên môn kỹ thuật khi được Hội đồng chuyên môn	Chỉ khi vụ việc xảy ra trong khám bệnh, chữa bệnh
+129,139	cc	kham-chua-benh	101	để xác định người hành nghề có hay không có sai sót chuyên môn kỹ thuật	Chỉ khi vụ việc xảy ra trong khám bệnh, chữa bệnh: thu kết luận của Hội đồng chuyên môn
+129,139	cc	atvsld	35	Đoàn điều tra tai nạn lao động phải báo cáo bằng văn bản, kèm theo các tài liệu, chuyển giao đồ vật, phương tiện liên quan	Vụ việc là tai nạn lao động: thu hồ sơ, biên bản của Đoàn điều tra tai nạn lao động
+129,139	bt	bldan-su	597	Pháp nhân phải bồi thường thiệt hại do người của mình gây ra trong khi thực hiện nhiệm vụ được pháp nhân giao	Người gây hậu quả đang làm việc cho cơ quan, doanh nghiệp
+130,140	dh	bao-luc-gd	3	Hành hạ, ngược đãi, đánh đập, đe dọa hoặc hành vi cố ý khác xâm hại đến sức khỏe, tính mạng	Nạn nhân là thành viên gia đình: đối chiếu hành vi bạo lực gia đình
+130,140	hc	xp-antt	37	Hành hạ, ngược đãi như bắt nhịn ăn, nhịn uống	Không đủ dấu hiệu tội phạm, nạn nhân là thành viên gia đình
+130,140	hc	xp-lao-dong	28	ngược đãi, quấy rối tình dục, cưỡng bức lao động, hoặc dùng vũ lực đối với người lao động là người giúp việc gia đình	Không đủ dấu hiệu tội phạm, nạn nhân là người giúp việc gia đình
+140	hc	xp-lao-dong	17	Cưỡng bức lao động hoặc ngược đãi người lao động nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, nạn nhân là người lao động
+131	dh	an-ninh-mang	13	Hướng dẫn người khác thực hiện hành vi vi phạm pháp luật	Xúi giục, hướng dẫn qua mạng: thu giữ bài viết, tin nhắn
+132	dh	ttatgt	80	Dừng ngay phương tiện, cảnh báo nguy hiểm, giữ nguyên hiện trường, trợ giúp người bị nạn	Người gây tai nạn giao thông bỏ mặc nạn nhân: xem xét cả Điều 260
+132	dh	kham-chua-benh	7	Từ chối hoặc cố ý chậm cấp cứu người bệnh	Người không cứu giúp là nhân viên y tế
+132	hc	xp-y-te	38	Từ chối hoặc cố ý chậm cấp cứu cho người bệnh	Không đủ dấu hiệu tội phạm, người vi phạm là người hành nghề khám bệnh, chữa bệnh
+133	dh	bao-luc-gd	3	Hành hạ, ngược đãi, đánh đập, đe dọa hoặc hành vi cố ý khác xâm hại đến sức khỏe, tính mạng	Người đe dọa và bị hại là thành viên gia đình
+133	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Đe dọa bằng dao, súng, vũ khí: xác định loại vũ khí
+133	hc	xp-antt	37	đe dọa xâm hại đến sức khỏe, tính mạng thành viên gia đình	Không đủ dấu hiệu tội phạm, bị hại là thành viên gia đình
+135,136,137,138,139,140	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Có thương tích: ra quyết định trưng cầu giám định thương tích ngay khi tiếp nhận
+135,136,137,138,139	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Bị hại đã khám, điều trị: thu hồ sơ bệnh án trước khi trưng cầu giám định
+135	hc	xp-antt	8	Cố ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, bị hại không phải thành viên gia đình
+138,139	hc	xp-antt	8	Vô ý gây thương tích hoặc gây tổn hại cho sức khỏe của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+135,136,138,139	bt	bldan-su	590	Chi phí hợp lý cho việc cứu chữa, bồi dưỡng, phục hồi sức khỏe	Bị hại yêu cầu bồi thường: hướng dẫn cung cấp hóa đơn, tài liệu về chi phí điều trị, thu nhập bị mất
+140	dh	tre-em	4	Bạo lực trẻ em là hành vi hành hạ, ngược đãi, đánh đập	Nạn nhân dưới 16 tuổi
+140	hc	xp-antt	8	Xúc phạm nhân phẩm, danh dự của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, có hành vi lăng mạ, xúc phạm
+141,142,143,144,145,146	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Mọi vụ: ra quyết định trưng cầu giám định pháp y tình dục ngay khi tiếp nhận
+141,142,143,144	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Bị hại đã khám, điều trị: thu hồ sơ bệnh án
+142,144,145,146,147	dh	tre-em	4	Xâm hại tình dục trẻ em là việc dùng vũ lực, đe dọa dùng vũ lực, ép buộc, lôi kéo, dụ dỗ trẻ em tham gia vào các hành vi liên quan đến tình dục	Mọi vụ: đối chiếu hình thức xâm hại
+142,144,145,146,147,151,152,153	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Mọi vụ: xác định tuổi của bị hại; giấy tờ thiếu hoặc mâu thuẫn thì xem cách tính ngày, tháng sinh
+142,144,145,146,147,151,153	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Lấy lời khai bị hại, người làm chứng dưới 18 tuổi: địa điểm, thái độ, ghi âm, ghi hình
+141,143	cc	tu-phap-nctn	156	phải hạn chế tối đa số lần lấy lời khai của người chưa thành niên là bị hại, người làm chứng	Bị hại, người làm chứng dưới 18 tuổi
+141,143	hc	xp-antt	8	Hiếp dâm, cưỡng dâm nhưng không bị truy cứu trách nhiệm hình sự	Không bị xử lý hình sự, bị hại không phải vợ, chồng
+141,143	hc	xp-antt	41	Cưỡng ép thực hiện hành vi quan hệ tình dục trái ý muốn của vợ hoặc chồng nhưng không bị truy cứu trách nhiệm hình sự	Không bị xử lý hình sự, bị hại là vợ, chồng
+146	hc	xp-antt	8	Dâm ô đối với người dưới 16 tuổi nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+141,142,143,144,145,146	bt	bldan-su	592	Thiệt hại do danh dự, nhân phẩm, uy tín bị xâm phạm bao gồm	Bị hại yêu cầu bồi thường tổn thất về danh dự, nhân phẩm, tinh thần
+147	dh	tre-em	4	Bóc lột trẻ em là hành vi bắt trẻ em lao động trái quy định của pháp luật về lao động; trình diễn hoặc sản xuất sản phẩm khiêu dâm	Bắt trẻ em trình diễn hoặc quay, chụp sản phẩm khiêu dâm
+147	dh	an-ninh-mang	13	truyền bá văn hóa phẩm đồi trụy; lạm dụng tình dục trẻ em	Hình ảnh, video được phát, đăng, mua bán qua mạng
+148,149	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Thu hồ sơ xét nghiệm, điều trị để xác định người lây truyền biết mình nhiễm HIV từ khi nào
+148,149	hc	xp-y-te	23	Đe dọa truyền HIV cho người khác	Mới đe dọa, chưa có hành vi truyền HIV
+150,151	dh	mua-ban-nguoi	2	Mua bán người là hành vi tuyển mộ, vận chuyển, chứa chấp, chuyển giao hoặc tiếp nhận người	Mọi vụ: đối chiếu hành vi, mục đích, thủ đoạn
+150,151	cc	mua-ban-nguoi	32	Việc xác định nạn nhân căn cứ vào tài liệu, chứng cứ sau đây	Mọi vụ: thu tài liệu để xác định nạn nhân
+150,151	cc	mua-ban-nguoi	28	Cơ quan giải cứu có trách nhiệm xác minh, cấp giấy xác nhận	Nạn nhân được giải cứu ở trong nước
+150,151	cc	mua-ban-nguoi	29		Nạn nhân đang ở nước ngoài
+150	dh	ld-nuoc-ngoai	7		Lừa nạn nhân bằng việc hứa đưa đi làm việc ở nước ngoài
+150,151	dh	an-ninh-mang	7	mua bán người, các bộ phận cơ thể người	Tìm, dụ dỗ nạn nhân qua mạng xã hội
+151,152,153	dh	tre-em	6	Bỏ rơi, bỏ mặc, mua bán, bắt cóc, đánh tráo, chiếm đoạt trẻ em	Mọi vụ: hành vi bị cấm đối với trẻ em
+152,153	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Trẻ bị đánh tráo, chiếm đoạt tại cơ sở y tế: thu hồ sơ sinh, sổ giao nhận trẻ
+153	hc	xp-antt	42		Cha, mẹ, người thân giữ trẻ do tranh chấp quyền nuôi con, không đủ dấu hiệu tội phạm
+154	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Người bị lấy mô, bộ phận cơ thể còn sống: giám định thương tích, tổn hại sức khỏe
+154	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Việc lấy, ghép thực hiện tại cơ sở y tế: thu hồ sơ bệnh án của người hiến và người nhận
+154	dh	an-ninh-mang	7	mua bán người, các bộ phận cơ thể người	Rao bán, tìm người bán qua mạng
+154	hc	xp-y-te	44		Cơ sở y tế, nhân viên y tế vi phạm quy định về hiến, lấy, ghép mô nhưng không đủ dấu hiệu tội phạm
+155,156	dh	an-ninh-mang	13	Xúc phạm danh dự, uy tín, nhân phẩm của người khác	Đăng, chia sẻ qua mạng xã hội
+156	dh	an-ninh-mang	13	Bịa đặt người khác phạm tội và tố cáo họ trước cơ quan có thẩm quyền	Vu khống bằng tố cáo sai hoặc lan truyền thông tin sai qua mạng
+156	dh	to-cao	8	Cố ý tố cáo sai sự thật	Hành vi thực hiện bằng đơn tố cáo
+155,156	hc	xp-antt	8	Xúc phạm nhân phẩm, danh dự của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm, bị hại không phải thành viên gia đình
+155	hc	xp-antt	39	lăng mạ, chì chiết hoặc hành vi cố ý khác xúc phạm danh dự, nhân phẩm thành viên gia đình	Không đủ dấu hiệu tội phạm, bị hại là thành viên gia đình
+156	hc	xp-antt	8	Viết, phát tán, lưu hành tài liệu, hình ảnh có nội dung xuyên tạc, bịa đặt, vu cáo	Không đủ dấu hiệu tội phạm, có phát tán tài liệu, hình ảnh
+155,156	bt	bldan-su	34	còn có quyền yêu cầu người đưa ra thông tin xin lỗi, cải chính công khai và bồi thường thiệt hại	Bị hại yêu cầu gỡ thông tin, xin lỗi, cải chính
+155,156	bt	bldan-su	592	Thiệt hại do danh dự, nhân phẩm, uy tín bị xâm phạm bao gồm	Bị hại yêu cầu bồi thường
+155,156	hc	xp-vien-thong	95	Cung cấp, chia sẻ thông tin giả mạo, thông tin sai sự thật, xuyên tạc, vu khống, xúc phạm uy tín của cơ quan, tổ chức, danh dự, nhân phẩm của cá nhân	Không đủ dấu hiệu tội phạm, hành vi thực hiện trên mạng xã hội
+147	hc	xp-an-ninh-mang	31	có nội dung khiêu dâm, đồi trụy, bạo lực liên quan đến trẻ em	Người đăng, chia sẻ, lưu trữ hình ảnh nhưng không bị xử lý hình sự
+157	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Người bị giữ, giam có thương tích: ra quyết định trưng cầu giám định ngay khi tiếp nhận
+157	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Người bị giữ, giam đã khám, điều trị
+157	dh	bao-luc-gd	3	Cô lập, giam cầm thành viên gia đình	Người giữ, giam và người bị giữ, giam là thành viên gia đình
+157	hc	xp-antt	40	cô lập, giam cầm thành viên gia đình	Không đủ dấu hiệu tội phạm, người bị giam cầm là thành viên gia đình
+157	bt	bldan-su	592	Thiệt hại do danh dự, nhân phẩm, uy tín bị xâm phạm bao gồm	Người bị giữ, giam yêu cầu bồi thường tổn thất về danh dự, tinh thần
+158	dh	cu-tru	2	Chỗ ở hợp pháp là nơi được sử dụng để sinh sống	Mọi vụ: xác định nơi bị xâm phạm có phải chỗ ở hợp pháp không
+158	hc	xp-antt	45		Đuổi thành viên gia đình ra khỏi chỗ ở, không đủ dấu hiệu tội phạm
+158	hc	xp-antt	18	xâm nhập vào khu vực nhà ở, kho bãi hoặc địa điểm khác thuộc quản lý của người khác nhằm mục đích trộm cắp, chiếm đoạt tài sản	Vào chỗ ở của người khác để trộm cắp, chiếm đoạt tài sản nhưng chưa lấy được
+159	dh	bldan-su	38	Thư tín, điện thoại, điện tín, cơ sở dữ liệu điện tử và các hình thức trao đổi thông tin riêng tư khác của cá nhân được bảo đảm an toàn và bí mật	Mọi vụ: xác định thông tin được bảo vệ
+159	dh	an-ninh-mang	15	Cố ý nghe, ghi âm, ghi hình trái phép các cuộc đàm thoại	Nghe lén, ghi âm, đọc tin nhắn, thư điện tử của người khác
+159	dh	vien-thong	9	Thu trộm, nghe trộm, xem trộm thông tin trên mạng viễn thông	Lấy thông tin qua mạng viễn thông
+159	hc	xp-an-ninh-mang	13	Đưa lên không gian mạng thông tin thuộc bí mật công tác, bí mật kinh doanh, bí mật cá nhân, bí mật gia đình và đời sống riêng tư	Đưa thông tin riêng của người khác lên mạng, không bị xử lý hình sự
+159	hc	xp-antt	39	tiết lộ hoặc phát tán thông tin về đời sống riêng tư, bí mật cá nhân, bí mật gia đình của thành viên gia đình	Không đủ dấu hiệu tội phạm, bị hại là thành viên gia đình
+162	dh	lao-dong	36	Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong trường hợp sau đây	Người lao động bị đơn phương chấm dứt hợp đồng: kiểm tra lý do có đúng luật không
+162	dh	lao-dong	37		Người lao động đang ốm đau, nghỉ phép, mang thai, nghỉ thai sản hoặc nuôi con dưới 12 tháng
+162	dh	lao-dong	125	Hình thức xử lý kỷ luật sa thải được người sử dụng lao động áp dụng trong trường hợp sau đây	Người lao động bị sa thải: kiểm tra có đúng trường hợp được sa thải không
+162	dh	lao-dong	122	Không được xử lý kỷ luật lao động đối với người lao động đang trong thời gian sau đây	Người lao động bị sa thải: kiểm tra trình tự xử lý kỷ luật
+162	dh	can-bo-cc	32	Công chức thôi việc trong các trường hợp sau	Người bị buộc thôi việc là công chức
+162	dh	vien-chuc	22	Ngoài các trường hợp chấm dứt hợp đồng làm việc theo quy định tại khoản 1 Điều này, hợp đồng làm việc chấm dứt trong các trường hợp sau	Người bị buộc thôi việc là viên chức
+162	hc	xp-lao-dong	26	Sa thải người lao động hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do kết hôn, mang thai, nghỉ thai sản	Không đủ dấu hiệu tội phạm, người bị sa thải mang thai, nghỉ thai sản, nuôi con nhỏ
+162	hc	xp-lao-dong	25	Xử lý kỷ luật lao động, bồi thường thiệt hại không đúng trình tự	Không đủ dấu hiệu tội phạm, sa thải sai trình tự
+165	dh	lao-dong	8	Phân biệt đối xử trong lao động	Hành vi xảy ra trong tuyển dụng, sử dụng lao động
+165	hc	xp-lao-dong	26	Không bảo đảm thực hiện bình đẳng giới	Không đủ dấu hiệu tội phạm, người vi phạm là người sử dụng lao động
+166	dh	khieu-nai	6	Cản trở, gây phiền hà cho người thực hiện quyền khiếu nại	Cản trở, trả thù người khiếu nại
+166	dh	to-cao	8	Đe dọa, mua chuộc, trả thù, trù dập, xúc phạm người tố cáo	Cản trở, trả thù người tố cáo
+166	cc	to-cao	57		Người tố cáo bị kỷ luật, mất việc: xem xét biện pháp bảo vệ việc làm
+166	cc	to-cao	58		Người tố cáo bị đe dọa tính mạng, sức khỏe: xem xét biện pháp bảo vệ
+167	hc	xp-antt	8	Gây rối hoặc cản trở hoạt động bình thường của cơ quan, tổ chức	Không đủ dấu hiệu tội phạm, có cản trở hoạt động của cơ quan, tổ chức
+168,169,170,171	tq	tt-11-2025	11	Trọng án bao gồm nguồn tin, vụ án hình sự về tội phạm quy định tại các điều 123, 125, 126, tội phạm đặc biệt nghiêm trọng quy định tại các điều 134, 141, 142, 143, 144, 168, 169, 170 và 171	Xem vụ việc có thuộc “trọng án” do Phòng Cảnh sát hình sự Công an cấp tỉnh điều tra
+168,169,171	dh	vu-khi	2	sử dụng với mục đích xâm phạm tính mạng, sức khỏe con người trái pháp luật	Dùng dao, súng, vũ khí khác: xác định loại vũ khí để xem xét tình tiết định khung
+168,169,171	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Bị hại có thương tích: ra quyết định trưng cầu giám định ngay khi tiếp nhận
+168,171	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Bị hại đã khám, điều trị
+168,169	cc	ttlt-02-2026	5	bắt buộc trưng cầu giám định đối với các trường hợp quy định tại Điều 206 Bộ luật Tố tụng hình sự	Có người chết: trưng cầu giám định để xác định nguyên nhân chết
+168,170,171,172,175,176,177	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Tài sản không phải là tiền: xác định giá trị
+169,170	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền được chuyển qua ngân hàng: yêu cầu thông tin tài khoản, sao kê
+170	hc	xp-antt	18	Cưỡng đoạt tài sản nhưng không bị truy cứu trách nhiệm hình sự	Không bị xử lý hình sự
+172	hc	xp-antt	18	Công nhiên chiếm đoạt tài sản nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+168,170,171,172	bt	bldan-su	167	chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất	Tài sản đã bán cho người mua ngay tình: xem xét trả lại chủ sở hữu
+168,171,172	bt	bldan-su	589	Tài sản bị mất, bị hủy hoại hoặc bị hư hỏng	Không thu hồi được tài sản hoặc tài sản đã hư hỏng
+175	tq	tt-11-2025	12	trong trường hợp đối tượng lợi dụng tư cách pháp nhân của cơ quan, tổ chức, doanh nghiệp ký kết hợp đồng kinh tế để phạm tội	Lấy danh nghĩa công ty, tổ chức ký hợp đồng: xem phần việc của Phòng Cảnh sát kinh tế
+175	dh	bldan-su	463	Hợp đồng vay tài sản là sự thỏa thuận giữa các bên	Nhận tài sản bằng hợp đồng vay: xác định thỏa thuận và thời điểm nảy sinh ý định chiếm đoạt
+175	dh	bldan-su	466	Bên vay tài sản là tiền thì phải trả đủ tiền khi đến hạn	Người vay không trả nợ đến hạn: phân biệt chiếm đoạt với chậm trả nợ dân sự
+175	dh	bldan-su	494	Hợp đồng mượn tài sản là sự thỏa thuận giữa các bên	Nhận tài sản bằng hợp đồng mượn
+175	dh	bldan-su	472	Hợp đồng thuê tài sản là sự thỏa thuận giữa các bên	Nhận tài sản bằng hợp đồng thuê, như thuê ô tô rồi đem cầm cố
+175	dh	bldan-su	471	Họ, hụi, biêu, phường	Nhận tiền dưới hình thức chơi họ, hụi
+175	dh	nd-96-2016	29		Tài sản thuê, mượn đem cầm ở tiệm cầm đồ: kiểm tra sổ sách, giấy tờ mà cơ sở phải lưu
+175	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền chuyển qua ngân hàng: yêu cầu sao kê để xác định dòng tiền, khả năng trả nợ
+175	hc	xp-antt	18	Dùng thủ đoạn gian dối hoặc bỏ trốn để chiếm đoạt tài sản hoặc đến thời điểm trả lại tài sản do vay, mượn, thuê tài sản của người khác	Không đủ dấu hiệu tội phạm
+175	bt	bldan-su	167	chủ sở hữu có quyền đòi lại động sản nếu động sản đó bị lấy cắp, bị mất	Tài sản đã chuyển cho người khác: xem xét trả lại chủ sở hữu
+176	dh	bldan-su	230	Người phát hiện tài sản do người khác đánh rơi, bỏ quên mà biết được địa chỉ của người đánh rơi hoặc bỏ quên thì phải thông báo hoặc trả lại tài sản cho người đó	Nhặt được tài sản nhưng không trả
+176	dh	bldan-su	579	Người chiếm hữu, người sử dụng tài sản của người khác mà không có căn cứ pháp luật thì phải hoàn trả	Được giao nhầm, chuyển khoản nhầm nhưng không trả
+176	cc	tctd	13	trừ trường hợp có yêu cầu của cơ quan nhà nước có thẩm quyền	Tiền chuyển khoản nhầm: yêu cầu thông tin tài khoản nhận
+176	hc	xp-antt	18	Chiếm giữ trái phép tài sản của người khác nhưng chưa đến mức truy cứu trách nhiệm hình sự	Không đủ dấu hiệu tội phạm
+176,177	bt	bldan-su	166	Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản	Trả lại tài sản cho chủ sở hữu
+177	dh	tai-san-cong	10	Lợi dụng, lạm dụng chức vụ, quyền hạn chiếm đoạt, chiếm giữ và sử dụng trái phép tài sản công	Tài sản bị sử dụng trái phép là tài sản công
+177	hc	xp-antt	18	hoặc sử dụng, mua, bán, thế chấp, cầm cố trái phép tài sản của người khác	Không đủ dấu hiệu tội phạm
+178,180	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Mọi vụ: xác định giá trị thiệt hại của tài sản
+178,179,180	cc	nd-250-2025	19	là bản chính hoặc bản sao đóng dấu bút lục hoặc giáp lai	Chuẩn bị hồ sơ gửi kèm yêu cầu định giá
+178	dh	tai-san-cong	10	Hủy hoại hoặc cố ý làm hư hỏng tài sản công	Tài sản bị hủy hoại là tài sản công
+178	hc	xp-antt	18	Hủy hoại hoặc cố ý làm hư hỏng tài sản của cá nhân, tổ chức khác	Không đủ dấu hiệu tội phạm
+178,180	bt	bldan-su	589	Tài sản bị mất, bị hủy hoại hoặc bị hư hỏng	Bị hại yêu cầu bồi thường
+179	dh	tai-san-cong	10	Không thực hiện hoặc thực hiện không đầy đủ trách nhiệm, nghĩa vụ trong quản lý, sử dụng tài sản công	Tài sản bị thiệt hại là tài sản công
+179	cc	nd-250-2025	20	Việc định giá tài sản không phải là hàng cấm phải dựa trên ít nhất một trong các căn cứ sau	Mọi vụ: xác định giá trị thiệt hại
+179	hc	xp-antt	18	Thiếu trách nhiệm gây thiệt hại đến tài sản của Nhà nước, cơ quan, tổ chức, doanh nghiệp	Không đủ dấu hiệu tội phạm
+179	bt	tai-san-cong	11	trường hợp gây thiệt hại cho Nhà nước thì phải bồi thường theo quy định của pháp luật	Có thiệt hại cho tài sản của Nhà nước
+181	dh	hon-nhan	5	Tảo hôn, cưỡng ép kết hôn, lừa dối kết hôn, cản trở kết hôn	Mọi vụ: đối chiếu hành vi bị cấm
+181	dh	hon-nhan	8	Việc kết hôn do nam và nữ tự nguyện quyết định	Kiểm tra điều kiện kết hôn của hai bên
+182	dh	hon-nhan	5	Người đang có vợ, có chồng mà kết hôn hoặc chung sống như vợ chồng với người khác	Mọi vụ: đối chiếu hành vi bị cấm
+182	dh	hon-nhan	9		Xác định người vi phạm hoặc người chung sống đang có vợ, có chồng hợp pháp
+183	dh	hon-nhan	8	Nam từ đủ 20 tuổi trở lên, nữ từ đủ 18 tuổi trở lên	Mọi vụ: xác định tuổi của hai bên
+183	dh	hon-nhan	5	Tảo hôn, cưỡng ép kết hôn	Đối chiếu hành vi bị cấm
+183	dh	tre-em	6	Tổ chức, hỗ trợ, xúi giục, ép buộc trẻ em tảo hôn	Người bị tổ chức tảo hôn dưới 16 tuổi
+183	dh	tu-phap-nctn	25	Việc xác định tuổi căn cứ vào một trong các giấy tờ, tài liệu	Không có giấy tờ chính xác về tuổi
+184	dh	hon-nhan	5	giữa những người cùng dòng máu về trực hệ	Xác định quan hệ huyết thống giữa hai người
+184	dh	tre-em	4	Xâm hại tình dục trẻ em là việc dùng vũ lực, đe dọa dùng vũ lực, ép buộc, lôi kéo, dụ dỗ trẻ em tham gia vào các hành vi liên quan đến tình dục	Một người dưới 16 tuổi: xem xét cả các tội xâm hại tình dục trẻ em
+184	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Bị hại dưới 18 tuổi hoặc có dấu hiệu bị ép buộc: giám định pháp y tình dục ngay khi tiếp nhận
+185	dh	bao-luc-gd	3	Hành hạ, ngược đãi, đánh đập, đe dọa hoặc hành vi cố ý khác xâm hại đến sức khỏe, tính mạng	Mọi vụ: đối chiếu hành vi bạo lực gia đình
+185	dh	tre-em	4	Bạo lực trẻ em là hành vi hành hạ, ngược đãi, đánh đập	Nạn nhân dưới 16 tuổi
+185	cc	ttlt-02-2026	6	phải ra quyết định trưng cầu giám định ngay khi tiếp nhận vụ việc, vụ án hình sự nếu bảo đảm các thủ tục, điều kiện giám định	Nạn nhân có thương tích
+185	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Nạn nhân đã khám, điều trị
+185	hc	xp-antt	37	Hành hạ, ngược đãi như bắt nhịn ăn, nhịn uống	Không đủ dấu hiệu tội phạm
+185	hc	xp-antt	38	Bỏ mặc, không quan tâm; không nuôi dưỡng, không chăm sóc thành viên gia đình	Không đủ dấu hiệu tội phạm, bỏ mặc người già yếu, phụ nữ mang thai, người khuyết tật
+186	dh	hon-nhan	110		Người có nghĩa vụ là cha, mẹ đối với con
+186	dh	hon-nhan	111		Người có nghĩa vụ là con đối với cha, mẹ
+186	dh	hon-nhan	115		Người có nghĩa vụ là vợ hoặc chồng sau ly hôn
+186	dh	hon-nhan	116		Mọi vụ: căn cứ xác định mức cấp dưỡng và khả năng thực tế của người có nghĩa vụ
+186	hc	xp-antt	43	Từ chối hoặc trốn tránh nghĩa vụ cấp dưỡng, nuôi dưỡng cha, mẹ	Không đủ dấu hiệu tội phạm
+187	dh	hon-nhan	95	Việc mang thai hộ vì mục đích nhân đạo phải được thực hiện trên cơ sở tự nguyện	Mọi vụ: phân biệt mang thai hộ nhân đạo với thương mại
+187	dh	hon-nhan	5	mang thai hộ vì mục đích thương mại	Đối chiếu hành vi bị cấm
+187	cc	kham-chua-benh	69	cơ quan điều tra, viện kiểm sát, tòa án, thanh tra chuyên ngành y tế, tổ chức giám định pháp y	Kỹ thuật thực hiện tại cơ sở y tế: thu hồ sơ bệnh án, hồ sơ hỗ trợ sinh sản
+187	hc	xp-y-te	43		Cơ sở y tế, người tư vấn vi phạm điều kiện mang thai hộ nhưng không đồng phạm
